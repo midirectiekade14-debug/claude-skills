@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# GEÏSOLEERDE VERIFIER — bouwt de toets uit anchors + contract-oppervlak + sandbox.
+# Hermetische seal:
+#   --settings .claude/verifier-settings.json   → onze dontAsk + deny/allow regeren
+#   --setting-sources user                      → het DOELPROJECT's .claude/settings(.local).json
+#                                                 wordt NIET geladen (geen loosening-vector)
+#   --strict-mcp-config                         → negeer alle MCP-config (geen mcp-tools)
+#   --permission-mode dontAsk                   → CLI-tier dwingt default-deny af, ook als
+#                                                 het settings-bestand wordt gemanipuleerd
+#
+# De prompt (verifier-prompt-*.md, ingevuld) gaat via -p op stdin of als argument.
+# Voorbeeld:
+#   cat templates/verifier-prompt-code.md | ./bin/skill-verify
+#
+# Maximale hardening (optioneel): voeg --bare toe om óók plugins/skills/CLAUDE.md/
+# auto-memory over te slaan. Let op: --bare leest CLAUDE_CODE_OAUTH_TOKEN niet —
+# authenticeer dan met ANTHROPIC_API_KEY of een apiKeyHelper.
+set -euo pipefail
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$PROJECT_ROOT"
+exec claude --print \
+  --settings "$PROJECT_ROOT/.claude/verifier-settings.json" \
+  --setting-sources user \
+  --strict-mcp-config \
+  --permission-mode dontAsk \
+  "$@"

@@ -1,0 +1,12 @@
+# GEÏSOLEERDE VERIFIER (PowerShell) — zie skill-verify (bash) voor de seal-uitleg.
+$ErrorActionPreference = "Stop"
+$ProjectRoot = Split-Path -Parent $PSScriptRoot
+Set-Location $ProjectRoot
+$settings = Join-Path $ProjectRoot ".claude/verifier-settings.json"
+& claude --print `
+  --settings $settings `
+  --setting-sources user `
+  --strict-mcp-config `
+  --permission-mode dontAsk `
+  @args
+exit $LASTEXITCODE

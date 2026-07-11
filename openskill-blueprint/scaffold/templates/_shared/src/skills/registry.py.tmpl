@@ -1,0 +1,180 @@
+"""Registry — laadt UITSLUITEND frozen skills. De productie-gate.
+
+De registry is de enige toegestane manier om een skill in productie te laden.
+Hij weigert alles wat niet `status: frozen` is (tenzij expliciet allow_draft voor
+de pijplijn zelf). Quarantined skills worden ALTIJD geweigerd — ook met allow_draft.
+
+Gate-volgorde in load() is bewust:
+  (1) skill_id-regex VÓÓR enige filesystem-toegang  (geen path-injectie)
+  (2) manifest.yaml → current_version
+  (3) version=None ⇒ current_version
+  (4) version-dir containment-check (.resolve().is_relative_to(...))
+  (5) meta.yaml bestaat
+  (6) status-gate (quarantined nooit; alleen frozen; draft/refining enkel met allow_draft)
+  (7) artefact laden  — code: importlib skill.py ; agentic: SKILL.md-pad
+  (8) contract-check  — code: REQUIRED_FUNCTIONS callable ; agentic: n.v.t.
+
+Env voor allow_draft tijdens de pijplijn: SKILL_ALLOW_DRAFT=1.
+SKILLS_LIBRARY_ROOT wijst naar de map met anchors/ knowledge/ skills/ test-suites/.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import os
+import re
+import sys
+from dataclasses import dataclass
+
+from skills.contract import REQUIRED_FUNCTIONS
+
+_SKILL_ID_RE = re.compile(r"^[a-z][a-z0-9_]*$")
+
+
+class SkillRegistryError(Exception):
+    """Basis voor alle registry-fouten."""
+
+
+class SkillNotFoundError(SkillRegistryError):
+    pass
+
+
+class SkillNotFrozenError(SkillRegistryError):
+    pass
+
+
+class SkillContractError(SkillRegistryError):
+    pass
+
+
+@dataclass(frozen=True, eq=False, slots=True)
+class LoadedSkill:
+    skill_id: str
+    version: int
+    status: str
+    oracle_type: str
+    version_dir: str
+    meta: dict
+    module: object | None = None       # code: het geïmporteerde skill.py-module
+    prompt_path: str | None = None     # agentic: pad naar de frozen SKILL.md
+
+
+def _read_yaml(path: str) -> dict:
+    try:
+        import yaml  # type: ignore
+    except ModuleNotFoundError as exc:  # pragma: no cover
+        raise RuntimeError("PyYAML vereist om meta/manifest te lezen") from exc
+    with open(path, "r", encoding="utf-8-sig") as fh:
+        data = yaml.safe_load(fh)
+    return data if isinstance(data, dict) else {}
+
+
+def check_contract(module: object) -> list[str]:
+    """Pure contract-check (geen isinstance-magie): SKILL_ID/SKILL_VERSION +
+    elke REQUIRED_FUNCTIONS als callable. COLLECT-ALL."""
+    errs: list[str] = []
+    for attr in ("SKILL_ID", "SKILL_VERSION"):
+        if not hasattr(module, attr):
+            errs.append(f"module mist {attr}")
+    for fn in REQUIRED_FUNCTIONS:
+        target = getattr(module, fn, None)
+        if not callable(target):
+            errs.append(f"module mist callable {fn!r}")
+    return errs
+
+
+def _resolved_within(child: str, parent: str) -> bool:
+    try:
+        return os.path.realpath(child).startswith(os.path.realpath(parent) + os.sep)
+    except OSError:  # pragma: no cover
+        return False
+
+
+def load(
+    skill_id: str,
+    *,
+    version: int | None = None,
+    library_root: str | None = None,
+    allow_draft: bool | None = None,
+) -> LoadedSkill:
+    # (1) ID-gate vóór filesystem
+    if not isinstance(skill_id, str) or not _SKILL_ID_RE.match(skill_id):
+        raise SkillNotFoundError(f"ongeldige skill_id: {skill_id!r}")
+
+    root = library_root or os.environ.get("SKILLS_LIBRARY_ROOT")
+    if not root:
+        raise SkillRegistryError("SKILLS_LIBRARY_ROOT niet gezet")
+    if allow_draft is None:
+        allow_draft = os.environ.get("SKILL_ALLOW_DRAFT", "0") in {"1", "true", "True"}
+
+    skill_root = os.path.join(root, "skills", skill_id)
+    manifest_path = os.path.join(skill_root, "manifest.yaml")
+    if not os.path.isfile(manifest_path):
+        raise SkillNotFoundError(f"geen manifest voor {skill_id!r}")
+
+    # (2)(3) versie bepalen
+    manifest = _read_yaml(manifest_path)
+    if version is None:
+        version = manifest.get("current_version")
+    if not isinstance(version, int):
+        raise SkillNotFoundError(f"geen geldige versie voor {skill_id!r}: {version!r}")
+
+    # (4) containment
+    version_dir = os.path.join(skill_root, f"v{version}")
+    if not _resolved_within(version_dir, skill_root):
+        raise SkillNotFoundError(f"versie-pad ontsnapt aan skill-root: {version_dir}")
+
+    # (5) meta bestaat
+    meta_path = os.path.join(version_dir, "meta.yaml")
+    if not os.path.isfile(meta_path):
+        raise SkillNotFoundError(f"geen meta.yaml in {version_dir}")
+    meta = _read_yaml(meta_path)
+    status = meta.get("status", "draft")
+    oracle_type = meta.get("oracle_type", "code")
+
+    # (6) status-gate
+    if status == "quarantined":
+        raise SkillNotFrozenError(f"{skill_id} is quarantined — altijd geweigerd")
+    if status != "frozen" and not allow_draft:
+        raise SkillNotFrozenError(
+            f"{skill_id} heeft status {status!r}; alleen frozen wordt geserveerd"
+        )
+
+    # (7) artefact
+    if oracle_type == "agentic":
+        prompt_path = os.path.join(version_dir, "SKILL.md")
+        if not os.path.isfile(prompt_path):
+            raise SkillNotFoundError(f"geen SKILL.md in {version_dir}")
+        return LoadedSkill(
+            skill_id=skill_id, version=version, status=status,
+            oracle_type=oracle_type, version_dir=version_dir, meta=meta,
+            module=None, prompt_path=prompt_path,
+        )
+
+    # code-oracle: importeer skill.py
+    skill_py = os.path.join(version_dir, "skill.py")
+    if not os.path.isfile(skill_py):
+        raise SkillNotFoundError(f"geen skill.py in {version_dir}")
+    module_name = f"skills_library.{skill_id}.v{version}"
+    spec = importlib.util.spec_from_file_location(module_name, skill_py)
+    if spec is None or spec.loader is None:
+        raise SkillContractError(f"kan {skill_py} niet als module laden")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[module_name] = module
+    try:
+        spec.loader.exec_module(module)
+    except Exception:
+        sys.modules.pop(module_name, None)  # geen halve module achterlaten
+        raise
+
+    # (8) contract
+    errs = check_contract(module)
+    if errs:
+        sys.modules.pop(module_name, None)
+        raise SkillContractError(f"{skill_id} schendt contract: {errs}")
+
+    return LoadedSkill(
+        skill_id=skill_id, version=version, status=status,
+        oracle_type=oracle_type, version_dir=version_dir, meta=meta,
+        module=module, prompt_path=None,
+    )

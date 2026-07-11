@@ -1,0 +1,160 @@
+"""Toets-harness — HANDGESCHREVEN, één niveau boven de suite-mappen.
+
+Belangrijk: deze conftest staat op `test-suites/conftest.py`, NIET in een
+`<id>/v<n>/`-suitemap. Daardoor valt hij buiten validate_suite()'s scan én buiten
+wat de geïsoleerde verifier mag bewerken (de verifier-settings weigeren
+Write/Edit op conftest.py). De verifier vult alléén `test_*.py` + `scenarios.yaml`
+(+ bij agentic `rubric.json`). De fixtures hier zijn het contract waarop hij bouwt.
+
+Conventies die de verifier aanhoudt:
+  * testnaam `test_<anchor_id>[...]` — de coverage-handshake matcht op substring.
+  * float-vergelijk met TOL = 1e-6.
+  * minstens één NEGATIEVE test zonder anchor-id (vangt over-fitting).
+"""
+
+from __future__ import annotations
+
+import os
+import socket
+import sys
+
+import pytest
+
+TOL = 1e-6
+_TRUTHY = frozenset({"1", "true", "True"})
+
+
+def _project_root() -> str:
+    lib = os.environ.get("SKILLS_LIBRARY_ROOT")
+    if not lib:
+        pytest.fail("SKILLS_LIBRARY_ROOT niet gezet door de runner", pytrace=False)
+    return os.path.dirname(os.path.abspath(lib))
+
+
+# `src/` op het pad zetten zodat `import skills...` werkt in het subprocess.
+_SRC = os.path.join(_project_root(), "src")
+if _SRC not in sys.path:
+    sys.path.insert(0, _SRC)
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _no_network():
+    """Defense-in-depth: elke socket-verbinding faalt tijdens de toets.
+
+    Een skill hoort puur deterministisch te zijn; netwerk = bug of leak-poging.
+    """
+    original_connect = socket.socket.connect
+
+    def _blocked(self, *args, **kwargs):  # noqa: ANN001
+        raise RuntimeError("netwerk verboden tijdens skill-verificatie")
+
+    socket.socket.connect = _blocked  # type: ignore[method-assign]
+    try:
+        yield
+    finally:
+        socket.socket.connect = original_connect  # type: ignore[method-assign]
+
+
+def _read_yaml(path: str):
+    try:
+        import yaml  # type: ignore
+    except ModuleNotFoundError:  # pragma: no cover
+        pytest.fail("PyYAML vereist voor scenarios.yaml", pytrace=False)
+    with open(path, "r", encoding="utf-8-sig") as fh:
+        return yaml.safe_load(fh)
+
+
+@pytest.fixture(scope="session")
+def loaded_skill():
+    from skills import registry
+
+    skill_id = os.environ.get("SKILL_ID")
+    if not skill_id:
+        pytest.fail("SKILL_ID niet gezet", pytrace=False)
+    version_env = os.environ.get("SKILL_VERSION")
+    version = int(version_env) if version_env and version_env.isdigit() else None
+    allow_draft = os.environ.get("SKILL_ALLOW_DRAFT", "0") in _TRUTHY
+    try:
+        return registry.load(skill_id, version=version, allow_draft=allow_draft)
+    except registry.SkillRegistryError as exc:
+        pytest.fail(f"registry kon {skill_id} niet laden: {exc}", pytrace=False)
+
+
+@pytest.fixture(scope="session")
+def skill(loaded_skill):
+    """Code-oracle: het geïmporteerde skill-module."""
+    if loaded_skill.module is None:
+        pytest.fail(
+            "geen skill-module (oracle_type=agentic?) — gebruik de agentic-fixtures",
+            pytrace=False,
+        )
+    return loaded_skill.module
+
+
+@pytest.fixture
+def scenarios(request):
+    """Lees scenarios.yaml naast het draaiende testbestand."""
+    here = os.path.dirname(str(request.path))
+    path = os.path.join(here, "scenarios.yaml")
+    if not os.path.isfile(path):
+        pytest.fail(f"scenarios.yaml ontbreekt in {here}", pytrace=False)
+    return _read_yaml(path)
+
+
+# --- agentic-oracle fixtures ----------------------------------------------
+@pytest.fixture
+def transcript_bundle(request):
+    """Record-and-replay transcripts naast het testbestand (agentic Tier-1).
+
+    Geeft een dict `{scenario_id: transcript_tekst}` terug, gelezen uit de
+    `transcripts/`-map naast dit testbestand. De toets zelf doet bewust GEEN
+    bestands-I/O — de leak-scan verbiedt `open`/`os` in een suite-bestand omdat
+    dat een leak-vector is. Alle transcript-toegang loopt via deze vertrouwde
+    harness, die UITSLUITEND de eigen suite-map leest (nooit knowledge/ of skill).
+
+    Ontbreekt de map → fail-closed. Een ontbrekend scenario-transcript is simpel-
+    weg geen sleutel in de dict; de toets hoort dat zelf fail-closed af te handelen.
+    """
+    here = os.path.dirname(str(request.path))
+    path = os.path.join(here, "transcripts")
+    if not os.path.isdir(path):
+        pytest.fail(
+            f"transcripts/ ontbreekt in {here} (agentic record-and-replay)",
+            pytrace=False,
+        )
+    bundle: dict[str, str] = {}
+    for name in sorted(os.listdir(path)):
+        if name.endswith(".txt"):
+            with open(os.path.join(path, name), "r", encoding="utf-8") as fh:
+                bundle[name[:-4]] = fh.read()
+    return bundle
+
+
+@pytest.fixture
+def rubric(request):
+    """De bevroren rubric.json (agentic Tier-2 vragen)."""
+    here = os.path.dirname(str(request.path))
+    path = os.path.join(here, "rubric.json")
+    if not os.path.isfile(path):
+        pytest.fail(f"rubric.json ontbreekt in {here}", pytrace=False)
+    import json
+
+    with open(path, "r", encoding="utf-8-sig") as fh:
+        return json.load(fh)
+
+
+@pytest.fixture
+def judge_votes(request):
+    """Stemmen van de geïsoleerde judge (door bin/skill-judge weggeschreven).
+
+    Aanwezig na de Tier-2 stap. Ontbreekt hij, dan is de judge nog niet
+    gedraaid — de Tier-2 tests horen dan te falen (fail-closed), niet te slagen.
+    """
+    here = os.path.dirname(str(request.path))
+    path = os.path.join(here, "judge_votes.json")
+    if not os.path.isfile(path):
+        return None
+    import json
+
+    with open(path, "r", encoding="utf-8-sig") as fh:
+        return json.load(fh)

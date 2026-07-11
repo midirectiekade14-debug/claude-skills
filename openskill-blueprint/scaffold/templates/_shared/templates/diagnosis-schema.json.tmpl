@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openskill/diagnosis-schema",
+  "title": "Skill-toets diagnose",
+  "description": "Verplicht oordeel bij elke rode test in de REFINE-fase. De verifier kiest exact één kind en bewijst het; de assertion wordt NOOIT naar de skill toe gebogen.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["skill_id", "version", "round", "anchor_id", "kind", "evidence", "resolution"],
+  "properties": {
+    "skill_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "round": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3,
+      "description": "REFINE telt maximaal 3 ronden; daarna QUARANTINE."
+    },
+    "anchor_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "test_name": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["bug", "gap", "anchor_error"],
+      "description": "bug=skill fout · gap=skill mist gedrag · anchor_error=de claim klopt niet."
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Concreet bewijs: failing-assertion, verwachte vs werkelijke waarde, of bron-excerpt dat de anchor weerlegt."
+    },
+    "resolution": {
+      "type": "string",
+      "enum": ["fix_skill", "extend_skill", "correct_anchor", "quarantine"],
+      "description": "Gekozen actie. correct_anchor mag ALLEEN bij kind=anchor_error met bron-bewijs."
+    },
+    "pass_rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Pass-rate na deze ronde; freeze vereist exact 1.0."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "resolution": { "const": "correct_anchor" } } },
+      "then": { "properties": { "kind": { "const": "anchor_error" } } }
+    }
+  ]
+}

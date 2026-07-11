@@ -1,0 +1,17 @@
+"""OpenSkill runtime — gegenereerd door openskill-blueprint scaffold.
+
+Lagen:
+  contract  — het publieke skill-interface (vul de domein-slots in)
+  anchors   — k^v loader + validatie (collect-all, confidence-gate)
+  runner    — pytest-runner + AST-leak-scan + coverage-handshake + audit
+  registry  — laadt UITSLUITEND frozen skills (de productie-gate)
+  sandbox   — jouw deterministische ground-truth-engine (domein-slot)
+
+Niets in deze package mag netwerk of een LLM aanroepen: skills zijn pure,
+deterministische artefacten. De enige LLM in de pijplijn is de geïsoleerde
+verifier (suite-bouw) en — bij oracle_type=agentic — de geïsoleerde judge.
+"""
+
+from __future__ import annotations
+
+__all__ = ["contract", "anchors", "runner", "registry", "sandbox"]

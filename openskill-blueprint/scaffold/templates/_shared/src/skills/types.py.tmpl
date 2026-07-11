@@ -1,0 +1,28 @@
+"""Gedeelde output-types — DOMEIN-SLOT.
+
+De OpenSkill-firewall is domein-onafhankelijk; de TYPES die een skill teruggeeft
+zijn dat niet. Vervang de voorbeeld-dataclass hieronder door de getypte feiten
+die JOUW skill produceert. Eisen die de blauwdruk wél oplegt:
+
+  * Elke output is `@dataclass(frozen=True, slots=True)` — onveranderlijk +
+    geheugen-compact, zodat 'gelijke input -> byte-identieke output' afdwingbaar
+    is en de audit-journal het voorstel exact kan vastleggen.
+  * `from __future__ import annotations` bovenaan elke module (lazy annotations).
+  * Geen netwerk, geen LLM, geen tijd/random in de constructie — puur afgeleid
+    van de input.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+
+# ---------------------------------------------------------------------------
+# TODO(domein): vervang dit voorbeeld door je eigen output-types.
+# ---------------------------------------------------------------------------
+@dataclass(frozen=True, slots=True)
+class Result:
+    """Voorbeeld-output. Vervang door je domein-feiten."""
+
+    label: str
+    score: float

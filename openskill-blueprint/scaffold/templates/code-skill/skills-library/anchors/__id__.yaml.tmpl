@@ -1,0 +1,24 @@
+# Anchors voor `{{SKILL_ID}}` — k^v: de ENIGE inhoudelijke file die de geïsoleerde
+# verifier ziet. Elke anchor is een onafhankelijk verifieerbare claim met bron.
+# Valideer:  python -m skills.anchors validate skills-library/anchors/{{SKILL_ID}}.yaml
+#
+# Vervang de voorbeeld-anchor door je echte claims. Houd vast:
+#   * id snake_case, uniek
+#   * type ∈ invariant | range | reference | format
+#   * assertion: boolean-expr over bindings + whitelisted builtins (geen dunder/lambda/import)
+#   * bindings-origin ∈ scenario | sandbox | skill_output | derived | constant
+#   * sources: niet-leeg (bron die de claim draagt)
+#   * confidence ≥ 0.8 ⇒ blocking (moet groen vóór freeze)
+schema: anchors/v1
+oracle_type: code
+anchors:
+  - id: example_invariant
+    type: invariant
+    claim: "TODO(domein): formuleer de invariant die altijd moet gelden."
+    assertion: "abs(result.score - reference) <= 1e-6"
+    bindings:
+      result: skill_output
+      reference: sandbox
+    sources:
+      - "TODO: bron-verwijzing (doc/sectie/url) die deze claim onderbouwt"
+    confidence: 0.9

@@ -1,0 +1,26 @@
+"""Skill `{{SKILL_ID}}` v{{VERSION}} — DOMEIN-SLOT. Pure deterministische functie.
+
+Harde eisen (gelijk aan de trading-skill-discipline):
+  * Geen netwerk, geen LLM, geen tijd/random — gelijke input → byte-identieke output.
+  * `run` is een pure functie input → Result.
+  * SKILL_ID / SKILL_VERSION zijn verplicht; de registry weigert het module anders.
+
+De skill is de BRON, niet de toets. Hij hangt NIET af van src/skills/sandbox/
+(dat is de onafhankelijke grondwaarheid van de verifier — afhankelijkheid daarvan
+zou de skill tegen zichzelf toetsen).
+
+Het placeholder-`run` hieronder is bewust triviaal (identiteit op payload) zodat de
+gegenereerde voorbeeld-anchor meteen groen draait. Vervang door je echte logica.
+"""
+
+from __future__ import annotations
+
+from skills.types import Result
+
+SKILL_ID = "{{SKILL_ID}}"
+SKILL_VERSION = {{VERSION}}
+
+
+def run(payload: float) -> Result:
+    """TODO(domein): implementeer de skill. Pure functie input → Result."""
+    return Result(label="{{SKILL_ID}}", score=float(payload))

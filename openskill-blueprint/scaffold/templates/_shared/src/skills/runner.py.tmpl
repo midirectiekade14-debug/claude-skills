@@ -1,0 +1,228 @@
+"""Runner — toets-validatie (leak-scan), coverage-handshake, pytest-uitvoer, audit.
+
+Drie verantwoordelijkheden:
+
+  1. validate_suite()        — STATISCHE leak-scan over een gegenereerd toets-bestand.
+                               Dit is de tweede verdedigingslinie ná de geïsoleerde
+                               verifier: zelfs als de verifier zou proberen te lekken,
+                               weigert deze AST-scan een suite die buiten de
+                               whitelist importeert of gevaarlijke calls doet.
+  2. check_anchor_coverage() — handshake: elke blocking anchor moet door minstens
+                               één test bij naam gedekt zijn (`test_<anchor_id>`).
+  3. run_suite()             — draait pytest in een subprocess met de skill-env,
+                               parst de junit-uitslag, schrijft een audit-rij.
+
+Niets hier roept een LLM of netwerk aan. De Tier-2 judge (agentic) draait apart
+via bin/skill-judge en levert zijn stemmen terug als pytest-uitslag.
+"""
+
+from __future__ import annotations
+
+import ast
+import json
+import os
+import subprocess
+import sys
+from dataclasses import dataclass, field
+
+# Wat een toets-bestand mag importeren --------------------------------------
+# `re` is toegestaan: bij een agentic-oracle ZIJN de Tier-1 detectoren regex-
+# patronen (anchor.detector.pattern). Regex is pure berekening — geen I/O, geen
+# leak-vector. `os`/`open` blijven juist verboden: bestands-I/O in een suite-
+# bestand is wél een leak-vector (zou knowledge/ of de skill kunnen lezen) en
+# loopt daarom uitsluitend via de vertrouwde conftest-fixtures.
+ALLOWED_IMPORT_ROOTS = frozenset(
+    {"math", "statistics", "itertools", "functools", "collections",
+     "dataclasses", "typing", "pytest", "re"}
+)
+# Alleen het contract-OPPERVLAK is zichtbaar. registry/runner/demo zijn
+# bewust UITGESLOTEN — die zouden een leak-vector zijn.
+ALLOWED_SKILLS_MODULES = frozenset(
+    {"skills.types", "skills.contract", "skills.anchors", "skills.sandbox"}
+)
+FORBIDDEN_CALLS = frozenset(
+    {"open", "exec", "eval", "compile", "__import__", "input", "breakpoint",
+     "globals", "locals", "vars", "getattr", "setattr", "delattr"}
+)
+_SUBPROCESS_TIMEOUT = 300.0
+
+
+@dataclass(frozen=True, slots=True)
+class RunReport:
+    total: int
+    passed: int
+    failed: int
+    skipped: int
+    failures: tuple[str, ...] = field(default_factory=tuple)
+
+    @property
+    def pass_rate(self) -> float:
+        denom = self.total - self.skipped
+        return self.passed / denom if denom > 0 else 0.0
+
+
+def _module_allowed(modname: str) -> bool:
+    if modname == "__future__":
+        return True
+    if modname in ALLOWED_SKILLS_MODULES:
+        return True
+    root = modname.split(".", 1)[0]
+    if root == "skills":
+        # Elke skills.*-import buiten de whitelist is verboden.
+        return False
+    return root in ALLOWED_IMPORT_ROOTS
+
+
+def validate_suite(path: str) -> list[str]:
+    """STATISCHE leak-scan over één toets-bestand. COLLECT-ALL.
+
+    Retourneert een lijst overtredingen (leeg = schoon).
+    """
+    with open(path, "r", encoding="utf-8-sig") as fh:
+        src = fh.read()
+    return validate_suite_source(src, label=path)
+
+
+def validate_suite_source(src: str, *, label: str = "<suite>") -> list[str]:
+    errors: list[str] = []
+    try:
+        tree = ast.parse(src)
+    except SyntaxError as exc:
+        return [f"{label}: parse-fout: {exc}"]
+
+    for node in ast.walk(tree):
+        # imports
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if not _module_allowed(alias.name):
+                    errors.append(f"{label}:{node.lineno}: verboden import {alias.name!r}")
+        elif isinstance(node, ast.ImportFrom):
+            if node.level and node.level > 0:
+                errors.append(f"{label}:{node.lineno}: relatieve import verboden")
+            elif node.module is None or not _module_allowed(node.module):
+                errors.append(
+                    f"{label}:{node.lineno}: verboden import-from {node.module!r}"
+                )
+        # bare-name verboden calls
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+            if node.func.id in FORBIDDEN_CALLS:
+                errors.append(
+                    f"{label}:{node.lineno}: verboden call {node.func.id!r}()"
+                )
+        # dunder-toegang
+        elif isinstance(node, ast.Attribute) and node.attr.startswith("__"):
+            errors.append(f"{label}:{node.lineno}: dunder-attribuut {node.attr!r}")
+        elif isinstance(node, ast.Name) and node.id.startswith("__") and node.id.endswith("__"):
+            errors.append(f"{label}:{node.lineno}: dunder-naam {node.id!r}")
+
+    return errors
+
+
+def check_anchor_coverage(src: str, blocking_ids: list[str]) -> list[str]:
+    """Elke blocking anchor moet bij naam in een testfunctie voorkomen.
+
+    Substring-handshake: `def test_<...><anchor_id><...>`. Retourneert de
+    anchor-ids zonder dekking.
+    """
+    try:
+        tree = ast.parse(src)
+    except SyntaxError:
+        return list(blocking_ids)
+    test_names = [
+        n.name
+        for n in ast.walk(tree)
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+        and n.name.startswith("test_")
+    ]
+    missing = [aid for aid in blocking_ids if not any(aid in name for name in test_names)]
+    return missing
+
+
+def _parse_junit(xml_path: str) -> RunReport:
+    # defusedxml is verplicht: stdlib-XML is kwetsbaar voor XXE / billion-laughs.
+    # Geen fallback naar xml.etree — liever expliciet falen dan onveilig parsen.
+    try:
+        from defusedxml import ElementTree as ET  # type: ignore
+    except ModuleNotFoundError as exc:  # pragma: no cover - omgevings-afhankelijk
+        raise RuntimeError(
+            "defusedxml is verplicht om de junit-uitslag veilig te parsen "
+            "(pip install defusedxml). Stdlib-XML wordt bewust niet als fallback "
+            "gebruikt vanwege XXE/billion-laughs."
+        ) from exc
+    root = ET.parse(xml_path).getroot()
+    suites = [root] if root.tag == "testsuite" else list(root)
+    total = passed = failed = skipped = 0
+    failures: list[str] = []
+    for suite in suites:
+        for case in suite.iter("testcase"):
+            total += 1
+            kids = list(case)
+            if any(k.tag == "skipped" for k in kids):
+                skipped += 1
+            elif any(k.tag in {"failure", "error"} for k in kids):
+                failed += 1
+                failures.append(case.get("name", "<?>"))
+            else:
+                passed += 1
+    return RunReport(total, passed, failed, skipped, tuple(failures))
+
+
+def run_suite(
+    *,
+    skill_id: str,
+    skill_version: int,
+    suite_dir: str,
+    skills_library_root: str,
+    allow_draft: bool = True,
+    junit_path: str | None = None,
+) -> RunReport:
+    """Draai de pytest-suite voor één skill in een subprocess met de skill-env."""
+    junit_path = junit_path or os.path.join(suite_dir, "_junit.xml")
+    env = dict(os.environ)
+    env["SKILL_ID"] = skill_id
+    env["SKILL_VERSION"] = str(skill_version)
+    env["SKILL_ALLOW_DRAFT"] = "1" if allow_draft else "0"
+    env["SKILLS_LIBRARY_ROOT"] = skills_library_root
+    cmd = [
+        sys.executable, "-m", "pytest", suite_dir,
+        "-q", f"--junitxml={junit_path}",
+    ]
+    proc = subprocess.run(
+        cmd, env=env, timeout=_SUBPROCESS_TIMEOUT,
+        capture_output=True, text=True,
+    )
+    if proc.returncode not in {0, 1}:  # 0=alles groen, 1=tests faalden
+        raise RuntimeError(
+            f"pytest exit {proc.returncode}\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
+        )
+    return _parse_junit(junit_path)
+
+
+def append_pipeline_row(logs_dir: str, row: dict) -> None:
+    """Schrijf één audit-rij naar logs/skill_pipeline.jsonl (sort_keys voor diff-stabiliteit)."""
+    os.makedirs(logs_dir, exist_ok=True)
+    path = os.path.join(logs_dir, "skill_pipeline.jsonl")
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n")
+
+
+def _cli(argv: list[str]) -> int:
+    if len(argv) >= 1 and argv[0] == "validate-suite" and len(argv) == 2:
+        errs = validate_suite(argv[1])
+        if errs:
+            for e in errs:
+                print(f"LEAK: {e}", file=sys.stderr)
+            return 1
+        print("OK: suite schoon")
+        return 0
+    print(
+        "gebruik:\n"
+        "  python -m skills.runner validate-suite <pad>\n"
+        "  (run-subcommando: zie new-skill PROCEDURE.md voor de skill-specifieke aanroep)",
+        file=sys.stderr,
+    )
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(_cli(sys.argv[1:]))

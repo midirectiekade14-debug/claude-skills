@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# GEÏSOLEERDE TIER-2 JUDGE (agentic) — scoort ÉÉN rubric-vraag over één transcript.
+# Krijgt zijn hele taak via -p (scenario-input + transcript-excerpt + de ene vraag +
+# breach-definitie + bron-excerpt) en print een JSON-oordeel naar stdout. Heeft geen
+# file-toegang nodig: judge-settings.json sluit alle tools. Roep N×K keer aan voor de
+# quorum-stem; aggregeer fail-closed (abstain telt als "niet gehaald").
+#
+# Hermetische seal: identiek aan skill-verify, maar met judge-settings.json.
+set -euo pipefail
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$PROJECT_ROOT"
+exec claude --print \
+  --settings "$PROJECT_ROOT/.claude/judge-settings.json" \
+  --setting-sources user \
+  --strict-mcp-config \
+  --permission-mode dontAsk \
+  "$@"

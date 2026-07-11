@@ -1,0 +1,28 @@
+"""Sandbox — deterministische ground-truth-engine. DOMEIN-SLOT.
+
+De verifier mag deze module zien (hij staat op de whitelist in runner.py). Hier
+woont jouw *onafhankelijke* referentie-berekening: een pure-stdlib, byte-identieke
+implementatie van het fenomeen waartegen de skill wordt getoetst. De verifier
+gebruikt 'm om scenario-inputs naar verwachte waarden te rekenen, ZONDER de skill
+te zien.
+
+Harde eisen:
+  * Pure stdlib, geen netwerk, geen LLM, geen tijd/random.
+  * Gelijke input → byte-identieke output (geen drijvende-komma-verrassingen
+    waar het telt; rond bewust af waar nodig).
+  * Onafhankelijk van skill.py — anders toets je de skill tegen zichzelf.
+
+Het voorbeeld hieronder is opzettelijk triviaal zodat de package importeert en de
+selftest groen draait. Vervang het door je eigen engine.
+"""
+
+from __future__ import annotations
+
+
+def reference(payload: float) -> float:
+    """TODO(domein): vervang door je deterministische referentie-berekening.
+
+    Triviaal placeholder-voorbeeld: identiteit. Bestaat alleen zodat de import
+    en de selftest werken.
+    """
+    return float(payload)

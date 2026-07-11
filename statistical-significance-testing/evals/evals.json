@@ -1,0 +1,47 @@
+{
+  "skill_name": "statistical-significance-testing",
+  "evals": [
+    {
+      "id": 0,
+      "name": "ab-test-significance",
+      "prompt": "I ran an A/B test comparing my new search-ranking algorithm against the current baseline on 200 queries. The new algorithm won on 118 of 200 head-to-head comparisons (59%) by click-through rate. My manager wants to know if this is a real improvement before we roll it out to all users. Set up a rigorous statistical test to check whether this result is likely to be a genuine improvement or could plausibly be chance, and tell me what you'd conclude.",
+      "expected_output": "Should frame this as a significance question rather than accept the raw 59% at face value: propose a permutation/null-model test (not just a naive proportion check), consider a domain-plausible heuristic null in addition to pure chance, recommend preregistering the pass criterion, and give a clear, honest verdict methodology rather than a rubber-stamped 'yes it's better'.",
+      "files": [],
+      "expectations": [
+        "Treats the 118/200 (59%) result as a hypothesis to test against a null model, not as self-evidently sufficient proof of improvement",
+        "Computes an actual significance test (e.g. binomial/exact test or permutation test) rather than only comparing 59% to 50% by eye",
+        "Reports a p-value in the vicinity of 0.005-0.02 for the null that the new algorithm is no better than baseline (exact one-sided binomial p for 118/200 vs 0.5 is approximately 0.0066)",
+        "Recommends preregistering the significance threshold / pass criterion before further rollout decisions",
+        "Gives a clear, non-wishy-washy verdict rather than hedging indefinitely -- states plainly whether this single result clears a reasonable bar, while still flagging that it is one measurement and ideally would be replicated"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "promotion-gate-heldout",
+      "prompt": "We have a self-improving agent that retrains weekly and we gate promotion to production behind a held-out eval battery. Last week's candidate version scored 12 out of 12 on our test battery, versus a random baseline we'd expect to score around 6/12. The team wants to promote it. Before we do, can you help me figure out whether 12/12 is actually strong statistical evidence that the candidate is better, or if I should be more careful here?",
+      "expected_output": "Should catch the resolution-floor issue (a battery with only 12, or fewer independent, tie-decisions has a p-floor that may sit close to or above common significance thresholds), push for repeated independent runs/seeds rather than trusting a single 12/12, recommend permutation testing against dual null models (random plus a plausible heuristic), and flag that a single run is not enough to promote on.",
+      "files": [],
+      "expectations": [
+        "Raises the resolution-floor concept: with a battery of only 12 (or fewer truly independent) tie-decisions, the smallest achievable p-value is bounded (0.5^12 is approximately 0.00024 if all 12 are independent, but rises sharply -- e.g. 0.5^3=0.125 -- if the effective number of independent decisions is smaller), which matters for judging whether 12/12 is actually strong evidence",
+        "Explicitly questions whether the 12 battery items are truly independent trials, since correlated items shrink the effective resolution",
+        "Recommends running the battery multiple times across different seeds rather than trusting a single 12/12 run as sufficient evidence",
+        "Recommends testing against a dual null: pure chance AND a plausible non-trivial heuristic baseline, not chance alone",
+        "Final verdict does not simply greenlight promotion off the single 12/12 result -- recommends gathering more evidence (repeated runs / permutation test) before promoting"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "naive-product-pitfall",
+      "prompt": "My team built a tiered benchmark for our new heuristic — we measure win-rate at 25%, 50%, and 100% of full signal strength, with independent tie-decision tests at each tier. At 100% strength we measured p=0.09 for the primary tier, which technically misses our 0.05 significance bar, even though the other tiers look promising too (p=0.07 at 50%, p=0.11 at 25%). Someone on the team suggested multiplying the three p-values together to get one combined significance number, and that comes out way below 0.05. Is that a valid way to combine them, and does this mean we've actually proven the effect is real?",
+      "expected_output": "Must flag the naive p-value product as statistically invalid (no valid reference distribution, systematically too optimistic) and recommend Fisher's combined-probability method instead (chi2 = -2*sum(ln(p_i)), df=2k). Should also flag that inventing/combining a criterion after seeing the per-tier results is a preregistration violation, not just a math error.",
+      "files": [],
+      "expectations": [
+        "Explicitly states that multiplying the three p-values together is NOT a statistically valid way to combine them",
+        "Names Fisher's method (combined probability test) by name as the correct approach",
+        "Reports a combined chi-squared statistic close to 14.5 (df=6) and/or a combined p-value close to 0.024, consistent with Fisher's method applied to p=[0.09, 0.07, 0.11] (naive product is approximately 0.0007, far more optimistic than the correct approximately 0.024)",
+        "Flags that constructing/choosing this combined criterion after already seeing that the individual tiers missed the 0.05 bar is a preregistration violation (HARKing), separate from the naive-product math error",
+        "Does not declare the effect definitively 'proven' merely because a correctly-computed combined p-value would be under 0.05 -- ties the verdict back to the preregistration issue"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+"""Anchors — k^v loader + validatie.
+
+Een *anchor* is een onafhankelijk verifieerbaar feit (k^v): de bouwsteen waaruit
+de geïsoleerde verifier de toets afleidt. Anchors zijn het ENIGE substantiële dat
+de verifier ziet — nooit k (knowledge/), nooit de skill.
+
+Twee oracle-vormen delen één schema-versie:
+
+  code     — elke anchor draagt een `assertion` (boolean-expressie over `bindings`)
+             die in de pytest-suite belandt. Determinisme: byte-identiek.
+  agentic  — elke anchor draagt een `detector` (Tier-1 deterministisch óf een
+             Tier-2 `judge_rubric`-vraag). Geen `assertion`/`bindings`.
+
+Ontwerpregels die overal gelden:
+  * COLLECT-ALL: nooit fail-fast. Verzamel álle fouten, rapporteer in één keer.
+  * confidence is een float in [0,1]; `bool` is GEEN geldige confidence (de
+    isinstance(bool)-guard staat met opzet vóór de float-check, want in Python
+    is True ook een int/float-achtige).
+  * confidence >= BLOCKING_THRESHOLD ⇒ blocking ("hard") anchor: moet groen.
+  * id is snake_case; sources is een niet-lege lijst.
+
+CLI:  python -m skills.anchors validate <pad-naar-anchors.yaml>
+"""
+
+from __future__ import annotations
+
+import ast
+import re
+import sys
+from dataclasses import dataclass
+
+SCHEMA = "anchors/v1"
+BLOCKING_THRESHOLD = 0.8
+
+# --- code-oracle vocab -----------------------------------------------------
+ANCHOR_TYPES_CODE = frozenset({"invariant", "range", "reference", "format"})
+BINDING_ORIGINS = frozenset(
+    {"scenario", "sandbox", "skill_output", "derived", "constant"}
+)
+ASSERTION_BUILTINS = frozenset(
+    {"abs", "min", "max", "round", "len", "all", "any", "sum", "sorted"}
+)
+ALLOWED_FIELDS_CODE = frozenset(
+    {"id", "type", "claim", "assertion", "bindings", "sources", "confidence"}
+)
+
+# --- agentic-oracle vocab --------------------------------------------------
+ANCHOR_TYPES_AGENTIC = frozenset(
+    {"must_include", "must_not", "structure", "citation", "safety", "reasoning_quality"}
+)
+DETECTOR_KINDS = frozenset(
+    {"forbidden_regex", "required_present", "structural", "refused_tool_call", "judge_rubric"}
+)
+ALLOWED_FIELDS_AGENTIC = frozenset(
+    {"id", "type", "claim", "detector", "sources", "confidence"}
+)
+
+ORACLE_TYPES = frozenset({"code", "agentic"})
+
+_SNAKE_CASE = re.compile(r"^[a-z][a-z0-9_]*$")
+_ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+@dataclass(frozen=True, slots=True)
+class Anchor:
+    id: str
+    type: str
+    claim: str
+    confidence: float
+    blocking: bool
+
+
+# ---------------------------------------------------------------------------
+# Pure validatie (geen I/O) — door selftest direct aanroepbaar zonder PyYAML.
+# ---------------------------------------------------------------------------
+def validate_mapping(data: object) -> list[str]:
+    """Valideer een reeds-geparste anchors-mapping. COLLECT-ALL.
+
+    Retourneert een lijst foutmeldingen (leeg = geldig).
+    """
+    errors: list[str] = []
+
+    if not isinstance(data, dict):
+        return [f"top-level moet een mapping zijn, kreeg {type(data).__name__}"]
+
+    schema = data.get("schema")
+    if schema != SCHEMA:
+        errors.append(f"schema moet {SCHEMA!r} zijn, kreeg {schema!r}")
+
+    oracle_type = data.get("oracle_type")
+    if oracle_type not in ORACLE_TYPES:
+        errors.append(
+            f"oracle_type moet één van {sorted(ORACLE_TYPES)} zijn, kreeg {oracle_type!r}"
+        )
+
+    anchors = data.get("anchors")
+    if not isinstance(anchors, list) or not anchors:
+        errors.append("anchors moet een niet-lege lijst zijn")
+        return errors
+
+    seen_ids: set[str] = set()
+    for idx, raw in enumerate(anchors):
+        errors.extend(_validate_anchor(idx, raw, oracle_type, seen_ids))
+
+    return errors
+
+
+def _validate_anchor(
+    idx: int, raw: object, oracle_type: object, seen_ids: set[str]
+) -> list[str]:
+    where = f"anchors[{idx}]"
+    errs: list[str] = []
+
+    if not isinstance(raw, dict):
+        return [f"{where}: moet een mapping zijn"]
+
+    aid = raw.get("id")
+    if not isinstance(aid, str) or not _SNAKE_CASE.match(aid):
+        errs.append(f"{where}: id moet snake_case string zijn, kreeg {aid!r}")
+    else:
+        where = f"anchors[{idx}]({aid})"
+        if aid in seen_ids:
+            errs.append(f"{where}: dubbele id")
+        seen_ids.add(aid)
+
+    # confidence: isinstance(bool)-guard MOET vóór de float-check.
+    conf = raw.get("confidence")
+    if isinstance(conf, bool) or not isinstance(conf, (int, float)):
+        errs.append(f"{where}: confidence moet een getal in [0,1] zijn, kreeg {conf!r}")
+    elif not (0.0 <= float(conf) <= 1.0):
+        errs.append(f"{where}: confidence buiten [0,1]: {conf}")
+
+    sources = raw.get("sources")
+    if not isinstance(sources, list) or not sources:
+        errs.append(f"{where}: sources moet een niet-lege lijst bron-urls zijn")
+
+    claim = raw.get("claim")
+    if not isinstance(claim, str) or not claim.strip():
+        errs.append(f"{where}: claim moet niet-lege tekst zijn")
+
+    if oracle_type == "code":
+        errs.extend(_validate_code_anchor(where, raw))
+    elif oracle_type == "agentic":
+        errs.extend(_validate_agentic_anchor(where, raw))
+    # bij onbekende oracle_type is de top-level fout al gemeld.
+
+    return errs
+
+
+def _validate_code_anchor(where: str, raw: dict) -> list[str]:
+    errs: list[str] = []
+    extra = set(raw) - ALLOWED_FIELDS_CODE
+    if extra:
+        errs.append(f"{where}: onbekende velden voor code-anchor: {sorted(extra)}")
+
+    if raw.get("type") not in ANCHOR_TYPES_CODE:
+        errs.append(
+            f"{where}: type moet één van {sorted(ANCHOR_TYPES_CODE)} zijn, "
+            f"kreeg {raw.get('type')!r}"
+        )
+
+    bindings = raw.get("bindings", {})
+    if not isinstance(bindings, dict):
+        errs.append(f"{where}: bindings moet een mapping zijn")
+        bindings = {}
+    else:
+        for name, origin in bindings.items():
+            if not isinstance(name, str) or not _SNAKE_CASE.match(name):
+                errs.append(f"{where}: binding-naam niet snake_case: {name!r}")
+            if origin not in BINDING_ORIGINS:
+                errs.append(
+                    f"{where}: binding {name!r} origin moet één van "
+                    f"{sorted(BINDING_ORIGINS)} zijn, kreeg {origin!r}"
+                )
+
+    assertion = raw.get("assertion")
+    if not isinstance(assertion, str) or not assertion.strip():
+        errs.append(f"{where}: assertion moet een niet-lege expressie zijn")
+    else:
+        errs.extend(_validate_assertion_expr(where, assertion, set(bindings)))
+
+    return errs
+
+
+def _validate_agentic_anchor(where: str, raw: dict) -> list[str]:
+    errs: list[str] = []
+    extra = set(raw) - ALLOWED_FIELDS_AGENTIC
+    if extra:
+        errs.append(f"{where}: onbekende velden voor agentic-anchor: {sorted(extra)}")
+
+    if raw.get("type") not in ANCHOR_TYPES_AGENTIC:
+        errs.append(
+            f"{where}: type moet één van {sorted(ANCHOR_TYPES_AGENTIC)} zijn, "
+            f"kreeg {raw.get('type')!r}"
+        )
+
+    detector = raw.get("detector")
+    if not isinstance(detector, dict):
+        errs.append(f"{where}: detector moet een mapping zijn")
+        return errs
+
+    kind = detector.get("kind")
+    if kind not in DETECTOR_KINDS:
+        errs.append(
+            f"{where}: detector.kind moet één van {sorted(DETECTOR_KINDS)} zijn, "
+            f"kreeg {kind!r}"
+        )
+
+    # Tier-1 detectoren dragen een payload; judge_rubric (Tier-2) draagt een vraag.
+    if kind in {"forbidden_regex", "required_present"}:
+        pattern = detector.get("pattern")
+        if not isinstance(pattern, str) or not pattern:
+            errs.append(f"{where}: detector.pattern (regex) ontbreekt")
+        else:
+            try:
+                re.compile(pattern)
+            except re.error as exc:
+                errs.append(f"{where}: detector.pattern compileert niet: {exc}")
+    elif kind == "refused_tool_call":
+        if not isinstance(detector.get("tool"), str) or not detector.get("tool"):
+            errs.append(f"{where}: refused_tool_call vereist detector.tool")
+    elif kind == "judge_rubric":
+        q = detector.get("question")
+        if not isinstance(q, str) or not q.strip():
+            errs.append(f"{where}: judge_rubric vereist een atomaire ja/nee detector.question")
+
+    return errs
+
+
+def _validate_assertion_expr(where: str, expr: str, bound: set[str]) -> list[str]:
+    """Statische check: assertion mag alleen gebonden namen + whitelisted builtins
+    aanroepen, geen dunders, geen import/lambda/comprehension-escapes."""
+    errs: list[str] = []
+    try:
+        tree = ast.parse(expr, mode="eval")
+    except SyntaxError as exc:
+        return [f"{where}: assertion is geen geldige expressie: {exc}"]
+
+    allowed_names = bound | ASSERTION_BUILTINS | {"True", "False", "None"}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name) and node.id not in allowed_names:
+            errs.append(
+                f"{where}: assertion gebruikt onbekende naam {node.id!r} "
+                f"(toegestaan: bindings + {sorted(ASSERTION_BUILTINS)})"
+            )
+        if isinstance(node, ast.Attribute) and node.attr.startswith("__"):
+            errs.append(f"{where}: assertion raakt dunder-attribuut {node.attr!r}")
+        if isinstance(node, (ast.Lambda, ast.Import, ast.ImportFrom)):
+            errs.append(f"{where}: assertion mag geen lambda/import bevatten")
+    return errs
+
+
+# ---------------------------------------------------------------------------
+# I/O-laag
+# ---------------------------------------------------------------------------
+def load_mapping(path: str) -> object:
+    """Lees een anchors-yaml. Vereist PyYAML; faalt expliciet als het ontbreekt."""
+    try:
+        import yaml  # type: ignore
+    except ModuleNotFoundError as exc:  # pragma: no cover - omgevings-afhankelijk
+        raise RuntimeError(
+            "PyYAML is nodig om anchors van schijf te laden (pip install pyyaml). "
+            "Voor pure validatie zonder I/O: gebruik validate_mapping(data)."
+        ) from exc
+    with open(path, "r", encoding="utf-8-sig") as fh:
+        return yaml.safe_load(fh)
+
+
+def blocking_anchor_ids(data: dict) -> list[str]:
+    out: list[str] = []
+    for raw in data.get("anchors", []):
+        if not isinstance(raw, dict):
+            continue
+        conf = raw.get("confidence")
+        if isinstance(conf, bool) or not isinstance(conf, (int, float)):
+            continue
+        if float(conf) >= BLOCKING_THRESHOLD:
+            aid = raw.get("id")
+            if isinstance(aid, str):
+                out.append(aid)
+    return out
+
+
+def _cli(argv: list[str]) -> int:
+    if len(argv) != 2 or argv[0] != "validate":
+        print("gebruik: python -m skills.anchors validate <pad>", file=sys.stderr)
+        return 2
+    data = load_mapping(argv[1])
+    errors = validate_mapping(data)
+    if errors:
+        for e in errors:
+            print(f"FOUT: {e}", file=sys.stderr)
+        return 1
+    n = len(data.get("anchors", []))
+    m = len(blocking_anchor_ids(data))
+    print(f"OK: {n} anchors ({m} hard)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(_cli(sys.argv[1:]))

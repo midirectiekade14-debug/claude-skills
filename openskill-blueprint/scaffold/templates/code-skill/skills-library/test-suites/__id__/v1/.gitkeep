@@ -1,0 +1,3 @@
+# Werkmap van de geïsoleerde verifier voor {{SKILL_ID}} v1.
+# De verifier schrijft hier test_*.py + scenarios.yaml. Commit deze (lege) map
+# naar git VÓÓR de skill bestaat — dat is het temporele anti-leak-bewijs.

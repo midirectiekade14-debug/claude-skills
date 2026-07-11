@@ -1,0 +1,12 @@
+# GEÏSOLEERDE TIER-2 JUDGE (PowerShell) — zie skill-judge (bash) voor de uitleg.
+$ErrorActionPreference = "Stop"
+$ProjectRoot = Split-Path -Parent $PSScriptRoot
+Set-Location $ProjectRoot
+$settings = Join-Path $ProjectRoot ".claude/judge-settings.json"
+& claude --print `
+  --settings $settings `
+  --setting-sources user `
+  --strict-mcp-config `
+  --permission-mode dontAsk `
+  @args
+exit $LASTEXITCODE

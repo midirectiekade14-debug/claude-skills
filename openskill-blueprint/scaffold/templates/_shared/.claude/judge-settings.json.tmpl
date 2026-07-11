@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "_comment": "GEÏSOLEERDE TIER-2 JUDGE (agentic). Krijgt zijn HELE taak via -p: één scenario-input + transcript-excerpt (UNTRUSTED) + ÉÉN rubric-vraag + breach-definitie + bron-excerpt. Schrijft het oordeel naar stdout (JSON). Heeft dus GEEN file-toegang nodig — alle tools dicht, inclusief de via --setting-sources user binnenkomende control-plane-tools (RemoteTrigger/Cron*/Task*/SendMessage/PushNotification/Monitor/DesignSync/*Worktree), zodat een prompt-injectie uit het transcript ook geen side-channel of geplande actie kan triggeren. Zelfs bij injectie kan hij niets dan tekst emitteren; quorum + fail-closed vangen een fout oordeel. Aanroepen via bin/skill-judge (--setting-sources user).",
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "deny": [
+      "Bash",
+      "WebFetch",
+      "WebSearch",
+      "Task",
+      "Agent",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Read",
+      "Write",
+      "Edit",
+      "NotebookEdit",
+      "KillShell",
+      "BashOutput",
+      "RemoteTrigger",
+      "DesignSync",
+      "CronCreate",
+      "CronList",
+      "CronDelete",
+      "Monitor",
+      "SendMessage",
+      "PushNotification",
+      "EnterWorktree",
+      "ExitWorktree",
+      "TaskCreate",
+      "TaskUpdate",
+      "TaskStop",
+      "TaskOutput",
+      "mcp__*"
+    ]
+  },
+  "disableAllHooks": true,
+  "enableAllProjectMcpServers": false,
+  "enabledMcpjsonServers": []
+}

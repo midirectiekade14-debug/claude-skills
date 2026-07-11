@@ -1,0 +1,46 @@
+# PROCEDURE — `{{SKILL_ID}}` v{{VERSION}} (code-oracle)
+
+De 5-fase OpenSkill-cyclus. Status loopt draft → refining → frozen | quarantined.
+De registry serveert **alleen** frozen. Doel-pass-rate voor freeze: **1.0**.
+
+## 1. ACQUIRE
+- Verzamel kennis in `skills-library/knowledge/{{SKILL_ID}}.md` (= k, vertrouwelijk).
+- Destilleer geverifieerde claims naar `skills-library/anchors/{{SKILL_ID}}.yaml` (= k^v).
+- Bouw de onafhankelijke grondwaarheid in `src/skills/sandbox/` (geen skill-afhankelijkheid).
+- Valideer de anchors:
+  `python -m skills.anchors validate skills-library/anchors/{{SKILL_ID}}.yaml`
+
+## 2. VERIFY-GEN  (GEÏSOLEERD — kerninvariant)
+- **Commit anchors + (lege) suite-map naar git VÓÓR de skill bestaat** (temporeel
+  anti-leak-bewijs).
+- Draai de geïsoleerde verifier; hij ziet alléén anchors + contract-oppervlak + sandbox:
+  `cat templates/verifier-prompt-code.md | ./bin/skill-verify`  (Windows: `bin/skill-verify.ps1`)
+- De verifier schrijft `test-suites/{{SKILL_ID}}/v{{VERSION}}/test_*.py` + `scenarios.yaml`.
+- Bevestig de firewall met `docs/skill-pipeline-leak-test.md` → **GO** vereist.
+
+## 3. SYNTHESIZE
+- Implementeer/voltooi `skills/{{SKILL_ID}}/v{{VERSION}}/skill.py` (pure functie).
+- Statische leak-scan op de gegenereerde suite:
+  `python -m skills.runner validate-suite test-suites/{{SKILL_ID}}/v{{VERSION}}/test_<...>.py`
+
+## 4. REFINE  (≤ 3 ronden)
+- Draai de suite via de runner (zie onder). Rode test ⇒ diagnose volgens
+  `templates/diagnosis-schema.json`: `bug` | `gap` | `anchor_error`.
+- **Buig de assertion NOOIT naar de skill toe.** Alleen bij `anchor_error` mét
+  bron-bewijs corrigeer je de anchor (en regenereer je de betreffende test geïsoleerd).
+- > 3 ronden zonder pass-rate 1.0 ⇒ **QUARANTINE** (status: quarantined).
+
+## 5. FREEZE
+- Pass-rate exact 1.0 + leak-test GO ⇒ zet `status: frozen`, vul `anchors_sha256`.
+- Pas daarna laadt de registry de skill in productie.
+
+## Runner-aanroep (REFINE/FREEZE)
+```python
+from skills import runner
+rep = runner.run_suite(
+    skill_id="{{SKILL_ID}}", skill_version={{VERSION}},
+    suite_dir="skills-library/test-suites/{{SKILL_ID}}/v{{VERSION}}",
+    skills_library_root="skills-library",
+)
+print(rep.pass_rate)  # freeze vereist 1.0
+```
