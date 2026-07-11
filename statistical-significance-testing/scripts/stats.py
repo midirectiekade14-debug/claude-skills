@@ -1,14 +1,14 @@
-"""Stdlib-only statistiek: chi-square survival function (even df) en Fisher's
-gecombineerde-p-methode.
+"""Stdlib-only statistics: chi-square survival function (even df) and Fisher's
+combined-probability method.
 
-Geen scipy/numpy-dependency nodig — gesloten-vorm overlevingsfunctie voor even
-vrijheidsgraden (Abramowitz & Stegun 26.4.19):
+No scipy/numpy dependency needed — closed-form survival function for even
+degrees of freedom (Abramowitz & Stegun 26.4.19):
 
     chi2_sf(x, df=2k) = exp(-x/2) * sum_{i=0}^{k-1} (x/2)^i / i!
 
-Gebruik: kopieer dit bestand direct in je project. Zie ../SKILL.md bouwsteen 4
-voor wanneer en waarom je dit nodig hebt (vooral: nooit p-waarden naief
-vermenigvuldigen als "combinatie" — gebruik fisher_combined_p).
+Usage: copy this file directly into your project. See ../SKILL.md building
+block 4 for when and why you need this (above all: never multiply p-values
+naively as a "combination" — use fisher_combined_p).
 """
 
 from __future__ import annotations
@@ -17,14 +17,14 @@ import math
 
 
 def chi2_sf(x: float, df: int) -> float:
-    """Overlevingsfunctie P(X > x) voor chi-kwadraat met even df.
+    """Survival function P(X > x) for chi-squared with even df.
 
-    Gesloten vorm (Abramowitz & Stegun 26.4.19), exact voor df=2k.
+    Closed form (Abramowitz & Stegun 26.4.19), exact for df=2k.
     """
     if df <= 0 or df % 2 != 0:
-        raise ValueError(f"df moet een positief even getal zijn, kreeg {df}")
+        raise ValueError(f"df must be a positive even number, got {df}")
     if x < 0:
-        raise ValueError(f"x moet >= 0 zijn, kreeg {x}")
+        raise ValueError(f"x must be >= 0, got {x}")
     k = df // 2
     half_x = x / 2.0
     total = 0.0
@@ -37,23 +37,23 @@ def chi2_sf(x: float, df: int) -> float:
 
 
 def fisher_combined_p(p_values: list[float]) -> tuple[float, float]:
-    """Fisher's method: combineer k onafhankelijke p-waarden.
+    """Fisher's method: combine k independent p-values.
 
     chi2 = -2 * sum(ln(p_i)), df = 2k, p_combined = chi2_sf(chi2, df).
 
     Returns (chi2, p_combined).
 
-    Belangrijk: dit is NIET hetzelfde als p1 * p2 * ... * pk (naief product).
-    Dat naieve product is statistisch ongeldig en geeft een veel te
-    optimistisch (te laag) getal — zie ../references/worked-example.md voor
-    een concreet geval waarin dit verschil het verschil maakte tussen een
-    foute en een correcte conclusie.
+    Important: this is NOT the same as p1 * p2 * ... * pk (naive product).
+    That naive product is statistically invalid and gives a far too
+    optimistic (too low) number — see ../references/worked-example.md for
+    a concrete case where this difference made the difference between a
+    wrong and a correct conclusion.
     """
     if not p_values:
-        raise ValueError("p_values mag niet leeg zijn")
+        raise ValueError("p_values must not be empty")
     for p in p_values:
         if not (0.0 < p <= 1.0):
-            raise ValueError(f"elke p-waarde moet in (0, 1] liggen, kreeg {p}")
+            raise ValueError(f"each p-value must be in (0, 1], got {p}")
     chi2 = -2.0 * sum(math.log(p) for p in p_values)
     df = 2 * len(p_values)
     p_combined = chi2_sf(chi2, df)
@@ -61,14 +61,14 @@ def fisher_combined_p(p_values: list[float]) -> tuple[float, float]:
 
 
 def resolution_floor(k: int) -> float:
-    """Theoretische p-ondergrens voor een battery met k onafhankelijke
-    binaire tie-beslissingen: (1/2)^k.
+    """Theoretical p-value lower bound for a battery with k independent
+    binary tie-decisions: (1/2)^k.
 
-    Een per-tier-criterium van p<=0.05 op een battery met k tie-beslissingen
-    kan nooit gehaald worden als resolution_floor(k) > 0.05 — ongeacht hoe
-    sterk het echte signaal is. Reken dit uit VOORDAT je een criterium
-    preregistreert. Zie ../SKILL.md "Twee valkuilen".
+    A per-tier criterion of p<=0.05 on a battery with k tie-decisions can
+    never be met if resolution_floor(k) > 0.05 — regardless of how strong
+    the real signal is. Calculate this BEFORE you preregister a criterion.
+    See ../SKILL.md "Two pitfalls".
     """
     if k <= 0:
-        raise ValueError(f"k moet een positief geheel getal zijn, kreeg {k}")
+        raise ValueError(f"k must be a positive integer, got {k}")
     return 0.5**k

@@ -1,23 +1,23 @@
-<!-- KENNIS (k) voor skill `{{SKILL_ID}}` — VERTROUWELIJK t.o.v. de verifier.
+<!-- KNOWLEDGE (k) for skill `{{SKILL_ID}}` — CONFIDENTIAL relative to the verifier.
 
-Dit bestand mag de skill-implementatie informeren, maar wordt NOOIT aan de
-geïsoleerde verifier getoond (zie .claude/verifier-settings.json — knowledge/ staat
-op deny). Hier woont de rauwe domeinkennis: redenering, afwegingen, bronnen,
-voorbeelden. De geverifieerde, gedestilleerde claims hieruit verhuizen naar
-anchors/{{SKILL_ID}}.yaml (dat is k^v — wél zichtbaar voor de verifier).
+This file may inform the skill implementation, but is NEVER shown to the
+isolated verifier (see .claude/verifier-settings.json — knowledge/ is set
+to deny). This is where the raw domain knowledge lives: reasoning, trade-offs, sources,
+examples. The verified, distilled claims from here move to
+anchors/{{SKILL_ID}}.yaml (that is k^v — which IS visible to the verifier).
 -->
 
-# Kennis — {{SKILL_ID}}
+# Knowledge — {{SKILL_ID}}
 
-## Domein
-TODO(domein): beschrijf wat deze skill moet kunnen en waarom.
+## Domain
+TODO(domain): describe what this skill must be able to do and why.
 
-## Bronnen
-- TODO: bron 1
-- TODO: bron 2
+## Sources
+- TODO: source 1
+- TODO: source 2
 
-## Redenering & afwegingen
-TODO(domein): de denkstappen die tot de anchors leiden. Vrije vorm.
+## Reasoning & trade-offs
+TODO(domain): the reasoning steps that lead to the anchors. Free form.
 
-## Voorbeelden
-TODO(domein): concrete input→output-voorbeelden die de claims illustreren.
+## Examples
+TODO(domain): concrete input→output examples that illustrate the claims.

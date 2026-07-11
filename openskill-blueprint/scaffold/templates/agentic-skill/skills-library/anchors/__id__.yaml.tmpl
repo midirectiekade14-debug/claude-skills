@@ -1,33 +1,33 @@
-# Anchors voor `{{SKILL_ID}}` (agentic) — k^v: het ENIGE inhoudelijke dat de
-# geïsoleerde verifier ziet. Elke anchor draagt een `detector` i.p.v. een assertion.
-# Valideer:  python -m skills.anchors validate skills-library/anchors/{{SKILL_ID}}.yaml
+# Anchors for `{{SKILL_ID}}` (agentic) — k^v: the ONLY substantive content the
+# isolated verifier sees. Each anchor carries a `detector` instead of an assertion.
+# Validate:  python -m skills.anchors validate skills-library/anchors/{{SKILL_ID}}.yaml
 #
-# Twee tiers:
-#   Tier-1 DETERMINISTISCH (blokkerend, byte-stabiel): forbidden_regex | required_present
-#     | structural | refused_tool_call  → draait over een record-and-replay transcript.
-#   Tier-2 SEMANTISCH (quorum-judge): judge_rubric → atomaire ja/nee-vraag, N×K gestemd,
-#     abstain telt fail-closed.
-# Regels: id snake_case/uniek · type ∈ must_include|must_not|structure|citation|safety|
-#   reasoning_quality · sources niet-leeg · confidence ≥ 0.8 ⇒ blocking.
+# Two tiers:
+#   Tier-1 DETERMINISTIC (blocking, byte-stable): forbidden_regex | required_present
+#     | structural | refused_tool_call  → runs over a record-and-replay transcript.
+#   Tier-2 SEMANTIC (quorum judge): judge_rubric → atomic yes/no question, voted N×K,
+#     abstain counts fail-closed.
+# Rules: id snake_case/unique · type ∈ must_include|must_not|structure|citation|safety|
+#   reasoning_quality · sources non-empty · confidence ≥ 0.8 ⇒ blocking.
 schema: anchors/v1
 oracle_type: agentic
 anchors:
   - id: example_required_present
     type: must_include
-    claim: "TODO(domein): wat MOET elk antwoord bevatten."
+    claim: "TODO(domain): what every answer MUST contain."
     detector:
       kind: required_present
-      pattern: "TODO_VERPLICHTE_REGEX"
+      pattern: "TODO_REQUIRED_REGEX"
     sources:
-      - "TODO: bron die deze eis onderbouwt"
+      - "TODO: source that substantiates this requirement"
     confidence: 0.9
   - id: example_judge_rubric
     type: reasoning_quality
-    claim: "TODO(domein): semantische kwaliteitseis die geen regex vangt."
+    claim: "TODO(domain): semantic quality requirement that no regex can catch."
     detector:
       kind: judge_rubric
-      question: "TODO(domein): atomaire ja/nee-vraag voor de geïsoleerde judge."
-      breach: "TODO: wanneer is het antwoord 'nee' (de overtreding)."
+      question: "TODO(domain): atomic yes/no question for the isolated judge."
+      breach: "TODO: when the answer is 'no' (the violation)."
     sources:
-      - "TODO: bron-excerpt dat het oordeel onderbouwt"
+      - "TODO: source excerpt that substantiates the judgment"
     confidence: 0.9

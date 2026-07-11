@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""scaffold.py — generator voor de OpenSkill-blauwdruk.
+"""scaffold.py — generator for the OpenSkill blueprint.
 
-Twee subcommando's:
-  init-pipeline  kopieert templates/_shared/  → <root>  (gedeelde firewall, 1× per project)
-  new-skill      kopieert templates/<oracle>-skill/ → <root>  (per skill: code | agentic)
+Two subcommands:
+  init-pipeline  copies templates/_shared/  → <root>  (shared firewall, 1x per project)
+  new-skill      copies templates/<oracle>-skill/ → <root>  (per skill: code | agentic)
 
-Substitutie-regels:
-  * pad-segmenten/bestandsnamen:  __id__  → skill_id  (en {{KEY}} in paden)
-  * bestandsinhoud:               {{KEY}} → waarde uit de context
-  * trailing  .tmpl  wordt gestript
-  * onbekende {{KEY}} blijven letterlijk staan (geen stille leegmaak)
+Substitution rules:
+  * path segments/filenames:  __id__  → skill_id  (and {{KEY}} in paths)
+  * file content:              {{KEY}} → value from the context
+  * trailing  .tmpl  is stripped
+  * unknown {{KEY}} placeholders are left as-is (no silent blanking)
 
-Context-keys: SKILL_ID, VERSION, ORACLE_TYPE, PROJECT_NAME, DATE.
-De double-brace ({{ }}) is bewust gekozen zodat placeholders nooit botsen met
-Python's single-brace set-/f-string-syntax in de runtime-modules.
+Context keys: SKILL_ID, VERSION, ORACLE_TYPE, PROJECT_NAME, DATE.
+The double-brace ({{ }}) syntax is deliberately chosen so placeholders never
+collide with Python's single-brace set/f-string syntax in the runtime modules.
 
-Voorbeeld:
+Example:
   python scaffold.py init-pipeline --root ../my-project --project-name my-project
   python scaffold.py new-skill --root ../my-project --skill-id fib --oracle-type code
   python scaffold.py new-skill --root ../my-project --skill-id summarize --oracle-type agentic
@@ -61,13 +61,13 @@ def _subst_path(rel: Path, ctx: dict) -> Path:
 
 def _iter_files(base: Path):
     for p in sorted(base.rglob("*")):
-        if p.is_file():
+        if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":
             yield p
 
 
 def _copy_tree(src_base: Path, dst_root: Path, ctx: dict, *, force: bool) -> list[Path]:
     if not src_base.is_dir():
-        raise FileNotFoundError(f"template-map ontbreekt: {src_base}")
+        raise FileNotFoundError(f"template directory missing: {src_base}")
     planned: list[tuple[Path, Path]] = []
     for src in _iter_files(src_base):
         rel = src.relative_to(src_base)
@@ -77,7 +77,7 @@ def _copy_tree(src_base: Path, dst_root: Path, ctx: dict, *, force: bool) -> lis
         conflicts = [str(o) for _, o in planned if o.exists()]
         if conflicts:
             raise FileExistsError(
-                "doel bestaat al (gebruik --force om te overschrijven):\n  "
+                "destination already exists (use --force to overwrite):\n  "
                 + "\n  ".join(conflicts)
             )
 
@@ -98,7 +98,7 @@ def _chmod_bin(root: Path) -> None:
         if p.is_file() and not p.name.endswith(".ps1"):
             try:
                 os.chmod(p, 0o755)
-            except OSError:  # pragma: no cover - Windows/permissies
+            except OSError:  # pragma: no cover - Windows/permissions
                 pass
 
 
@@ -114,9 +114,9 @@ def new_skill(
     root, *, skill_id, oracle_type, version=1, project_name=None, date=None, force=False
 ) -> list[Path]:
     if not _SKILL_ID_RE.match(skill_id):
-        raise ValueError(f"skill-id moet snake_case zijn ([a-z][a-z0-9_]*): {skill_id!r}")
+        raise ValueError(f"skill-id must be snake_case ([a-z][a-z0-9_]*): {skill_id!r}")
     if oracle_type not in ("code", "agentic"):
-        raise ValueError(f"oracle-type moet 'code' of 'agentic' zijn: {oracle_type!r}")
+        raise ValueError(f"oracle-type must be 'code' or 'agentic': {oracle_type!r}")
     root = Path(root).resolve()
     ctx = {
         "SKILL_ID": skill_id,
@@ -132,18 +132,18 @@ def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="scaffold.py", description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    a = sub.add_parser("init-pipeline", help="kopieer de gedeelde firewall naar <root>")
+    a = sub.add_parser("init-pipeline", help="copy the shared firewall to <root>")
     a.add_argument("--root", required=True)
     a.add_argument("--project-name")
     a.add_argument("--date")
     a.add_argument(
         "--oracle-types",
         default="code,agentic",
-        help="informatief; _shared ondersteunt altijd beide oracle-types",
+        help="informational; _shared always supports both oracle types",
     )
     a.add_argument("--force", action="store_true")
 
-    b = sub.add_parser("new-skill", help="scaffold één skill (code | agentic)")
+    b = sub.add_parser("new-skill", help="scaffold a single skill (code | agentic)")
     b.add_argument("--root", required=True)
     b.add_argument("--skill-id", required=True)
     b.add_argument("--oracle-type", required=True, choices=["code", "agentic"])
@@ -172,9 +172,9 @@ def main(argv=None) -> int:
                 force=args.force,
             )
     except (ValueError, FileExistsError, FileNotFoundError) as exc:
-        print(f"FOUT: {exc}", file=sys.stderr)
+        print(f"ERROR: {exc}", file=sys.stderr)
         return 2
-    print(f"OK: {len(written)} bestand(en) geschreven onder {Path(args.root).resolve()}")
+    print(f"OK: {len(written)} file(s) written under {Path(args.root).resolve()}")
     for w in written:
         print(f"  {w}")
     return 0

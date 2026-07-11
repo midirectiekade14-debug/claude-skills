@@ -1,11 +1,11 @@
-"""Unit-tests voor stats.py — chi2_sf en fisher_combined_p.
+"""Unit tests for stats.py — chi2_sf and fisher_combined_p.
 
-Draai met: python -m pytest test_stats.py -v
-(of pytest test_stats.py -v vanuit deze directory)
+Run with: python -m pytest test_stats.py -v
+(or pytest test_stats.py -v from this directory)
 
-Verifieert chi2_sf tegen gepubliceerde kritieke chi-kwadraat-waarden en tegen
-scipy als die toevallig geinstalleerd is (skipt netjes als scipy ontbreekt —
-dit bestand introduceert GEEN nieuwe dependency).
+Verifies chi2_sf against published critical chi-squared values and against
+scipy if it happens to be installed (skips cleanly if scipy is missing —
+this file introduces NO new dependency).
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from stats import chi2_sf, fisher_combined_p, resolution_floor
 
 
 def test_chi2_sf_df2_matches_exponential():
-    # Voor df=2 is chi2_sf exact de exponentiele overlevingsfunctie: exp(-x/2).
+    # For df=2, chi2_sf is exactly the exponential survival function: exp(-x/2).
     for x in (0.0, 1.0, 2.0, 5.0, 10.0):
         assert chi2_sf(x, 2) == pytest.approx(math.exp(-x / 2.0), rel=1e-12)
 
@@ -32,7 +32,7 @@ def test_chi2_sf_df2_matches_exponential():
     ],
 )
 def test_chi2_sf_df6_matches_published_critical_values(p_target, critical_value):
-    # Gepubliceerde kritieke waarden voor chi-kwadraat met df=6.
+    # Published critical values for chi-squared with df=6.
     assert chi2_sf(critical_value, 6) == pytest.approx(p_target, abs=5e-4)
 
 
@@ -67,17 +67,17 @@ def test_fisher_combined_p_rejects_out_of_range(bad_p):
 
 
 def test_fisher_combined_p_worked_example():
-    # Regressie-pin op een concreet, gedocumenteerd geval — zie
-    # ../references/worked-example.md voor de volledige casus. Deze drie
-    # p-waarden combineren tot chi2~=12.949, p_combined~=0.0439 (post-hoc
-    # berekend; prospectief bevestigd op verse seeds als p_combined~=0.0488).
+    # Regression pin on a concrete, documented case — see
+    # ../references/worked-example.md for the full story. These three
+    # p-values combine to chi2~=12.949, p_combined~=0.0439 (calculated
+    # post-hoc; prospectively confirmed on fresh seeds as p_combined~=0.0488).
     chi2, p_combined = fisher_combined_p([0.126, 0.102, 0.120])
     assert chi2 == pytest.approx(12.949, abs=1e-2)
     assert p_combined == pytest.approx(0.0439, abs=5e-4)
 
 
 def test_fisher_combined_p_single_value_matches_input():
-    # Met k=1 moet de combinatie neerkomen op de survival function zelf.
+    # With k=1, the combination must reduce to the survival function itself.
     chi2, p_combined = fisher_combined_p([0.05])
     expected_chi2 = -2.0 * math.log(0.05)
     assert chi2 == pytest.approx(expected_chi2, rel=1e-12)

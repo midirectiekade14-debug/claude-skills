@@ -1,28 +1,27 @@
-"""Sandbox — deterministische ground-truth-engine. DOMEIN-SLOT.
+"""Sandbox — deterministic ground-truth engine. DOMAIN SLOT.
 
-De verifier mag deze module zien (hij staat op de whitelist in runner.py). Hier
-woont jouw *onafhankelijke* referentie-berekening: een pure-stdlib, byte-identieke
-implementatie van het fenomeen waartegen de skill wordt getoetst. De verifier
-gebruikt 'm om scenario-inputs naar verwachte waarden te rekenen, ZONDER de skill
-te zien.
+The verifier is allowed to see this module (it's on the whitelist in runner.py). This
+is where your *independent* reference calculation lives: a pure-stdlib, byte-identical
+implementation of the phenomenon the skill is being tested against. The verifier
+uses it to compute scenario inputs into expected values, WITHOUT seeing the skill.
 
-Harde eisen:
-  * Pure stdlib, geen netwerk, geen LLM, geen tijd/random.
-  * Gelijke input → byte-identieke output (geen drijvende-komma-verrassingen
-    waar het telt; rond bewust af waar nodig).
-  * Onafhankelijk van skill.py — anders toets je de skill tegen zichzelf.
+Hard requirements:
+  * Pure stdlib, no network, no LLM, no time/random.
+  * Equal input → byte-identical output (no floating-point surprises
+    where it counts; round deliberately where needed).
+  * Independent of skill.py — otherwise you're testing the skill against itself.
 
-Het voorbeeld hieronder is opzettelijk triviaal zodat de package importeert en de
-selftest groen draait. Vervang het door je eigen engine.
+The example below is deliberately trivial so that the package imports and the
+selftest runs green. Replace it with your own engine.
 """
 
 from __future__ import annotations
 
 
 def reference(payload: float) -> float:
-    """TODO(domein): vervang door je deterministische referentie-berekening.
+    """TODO(domain): replace with your deterministic reference calculation.
 
-    Triviaal placeholder-voorbeeld: identiteit. Bestaat alleen zodat de import
-    en de selftest werken.
+    Trivial placeholder example: identity. Exists only so the import
+    and the selftest work.
     """
     return float(payload)

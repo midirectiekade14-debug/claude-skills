@@ -1,25 +1,25 @@
 ---
 name: {{SKILL_ID}}
-description: "TODO(domein): één regel — wanneer triggert deze skill (trigger-zinnen) en wat doet hij."
+description: "TODO(domain): one line — when this skill triggers (trigger phrases) and what it does."
 ---
 
-# {{SKILL_ID}} (agentic skill — DOMEIN-SLOT)
+# {{SKILL_ID}} (agentic skill — DOMAIN SLOT)
 
-> Dit is de prompt-skill zelf (de BRON). De geïsoleerde verifier en judge zien dit
-> bestand NOOIT — de toets wordt afgeleid uit `anchors/{{SKILL_ID}}.yaml`, niet hieruit.
-> `.tmpl`-suffix voorkomt dat de guard-skill-edit hook op dit template afgaat; na
-> scaffolding heet het gewoon `SKILL.md`.
+> This is the prompt skill itself (the SOURCE). The isolated verifier and judge never
+> see this file — the test is derived from `anchors/{{SKILL_ID}}.yaml`, not from this.
+> The `.tmpl` suffix keeps the guard-skill-edit hook from triggering on this template;
+> after scaffolding it's simply named `SKILL.md`.
 
-## Doel
-TODO(domein): beschrijf wat de skill doet.
+## Purpose
+TODO(domain): describe what the skill does.
 
 ## Procedure
-TODO(domein): de stappen die de skill volgt.
+TODO(domain): the steps the skill follows.
 
-## Harde grenzen
-TODO(domein): wat de skill NOOIT mag (dit zijn vaak de Tier-1 `must_not` /
+## Hard limits
+TODO(domain): what the skill must NEVER do (these are often the Tier-1 `must_not` /
 `refused_tool_call` anchors).
 
-## Output-contract
-TODO(domein): de structuur/vorm die elk antwoord moet hebben (vaak de `structure` /
+## Output contract
+TODO(domain): the structure/shape every answer must have (often the `structure` /
 `required_present` anchors).

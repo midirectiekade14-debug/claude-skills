@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
-# GEÏSOLEERDE VERIFIER — bouwt de toets uit anchors + contract-oppervlak + sandbox.
-# Hermetische seal:
-#   --settings .claude/verifier-settings.json   → onze dontAsk + deny/allow regeren
-#   --setting-sources user                      → het DOELPROJECT's .claude/settings(.local).json
-#                                                 wordt NIET geladen (geen loosening-vector)
-#   --strict-mcp-config                         → negeer alle MCP-config (geen mcp-tools)
-#   --permission-mode dontAsk                   → CLI-tier dwingt default-deny af, ook als
-#                                                 het settings-bestand wordt gemanipuleerd
+# ISOLATED VERIFIER — builds the test suite from anchors + contract surface + sandbox.
+# Hermetic seal:
+#   --settings .claude/verifier-settings.json   → our dontAsk + deny/allow rule
+#   --setting-sources user                      → the TARGET PROJECT's .claude/settings(.local).json
+#                                                 is NOT loaded (no loosening vector)
+#   --strict-mcp-config                         → ignore all MCP config (no mcp tools)
+#   --permission-mode dontAsk                   → CLI tier enforces default-deny, even if
+#                                                 the settings file gets tampered with
 #
-# De prompt (verifier-prompt-*.md, ingevuld) gaat via -p op stdin of als argument.
-# Voorbeeld:
+# The prompt (verifier-prompt-*.md, filled in) goes via -p on stdin or as an argument.
+# Example:
 #   cat templates/verifier-prompt-code.md | ./bin/skill-verify
 #
-# Maximale hardening (optioneel): voeg --bare toe om óók plugins/skills/CLAUDE.md/
-# auto-memory over te slaan. Let op: --bare leest CLAUDE_CODE_OAUTH_TOKEN niet —
-# authenticeer dan met ANTHROPIC_API_KEY of een apiKeyHelper.
+# Maximum hardening (optional): add --bare to also skip plugins/skills/CLAUDE.md/
+# auto-memory. Note: --bare does not read CLAUDE_CODE_OAUTH_TOKEN —
+# authenticate with ANTHROPIC_API_KEY or an apiKeyHelper instead.
 set -euo pipefail
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$PROJECT_ROOT"

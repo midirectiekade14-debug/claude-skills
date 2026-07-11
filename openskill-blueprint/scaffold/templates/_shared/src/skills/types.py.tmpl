@@ -1,15 +1,15 @@
-"""Gedeelde output-types — DOMEIN-SLOT.
+"""Shared output types — DOMAIN SLOT.
 
-De OpenSkill-firewall is domein-onafhankelijk; de TYPES die een skill teruggeeft
-zijn dat niet. Vervang de voorbeeld-dataclass hieronder door de getypte feiten
-die JOUW skill produceert. Eisen die de blauwdruk wél oplegt:
+The OpenSkill firewall is domain-independent; the TYPES a skill returns are
+not. Replace the example dataclass below with the typed facts that YOUR
+skill produces. Requirements the blueprint DOES impose:
 
-  * Elke output is `@dataclass(frozen=True, slots=True)` — onveranderlijk +
-    geheugen-compact, zodat 'gelijke input -> byte-identieke output' afdwingbaar
-    is en de audit-journal het voorstel exact kan vastleggen.
-  * `from __future__ import annotations` bovenaan elke module (lazy annotations).
-  * Geen netwerk, geen LLM, geen tijd/random in de constructie — puur afgeleid
-    van de input.
+  * Every output is `@dataclass(frozen=True, slots=True)` — immutable +
+    memory-compact, so that 'equal input -> byte-identical output' is
+    enforceable and the audit journal can record the proposal exactly.
+  * `from __future__ import annotations` at the top of every module (lazy annotations).
+  * No network, no LLM, no time/random in the construction — purely derived
+    from the input.
 """
 
 from __future__ import annotations
@@ -18,11 +18,11 @@ from dataclasses import dataclass
 
 
 # ---------------------------------------------------------------------------
-# TODO(domein): vervang dit voorbeeld door je eigen output-types.
+# TODO(domain): replace this example with your own output types.
 # ---------------------------------------------------------------------------
 @dataclass(frozen=True, slots=True)
 class Result:
-    """Voorbeeld-output. Vervang door je domein-feiten."""
+    """Example output. Replace with your domain facts."""
 
     label: str
     score: float

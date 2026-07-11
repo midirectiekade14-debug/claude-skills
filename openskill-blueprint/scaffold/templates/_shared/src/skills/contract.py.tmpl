@@ -1,38 +1,38 @@
-"""Skill-contract — het publieke interface dat de registry afdwingt.
+"""Skill contract — the public interface the registry enforces.
 
-GENERAL (laat staan): de registry verifieert dat een geladen skill-module
-`SKILL_ID` + `SKILL_VERSION` heeft EN elk van `REQUIRED_FUNCTIONS` als callable.
-De Protocol is bewust NIET @runtime_checkable — de registry doet een expliciete
-attribuut/callable-check (zie registry.check_contract), geen isinstance-magie.
+GENERAL (leave as-is): the registry verifies that a loaded skill module
+has `SKILL_ID` + `SKILL_VERSION` AND each of `REQUIRED_FUNCTIONS` as a callable.
+The Protocol is deliberately NOT @runtime_checkable — the registry does an explicit
+attribute/callable check (see registry.check_contract), not isinstance magic.
 
-DOMEIN-SLOT: pas `REQUIRED_FUNCTIONS` en de Protocol-signatuur aan op de functies
-die jouw skill aanbiedt. Een voorbeeld uit de praktijk gebruikte er vier
-(screen/structure/size/exit_plan); de default hier is één (`run`).
+DOMAIN SLOT: adjust `REQUIRED_FUNCTIONS` and the Protocol signature to the functions
+your skill offers. A real-world example used four
+(screen/structure/size/exit_plan); the default here is one (`run`).
 """
 
 from __future__ import annotations
 
-from typing import Protocol, runtime_checkable  # noqa: F401  (runtime_checkable bewust ongebruikt)
+from typing import Protocol, runtime_checkable  # noqa: F401  (runtime_checkable deliberately unused)
 
 from skills.types import Result
 
 
 # ---------------------------------------------------------------------------
-# TODO(domein): pas deze tuple aan op je eigen entrypoints.
+# TODO(domain): adjust this tuple to your own entrypoints.
 # ---------------------------------------------------------------------------
 REQUIRED_FUNCTIONS: tuple[str, ...] = ("run",)
 
 
 class Skill(Protocol):
-    """Het interface dat elke skill-module moet aanbieden.
+    """The interface every skill module must provide.
 
-    Bewust NIET @runtime_checkable: de contract-check in registry.py is een
-    expliciete attribuut+callable-test, geen structurele isinstance.
+    Deliberately NOT @runtime_checkable: the contract check in registry.py is an
+    explicit attribute+callable test, not a structural isinstance.
     """
 
     SKILL_ID: str
     SKILL_VERSION: int
 
     @staticmethod
-    def run(payload: object) -> Result:  # TODO(domein): echte signatuur
+    def run(payload: object) -> Result:  # TODO(domain): actual signature
         ...

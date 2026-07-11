@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# GEÏSOLEERDE TIER-2 JUDGE (agentic) — scoort ÉÉN rubric-vraag over één transcript.
-# Krijgt zijn hele taak via -p (scenario-input + transcript-excerpt + de ene vraag +
-# breach-definitie + bron-excerpt) en print een JSON-oordeel naar stdout. Heeft geen
-# file-toegang nodig: judge-settings.json sluit alle tools. Roep N×K keer aan voor de
-# quorum-stem; aggregeer fail-closed (abstain telt als "niet gehaald").
+# ISOLATED TIER-2 JUDGE (agentic) — scores ONE rubric question over one transcript.
+# Receives its entire task via -p (scenario input + transcript excerpt + the one question +
+# breach definition + source excerpt) and prints a JSON verdict to stdout. Needs no
+# file access: judge-settings.json closes off all tools. Invoke N×K times for the
+# quorum vote; aggregate fail-closed (abstain counts as "not passed").
 #
-# Hermetische seal: identiek aan skill-verify, maar met judge-settings.json.
+# Hermetic seal: identical to skill-verify, but with judge-settings.json.
 set -euo pipefail
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$PROJECT_ROOT"

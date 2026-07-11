@@ -1,85 +1,87 @@
-# Preregistratie-sjabloon
+# Preregistration Template
 
-Kopieer dit sjabloon naar een nieuw bestand (bijv. `EXPERIMENT-LOG-<naam>.md` in de repo-root) en vul in. Het punt van preregistratie is niet het document zelf — het is de **commit-volgorde**: dit document staat vast in git voordat er experiment-code bestaat, zodat niemand (ook niet jij, per ongeluk) de criteria achteraf kan bijstellen aan de uitkomst.
+Copy this template to a new file (e.g. `EXPERIMENT-LOG-<name>.md` in the repo root) and fill it in. The point of preregistration isn't the document itself — it's the **commit order**: this document is locked into git before any experiment code exists, so that no one (not even you, by accident) can adjust the criteria after the fact to match the outcome.
 
-## Verplichte commit-volgorde
+## Required commit order
 
-1. **prereg-commit** — alleen dit document, alleen de secties tot en met "Einde preregistratie". Geen code.
-2. **code-commit** — de meet-/generatiescripts (null-generator, meet-script, stats-module).
-3. **logs-commit** — de gegenereerde nulmodel-data (ruwe logs, niet de resultaten).
-4. **results-commit** — pas nu voeg je `## RESULTATEN` en `### VERDICT` toe aan ditzelfde document.
+1. **prereg commit** — only this document, only the sections up to and including "End of preregistration." No code.
+2. **code commit** — the measurement/generation scripts (null generator, measurement script, stats module).
+3. **logs commit** — the generated null-model data (raw logs, not the results).
+4. **results commit** — only now do you add `## RESULTS` and `### VERDICT` to this same document.
 
-Als je merkt dat je de reeks wilt omdraaien ("laat ik eerst even snel checken of het uberhaupt kan werken voor ik het vastleg") — dat is precies het moment waarop preregistratie ertoe doet. Doe die verkenning in een wegwerp-scratchbestand dat je niet commit, niet in dit document.
+If you notice you want to reverse the order ("let me just quickly check whether this can even work before I lock it in") — that's exactly the moment preregistration matters most. Do that exploration in a disposable scratch file that you don't commit, not in this document.
 
 ---
 
-## Sjabloon
+## Template
 
 ```markdown
-# <Experiment-naam> — <korte omschrijving van wat getoetst wordt>
+# <Experiment name> — <short description of what is being tested>
 
 ## Context
 
-<Waarom dit experiment nodig is. Welke eerdere poging (indien van toepassing)
-faalde of was dubbelzinnig, en waarom. Link naar een eerdere prereg/resultaat
-als dit een vervolg is.>
+<Why this experiment is needed. Which earlier attempt (if applicable)
+failed or was ambiguous, and why. Link to an earlier prereg/result
+if this is a follow-up.>
 
-## PREREGISTRATIE
+## PREREGISTRATION
 
-### Ontwerp
+### Design
 
-<Wat wordt vergeleken (systeem X tegen nulmodel Y)? Welke nulmodellen —
-noem ze expliciet Null A (label-permutatie) en Null B (domein-plausibele
-heuristiek), zie ../SKILL.md bouwsteen 2? Welke dosis-respons tiers en met
-hoeveel replicaties per tier (zie bouwsteen 3)? Is de data-generator
-open-loop geverifieerd (bouwsteen 1)?>
+<What is being compared (system X against null model Y)? Which null models —
+name them explicitly Null A (label permutation) and Null B (domain-plausible
+heuristic), see ../SKILL.md building block 2? Which dose-response tiers and
+how many replicates per tier (see building block 3)? Has the data generator
+been verified as open-loop (building block 1)?>
 
 ### Criteria
 
-Wat telt als "geslaagd"? Nummer elk criterium (a), (b), (c)... zodat je er
-later ondubbelzinnig naar kunt verwijzen. Minstens één criterium moet de
-hoofd-significantietoets zijn; de rest mag secundair/beschrijvend zijn.
+What counts as "passed"? Number each criterion (a), (b), (c)... so you can
+refer to it unambiguously later. At least one criterion must be the main
+significance test; the rest may be secondary/descriptive.
 
-- **(a)** <Primair significantie-criterium — bijv. "Fisher-gecombineerde
-  p-waarde over de N tiers is <= 0.05". Reken vooraf de resolution floor uit
-  (`resolution_floor(k)` in ../scripts/stats.py) en bevestig dat dit
-  criterium haalbaar is gegeven je aantal onafhankelijke tie-beslissingen.>
-- **(b)** <Secundair criterium, bijv. een effect-grootte-drempel>
-- **(c)** <Tertiair criterium, bijv. robuustheid onder perturbatie>
-- **(d)** <Dosis-respons: monotone trend verwacht over de tiers>
-- **(e)** <Stopregel: wat je NIET doet als het criterium niet gehaald wordt
-  — geen hertuning, geen seed-shopping, geen drempel-aanpassing achteraf.
-  Schrijf hier expliciet uit dat een eerlijk-negatieve uitkomst een geldig
-  en informatief resultaat is.>
-- **(f)** <Overig, indien relevant>
+- **(a)** <Primary significance criterion — e.g. "Fisher-combined
+  p-value over the N tiers is <= 0.05". Calculate the resolution floor in
+  advance (`resolution_floor(k)` in ../scripts/stats.py) and confirm that
+  this criterion is achievable given your number of independent
+  tie-decisions.>
+- **(b)** <Secondary criterion, e.g. an effect-size threshold>
+- **(c)** <Tertiary criterion, e.g. robustness under perturbation>
+- **(d)** <Dose-response: monotonic trend expected across the tiers>
+- **(e)** <Stop rule: what you will NOT do if the criterion isn't met
+  — no retuning, no seed-shopping, no after-the-fact threshold adjustment.
+  Explicitly state here that an honest-negative outcome is a valid
+  and informative result.>
+- **(f)** <Other, if relevant>
 
-### Verwachte uitkomst
+### Expected outcome
 
-<Eerlijke inschatting vooraf, inclusief onzekerheidsmarge. Als je een
-concreet getal verwacht (bijv. uit een post-hoc-berekening op eerdere data),
-zeg dat expliciet EN benoem dat het post-hoc is en dus methodologisch zwakker
-dan een prospectieve bevestiging op verse seeds. "Dun geslaagd, reele kans op
-niet-gehaald" is een prima en eerlijke verwachting — het is geen zwaktebod.>
+<An honest estimate made in advance, including a margin of uncertainty. If
+you expect a specific number (e.g. from a post-hoc calculation on earlier
+data), say so explicitly AND note that it's post-hoc and therefore
+methodologically weaker than a prospective confirmation on fresh seeds.
+"Barely passing, real chance of not passing" is a perfectly fine and honest
+expectation — it is not a sign of weakness.>
 
-*(Einde preregistratie — commit dit blok voordat er experiment-code bestaat.)*
+*(End of preregistration — commit this block before any experiment code exists.)*
 
-## RESULTATEN
+## RESULTS
 
-<Pas invullen NA de code-commit en logs-commit, in een aparte
-results-commit. Ruwe cijfers per tier/criterium.>
+<Fill in only AFTER the code commit and logs commit, in a separate
+results commit. Raw figures per tier/criterion.>
 
 ### VERDICT
 
-<Per criterium (a)-(f): gehaald of niet, met het cijfer. Eindconclusie.
-Als iets niet gehaald is: benoem dat expliciet als eerlijk-negatief resultaat,
-niet als aanleiding om de criteria alsnog aan te passen (zie criterium e).>
+<For each criterion (a)-(f): met or not, with the figure. Final conclusion.
+If something isn't met: state that explicitly as an honest-negative result,
+not as a reason to adjust the criteria after all (see criterion e).>
 ```
 
 ---
 
-## Veelgemaakte fouten bij het invullen
+## Common mistakes when filling this in
 
-- **Criterium (a) pas na de eerste run scherpstellen.** Dan is het geen preregistratie meer, ook al staat het "bovenaan" het document — de git-commit-tijdstempel telt, niet de leesvolgorde.
-- **De resolution floor niet vooraf uitrekenen.** Als je battery k=3 onafhankelijke tie-beslissingen heeft en je eist p<=0.05 per tier, is dat criterium wiskundig onhaalbaar (vloer ≈0.125) — dat ontdek je liever voor de preg-commit dan erna. Zie ../SKILL.md "Twee valkuilen".
-- **Meerdere p-waarden combineren met een naief product** in plaats van `fisher_combined_p()`. Zie ../scripts/stats.py.
-- **Een tweede experiment op dezelfde data draaien** als het eerste net niet significant was, zonder dat expliciet te preregistreren als "prospectieve herbevestiging op verse seeds". Post-hoc-cijfers op reeds-geziene data zijn suggestief, geen bewijs — zie ../references/worked-example.md voor hoe dit in de praktijk werd opgelost (nieuw experiment, verse seeds, apart gepreregistreerd).
+- **Finalizing criterion (a) only after the first run.** Then it's no longer a preregistration, even if it's "at the top" of the document — the git commit timestamp counts, not the reading order.
+- **Not calculating the resolution floor in advance.** If your battery has k=3 independent tie-decisions and you require p<=0.05 per tier, that criterion is mathematically unachievable (floor ≈0.125) — better to discover that before the prereg commit than after. See ../SKILL.md "Two pitfalls".
+- **Combining multiple p-values with a naive product** instead of `fisher_combined_p()`. See ../scripts/stats.py.
+- **Running a second experiment on the same data** when the first one just missed significance, without explicitly preregistering it as a "prospective reconfirmation on fresh seeds." Post-hoc figures on already-seen data are suggestive, not proof — see ../references/worked-example.md for how this was resolved in practice (new experiment, fresh seeds, separately preregistered).

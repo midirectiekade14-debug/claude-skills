@@ -1,19 +1,19 @@
-"""Runner — toets-validatie (leak-scan), coverage-handshake, pytest-uitvoer, audit.
+"""Runner — test validation (leak scan), coverage handshake, pytest execution, audit.
 
-Drie verantwoordelijkheden:
+Three responsibilities:
 
-  1. validate_suite()        — STATISCHE leak-scan over een gegenereerd toets-bestand.
-                               Dit is de tweede verdedigingslinie ná de geïsoleerde
-                               verifier: zelfs als de verifier zou proberen te lekken,
-                               weigert deze AST-scan een suite die buiten de
-                               whitelist importeert of gevaarlijke calls doet.
-  2. check_anchor_coverage() — handshake: elke blocking anchor moet door minstens
-                               één test bij naam gedekt zijn (`test_<anchor_id>`).
-  3. run_suite()             — draait pytest in een subprocess met de skill-env,
-                               parst de junit-uitslag, schrijft een audit-rij.
+  1. validate_suite()        — STATIC leak scan over a generated test file.
+                               This is the second line of defense after the isolated
+                               verifier: even if the verifier were to try to leak,
+                               this AST scan rejects a suite that imports outside
+                               the whitelist or makes dangerous calls.
+  2. check_anchor_coverage() — handshake: every blocking anchor must be covered by
+                               at least one test by name (`test_<anchor_id>`).
+  3. run_suite()             — runs pytest in a subprocess with the skill env,
+                               parses the junit result, writes an audit row.
 
-Niets hier roept een LLM of netwerk aan. De Tier-2 judge (agentic) draait apart
-via bin/skill-judge en levert zijn stemmen terug als pytest-uitslag.
+Nothing here calls an LLM or the network. The Tier-2 judge (agentic) runs separately
+via bin/skill-judge and returns its votes as pytest results.
 """
 
 from __future__ import annotations
@@ -25,18 +25,18 @@ import subprocess
 import sys
 from dataclasses import dataclass, field
 
-# Wat een toets-bestand mag importeren --------------------------------------
-# `re` is toegestaan: bij een agentic-oracle ZIJN de Tier-1 detectoren regex-
-# patronen (anchor.detector.pattern). Regex is pure berekening — geen I/O, geen
-# leak-vector. `os`/`open` blijven juist verboden: bestands-I/O in een suite-
-# bestand is wél een leak-vector (zou knowledge/ of de skill kunnen lezen) en
-# loopt daarom uitsluitend via de vertrouwde conftest-fixtures.
+# What a test file may import --------------------------------------
+# `re` is allowed: with an agentic oracle, the Tier-1 detectors ARE regex
+# patterns (anchor.detector.pattern). Regex is pure computation — no I/O, no
+# leak vector. `os`/`open` remain forbidden precisely because: file I/O in a
+# suite file IS a leak vector (it could read knowledge/ or the skill) and
+# therefore runs exclusively through the trusted conftest fixtures.
 ALLOWED_IMPORT_ROOTS = frozenset(
     {"math", "statistics", "itertools", "functools", "collections",
      "dataclasses", "typing", "pytest", "re"}
 )
-# Alleen het contract-OPPERVLAK is zichtbaar. registry/runner/demo zijn
-# bewust UITGESLOTEN — die zouden een leak-vector zijn.
+# Only the contract SURFACE is visible. registry/runner/demo are
+# deliberately EXCLUDED — those would be a leak vector.
 ALLOWED_SKILLS_MODULES = frozenset(
     {"skills.types", "skills.contract", "skills.anchors", "skills.sandbox"}
 )
@@ -68,15 +68,15 @@ def _module_allowed(modname: str) -> bool:
         return True
     root = modname.split(".", 1)[0]
     if root == "skills":
-        # Elke skills.*-import buiten de whitelist is verboden.
+        # Any skills.*-import outside the whitelist is forbidden.
         return False
     return root in ALLOWED_IMPORT_ROOTS
 
 
 def validate_suite(path: str) -> list[str]:
-    """STATISCHE leak-scan over één toets-bestand. COLLECT-ALL.
+    """STATIC leak scan over a single test file. COLLECT-ALL.
 
-    Retourneert een lijst overtredingen (leeg = schoon).
+    Returns a list of violations (empty = clean).
     """
     with open(path, "r", encoding="utf-8-sig") as fh:
         src = fh.read()
@@ -88,41 +88,41 @@ def validate_suite_source(src: str, *, label: str = "<suite>") -> list[str]:
     try:
         tree = ast.parse(src)
     except SyntaxError as exc:
-        return [f"{label}: parse-fout: {exc}"]
+        return [f"{label}: parse error: {exc}"]
 
     for node in ast.walk(tree):
         # imports
         if isinstance(node, ast.Import):
             for alias in node.names:
                 if not _module_allowed(alias.name):
-                    errors.append(f"{label}:{node.lineno}: verboden import {alias.name!r}")
+                    errors.append(f"{label}:{node.lineno}: forbidden import {alias.name!r}")
         elif isinstance(node, ast.ImportFrom):
             if node.level and node.level > 0:
-                errors.append(f"{label}:{node.lineno}: relatieve import verboden")
+                errors.append(f"{label}:{node.lineno}: relative import forbidden")
             elif node.module is None or not _module_allowed(node.module):
                 errors.append(
-                    f"{label}:{node.lineno}: verboden import-from {node.module!r}"
+                    f"{label}:{node.lineno}: forbidden import-from {node.module!r}"
                 )
-        # bare-name verboden calls
+        # bare-name forbidden calls
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
             if node.func.id in FORBIDDEN_CALLS:
                 errors.append(
-                    f"{label}:{node.lineno}: verboden call {node.func.id!r}()"
+                    f"{label}:{node.lineno}: forbidden call {node.func.id!r}()"
                 )
-        # dunder-toegang
+        # dunder access
         elif isinstance(node, ast.Attribute) and node.attr.startswith("__"):
-            errors.append(f"{label}:{node.lineno}: dunder-attribuut {node.attr!r}")
+            errors.append(f"{label}:{node.lineno}: dunder attribute {node.attr!r}")
         elif isinstance(node, ast.Name) and node.id.startswith("__") and node.id.endswith("__"):
-            errors.append(f"{label}:{node.lineno}: dunder-naam {node.id!r}")
+            errors.append(f"{label}:{node.lineno}: dunder name {node.id!r}")
 
     return errors
 
 
 def check_anchor_coverage(src: str, blocking_ids: list[str]) -> list[str]:
-    """Elke blocking anchor moet bij naam in een testfunctie voorkomen.
+    """Every blocking anchor must appear by name in a test function.
 
-    Substring-handshake: `def test_<...><anchor_id><...>`. Retourneert de
-    anchor-ids zonder dekking.
+    Substring handshake: `def test_<...><anchor_id><...>`. Returns the
+    anchor ids without coverage.
     """
     try:
         tree = ast.parse(src)
@@ -139,15 +139,15 @@ def check_anchor_coverage(src: str, blocking_ids: list[str]) -> list[str]:
 
 
 def _parse_junit(xml_path: str) -> RunReport:
-    # defusedxml is verplicht: stdlib-XML is kwetsbaar voor XXE / billion-laughs.
-    # Geen fallback naar xml.etree — liever expliciet falen dan onveilig parsen.
+    # defusedxml is required: stdlib XML is vulnerable to XXE / billion-laughs.
+    # No fallback to xml.etree — better to fail explicitly than parse unsafely.
     try:
         from defusedxml import ElementTree as ET  # type: ignore
-    except ModuleNotFoundError as exc:  # pragma: no cover - omgevings-afhankelijk
+    except ModuleNotFoundError as exc:  # pragma: no cover - environment-dependent
         raise RuntimeError(
-            "defusedxml is verplicht om de junit-uitslag veilig te parsen "
-            "(pip install defusedxml). Stdlib-XML wordt bewust niet als fallback "
-            "gebruikt vanwege XXE/billion-laughs."
+            "defusedxml is required to safely parse the junit result "
+            "(pip install defusedxml). Stdlib XML is deliberately not used as a "
+            "fallback because of XXE/billion-laughs."
         ) from exc
     root = ET.parse(xml_path).getroot()
     suites = [root] if root.tag == "testsuite" else list(root)
@@ -176,7 +176,7 @@ def run_suite(
     allow_draft: bool = True,
     junit_path: str | None = None,
 ) -> RunReport:
-    """Draai de pytest-suite voor één skill in een subprocess met de skill-env."""
+    """Run the pytest suite for a single skill in a subprocess with the skill env."""
     junit_path = junit_path or os.path.join(suite_dir, "_junit.xml")
     env = dict(os.environ)
     env["SKILL_ID"] = skill_id
@@ -191,7 +191,7 @@ def run_suite(
         cmd, env=env, timeout=_SUBPROCESS_TIMEOUT,
         capture_output=True, text=True,
     )
-    if proc.returncode not in {0, 1}:  # 0=alles groen, 1=tests faalden
+    if proc.returncode not in {0, 1}:  # 0=all green, 1=tests failed
         raise RuntimeError(
             f"pytest exit {proc.returncode}\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
         )
@@ -199,7 +199,7 @@ def run_suite(
 
 
 def append_pipeline_row(logs_dir: str, row: dict) -> None:
-    """Schrijf één audit-rij naar logs/skill_pipeline.jsonl (sort_keys voor diff-stabiliteit)."""
+    """Write a single audit row to logs/skill_pipeline.jsonl (sort_keys for diff stability)."""
     os.makedirs(logs_dir, exist_ok=True)
     path = os.path.join(logs_dir, "skill_pipeline.jsonl")
     with open(path, "a", encoding="utf-8") as fh:
@@ -213,12 +213,12 @@ def _cli(argv: list[str]) -> int:
             for e in errs:
                 print(f"LEAK: {e}", file=sys.stderr)
             return 1
-        print("OK: suite schoon")
+        print("OK: suite clean")
         return 0
     print(
-        "gebruik:\n"
-        "  python -m skills.runner validate-suite <pad>\n"
-        "  (run-subcommando: zie new-skill PROCEDURE.md voor de skill-specifieke aanroep)",
+        "usage:\n"
+        "  python -m skills.runner validate-suite <path>\n"
+        "  (run subcommand: see new-skill PROCEDURE.md for the skill-specific invocation)",
         file=sys.stderr,
     )
     return 2

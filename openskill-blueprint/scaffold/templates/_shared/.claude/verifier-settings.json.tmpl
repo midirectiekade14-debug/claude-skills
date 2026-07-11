@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "_comment": "GEÏSOLEERDE VERIFIER — bouwt de toets uit anchors + contract-oppervlak + sandbox. Ziet NOOIT skills/ of knowledge/. Default-deny via dontAsk; specifieke path-denies winnen van allow. Aanroepen via bin/skill-verify (--setting-sources user, zodat het doelproject deze regels niet kan verzwakken). LET OP: --setting-sources user laadt OOK de ingebouwde control-plane-tools (RemoteTrigger/Cron*/Task*/SendMessage/PushNotification/Monitor/DesignSync/*Worktree) binnen; die staan hieronder expliciet in deny als defense-in-depth (potentiële side-channels / actie-planning), ook al kan zonder Bash/Web/file-reads geen skill-inhoud weglekken.",
+  "_comment": "ISOLATED VERIFIER — builds the test from anchors + contract surface + sandbox. NEVER sees skills/ or knowledge/. Default-deny via dontAsk; specific path denies win over allow. Invoked via bin/skill-verify (--setting-sources user, so the target project cannot weaken these rules). NOTE: --setting-sources user ALSO loads the built-in control-plane tools (RemoteTrigger/Cron*/Task*/SendMessage/PushNotification/Monitor/DesignSync/*Worktree); these are explicitly listed below in deny as defense-in-depth (potential side channels / action planning), even though no skill content can leak without Bash/Web/file-reads.",
   "permissions": {
     "defaultMode": "dontAsk",
     "allow": [

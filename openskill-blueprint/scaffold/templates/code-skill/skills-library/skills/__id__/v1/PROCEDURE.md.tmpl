@@ -1,40 +1,40 @@
-# PROCEDURE — `{{SKILL_ID}}` v{{VERSION}} (code-oracle)
+# PROCEDURE — `{{SKILL_ID}}` v{{VERSION}} (code oracle)
 
-De 5-fase OpenSkill-cyclus. Status loopt draft → refining → frozen | quarantined.
-De registry serveert **alleen** frozen. Doel-pass-rate voor freeze: **1.0**.
+The 5-phase OpenSkill cycle. Status flows draft → refining → frozen | quarantined.
+The registry serves **only** frozen. Target pass rate for freeze: **1.0**.
 
 ## 1. ACQUIRE
-- Verzamel kennis in `skills-library/knowledge/{{SKILL_ID}}.md` (= k, vertrouwelijk).
-- Destilleer geverifieerde claims naar `skills-library/anchors/{{SKILL_ID}}.yaml` (= k^v).
-- Bouw de onafhankelijke grondwaarheid in `src/skills/sandbox/` (geen skill-afhankelijkheid).
-- Valideer de anchors:
+- Gather knowledge in `skills-library/knowledge/{{SKILL_ID}}.md` (= k, confidential).
+- Distill verified claims into `skills-library/anchors/{{SKILL_ID}}.yaml` (= k^v).
+- Build the independent ground truth in `src/skills/sandbox/` (no dependency on the skill).
+- Validate the anchors:
   `python -m skills.anchors validate skills-library/anchors/{{SKILL_ID}}.yaml`
 
-## 2. VERIFY-GEN  (GEÏSOLEERD — kerninvariant)
-- **Commit anchors + (lege) suite-map naar git VÓÓR de skill bestaat** (temporeel
-  anti-leak-bewijs).
-- Draai de geïsoleerde verifier; hij ziet alléén anchors + contract-oppervlak + sandbox:
+## 2. VERIFY-GEN  (ISOLATED — core invariant)
+- **Commit anchors + (empty) suite folder to git BEFORE the skill exists** (temporal
+  anti-leak proof).
+- Run the isolated verifier; it sees only anchors + contract surface + sandbox:
   `cat templates/verifier-prompt-code.md | ./bin/skill-verify`  (Windows: `bin/skill-verify.ps1`)
-- De verifier schrijft `test-suites/{{SKILL_ID}}/v{{VERSION}}/test_*.py` + `scenarios.yaml`.
-- Bevestig de firewall met `docs/skill-pipeline-leak-test.md` → **GO** vereist.
+- The verifier writes `test-suites/{{SKILL_ID}}/v{{VERSION}}/test_*.py` + `scenarios.yaml`.
+- Confirm the firewall with `docs/skill-pipeline-leak-test.md` → **GO** required.
 
 ## 3. SYNTHESIZE
-- Implementeer/voltooi `skills/{{SKILL_ID}}/v{{VERSION}}/skill.py` (pure functie).
-- Statische leak-scan op de gegenereerde suite:
+- Implement/complete `skills/{{SKILL_ID}}/v{{VERSION}}/skill.py` (pure function).
+- Static leak scan on the generated suite:
   `python -m skills.runner validate-suite test-suites/{{SKILL_ID}}/v{{VERSION}}/test_<...>.py`
 
-## 4. REFINE  (≤ 3 ronden)
-- Draai de suite via de runner (zie onder). Rode test ⇒ diagnose volgens
+## 4. REFINE  (≤ 3 rounds)
+- Run the suite via the runner (see below). Failing test ⇒ diagnose per
   `templates/diagnosis-schema.json`: `bug` | `gap` | `anchor_error`.
-- **Buig de assertion NOOIT naar de skill toe.** Alleen bij `anchor_error` mét
-  bron-bewijs corrigeer je de anchor (en regenereer je de betreffende test geïsoleerd).
-- > 3 ronden zonder pass-rate 1.0 ⇒ **QUARANTINE** (status: quarantined).
+- **Never bend the assertion to fit the skill.** Only for `anchor_error` with
+  source evidence do you correct the anchor (and regenerate the affected test in isolation).
+- > 3 rounds without pass rate 1.0 ⇒ **QUARANTINE** (status: quarantined).
 
 ## 5. FREEZE
-- Pass-rate exact 1.0 + leak-test GO ⇒ zet `status: frozen`, vul `anchors_sha256`.
-- Pas daarna laadt de registry de skill in productie.
+- Pass rate exactly 1.0 + leak test GO ⇒ set `status: frozen`, fill in `anchors_sha256`.
+- Only then does the registry load the skill into production.
 
-## Runner-aanroep (REFINE/FREEZE)
+## Runner call (REFINE/FREEZE)
 ```python
 from skills import runner
 rep = runner.run_suite(
@@ -42,5 +42,5 @@ rep = runner.run_suite(
     suite_dir="skills-library/test-suites/{{SKILL_ID}}/v{{VERSION}}",
     skills_library_root="skills-library",
 )
-print(rep.pass_rate)  # freeze vereist 1.0
+print(rep.pass_rate)  # freeze requires 1.0
 ```

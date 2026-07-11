@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "openskill/diagnosis-schema",
-  "title": "Skill-toets diagnose",
-  "description": "Verplicht oordeel bij elke rode test in de REFINE-fase. De verifier kiest exact één kind en bewijst het; de assertion wordt NOOIT naar de skill toe gebogen.",
+  "title": "Skill test diagnosis",
+  "description": "Mandatory verdict for every red test in the REFINE phase. The verifier picks exactly one kind and proves it; the assertion is NEVER bent to make the skill pass.",
   "type": "object",
   "additionalProperties": false,
   "required": ["skill_id", "version", "round", "anchor_id", "kind", "evidence", "resolution"],
@@ -19,7 +19,7 @@
       "type": "integer",
       "minimum": 1,
       "maximum": 3,
-      "description": "REFINE telt maximaal 3 ronden; daarna QUARANTINE."
+      "description": "REFINE allows a maximum of 3 rounds; after that, QUARANTINE."
     },
     "anchor_id": {
       "type": "string",
@@ -31,23 +31,23 @@
     "kind": {
       "type": "string",
       "enum": ["bug", "gap", "anchor_error"],
-      "description": "bug=skill fout · gap=skill mist gedrag · anchor_error=de claim klopt niet."
+      "description": "bug=skill is wrong · gap=skill is missing behavior · anchor_error=the claim itself is incorrect."
     },
     "evidence": {
       "type": "string",
       "minLength": 1,
-      "description": "Concreet bewijs: failing-assertion, verwachte vs werkelijke waarde, of bron-excerpt dat de anchor weerlegt."
+      "description": "Concrete evidence: failing assertion, expected vs actual value, or source excerpt that refutes the anchor."
     },
     "resolution": {
       "type": "string",
       "enum": ["fix_skill", "extend_skill", "correct_anchor", "quarantine"],
-      "description": "Gekozen actie. correct_anchor mag ALLEEN bij kind=anchor_error met bron-bewijs."
+      "description": "Chosen action. correct_anchor is ONLY allowed when kind=anchor_error, with source evidence."
     },
     "pass_rate": {
       "type": "number",
       "minimum": 0,
       "maximum": 1,
-      "description": "Pass-rate na deze ronde; freeze vereist exact 1.0."
+      "description": "Pass rate after this round; freeze requires exactly 1.0."
     }
   },
   "allOf": [

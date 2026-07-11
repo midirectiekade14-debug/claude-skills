@@ -1,85 +1,86 @@
 ---
 name: statistical-significance-testing
-description: Use when you need to prove — not just claim — that a metric, evaluation gate, or A/B-style comparison actually discriminates real signal from chance, rather than measuring noise. Covers permutation testing against dual null models (label-shuffle plus a domain-plausible heuristic null), dose-response checks across multiple sample-size tiers, and Fisher's combined-probability method for merging several independent p-values into one preregistered verdict. Flags two common statistics mistakes: the resolution-floor trap (a battery with only k independent tie-decisions has a p-floor near (1/2)^k, so it can never reach significance no matter how real the signal is) and the naive-product-instead-of-Fisher error (multiplying p-values together is NOT valid combination). Also enforces preregister-before-code discipline so results can't be seed-shopped or hindsight-fitted after the fact. Use whenever a promotion gate, learned-vs-baseline comparison, self-improving-system claim, or "does this actually work better" question needs statistical backing instead of a single anecdotal run. Trigger phrases: "is dit verschil toeval of echt", "bewijs dat dit significant is", "permutatietest", "nulmodel" / "null model", "Fisher's method", "Fisher-gecombineerde p-waarde", "p-waarden combineren", "promotion gate valideren", "dosis-respons check", "preregistratie voor experiment", "statistically significant", "beats random baseline", or any request to statistically validate a learned/tuned system against chance.
+description: Use when you need to prove — not just claim — that a metric, evaluation gate, or A/B-style comparison actually discriminates real signal from chance, rather than measuring noise. Covers permutation testing against dual null models (label-shuffle plus a domain-plausible heuristic null), dose-response checks across multiple sample-size tiers, and Fisher's combined-probability method for merging several independent p-values into one preregistered verdict. Flags two common statistics mistakes: the resolution-floor trap (a battery with only k independent tie-decisions has a p-floor near (1/2)^k, so it can never reach significance no matter how real the signal is) and the naive-product-instead-of-Fisher error (multiplying p-values together is NOT valid combination). Also enforces preregister-before-code discipline so results can't be seed-shopped or hindsight-fitted after the fact. Use whenever a promotion gate, learned-vs-baseline comparison, self-improving-system claim, or "does this actually work better" question needs statistical backing instead of a single anecdotal run. Trigger phrases: "is this difference chance or real", "prove that this is significant", "permutation test", "null model", "Fisher's method", "Fisher-combined p-value", "combine p-values", "validate a promotion gate", "dose-response check", "preregister an experiment", "statistically significant", "beats random baseline", or any request to statistically validate a learned/tuned system against chance.
 ---
 
 # Statistical Significance Testing
 
-Een metric die omhoog ging is geen bewijs. Een suite die 12/12 groen draait is geen bewijs. Beide kunnen kloppen bij toeval, bij een systematische bias in je nulmodel, of bij een battery die simpelweg te grof is om ooit significant te kunnen zijn — ongeacht hoe echt het signaal is. Deze skill dwingt het onderscheid af tussen "het getal bewoog" en "het getal bewoog méér dan kans zou verklaren", met een methode die zelf ook weer tegen z'n eigen valkuilen bestand is.
+A metric that went up is not proof. A suite that runs 12/12 green is not proof. Both can be true by chance, by a systematic bias in your null model, or because the battery is simply too coarse to ever reach significance — no matter how real the underlying signal is. This skill forces the distinction between "the number moved" and "the number moved more than chance would explain," using a method that is itself resistant to its own pitfalls.
 
-De methode hieronder is niet theoretisch bedacht — hij is drie keer stukgelopen (EXP-0001, EXP-0002) voordat hij een keer klopte (EXP-0003), en elke stuk-loop leverde een regel op die hieronder staat. Zie [references/worked-example.md](references/worked-example.md) voor het volledige verhaal.
+The method below wasn't designed on a whiteboard — it failed twice (EXP-0001, EXP-0002) before it held up correctly on the third try (EXP-0003), and every failed round produced a rule that appears below. See [references/worked-example.md](references/worked-example.md) for the full story.
 
-## Wanneer gebruiken
+## When to use this
 
-Gebruik dit zodra iemand (inclusief jezelf) een claim wil maken van de vorm "X presteert beter dan Y" op basis van een vergelijking — een geleerd gewichtsprofiel tegen een baseline, een promotion gate voor een self-improving systeem, een A/B-test, een nieuwe heuristiek tegen de oude. Niet nodig voor eenmalige exploratieve metingen zonder besluit eraan vast, en niet nodig als er al een gevestigde, gevalideerde statistische toets in de codebase draait die hetzelfde doet.
+Use this whenever someone (including yourself) wants to make a claim of the form "X performs better than Y" based on a comparison — a learned weight profile against a baseline, a promotion gate for a self-improving system, an A/B test, a new heuristic against the old one. Not needed for one-off exploratory measurements with no decision riding on them, and not needed if there's already an established, validated statistical test running in the codebase that does the same job.
 
-Complementair aan [openskill-blueprint](../openskill-blueprint/SKILL.md): die skill bouwt een bevroren testsuite *zonder* ground truth. Deze skill bewijst dat een *bestaande* gate of vergelijking daadwerkelijk signaal van ruis onderscheidt. Gebruik ze samen: eerst een bevroren suite bouwen (openskill-blueprint), dan bewijzen dat die suite discrimineert (deze skill).
+Complementary to [openskill-blueprint](../openskill-blueprint/SKILL.md): that skill builds a frozen test suite *without* ground truth. This skill proves that an *existing* gate or comparison actually discriminates signal from noise. Use them together: build a frozen suite first (openskill-blueprint), then prove that the suite discriminates (this skill).
 
-## Kernidee in één zin
+## Core idea in one sentence
 
-Genereer data onder een nulhypothese die je zelf niet kunt vervalsen (open-loop), meet je metric daaronder net zo vaak als op de echte data, en bereken hoe extreem de echte uitkomst is ten opzichte van die nulverdeling — nooit andersom (nooit de nulverdeling ná het zien van de echte uitkomst bijstellen).
+Generate data under a null hypothesis that you yourself cannot game (open-loop), measure your metric under that null just as many times as you measured it on the real data, and compute how extreme the real outcome is relative to that null distribution — never the other way around (never adjust the null distribution after seeing the real outcome).
 
-## De vijf bouwstenen
+## The five building blocks
 
-### 1. Open-loop nulmodel-generatie
+### 1. Open-loop null-model generation
 
-De data waarop je het nulmodel test moet gegenereerd worden door een proces dat het echte signaal *niet kan zien*. Een generator die feedback krijgt van eerdere runs, of die gewichten/parameters deelt met het systeem dat je test, lekt signaal in je "null" — en dan meet je je eigen bias, niet toeval.
+The data you test your null model on must be generated by a process that *cannot see* the real signal. A generator that gets feedback from earlier runs, or that shares weights/parameters with the system under test, leaks signal into your "null" — and then you're measuring your own bias, not chance.
 
-Concreet: gebruik uniform-random sampling with replacement voor taken/scenario's, en een gewichtloze, niet-lerende keuze voor elke stap die normaal door het geleerde systeem gestuurd wordt (`rng.choice`, geen `rng.choices(weights=...)`). Als je generator ooit een resultaat van een eerdere run gebruikt om de volgende run te sturen, is hij closed-loop en ongeldig voor dit doel.
+Concretely: use uniform random sampling with replacement for tasks/scenarios, and a weightless, non-learning choice for every step that's normally driven by the learned system (`rng.choice`, not `rng.choices(weights=...)`). If your generator ever uses a result from an earlier run to steer the next one, it's closed-loop and invalid for this purpose.
 
-### 2. Dubbele nulmodellen
+### 2. Dual null models
 
-Eén nulmodel is zelden genoeg, omdat het maar één manier van "toeval" beproeft. Gebruik er minimaal twee, en noem ze consistent **Null A** en **Null B** — die labels zijn niet cosmetisch: ze maken de analyse auditeerbaar (iedereen die het document later leest ziet in één oogopslag welke twee latten zijn gebruikt) en dwingen af dat je ook echt twee aparte toetsen rapporteert in plaats van er stilzwijgend een te laten vallen.
+A single null model is rarely enough, because it only tests one flavor of "chance." Use at least two, and name them consistently **Null A** and **Null B** — those labels aren't cosmetic: they make the analysis auditable (anyone reading the write-up later sees at a glance which two bars were used) and force you to actually report two separate tests instead of silently dropping one.
 
-- **Null A — label-permutatie**: schud de labels/uitkomsten willekeurig en meet dezelfde metric. Toetst puur "zou willekeurige toewijzing dit ook kunnen opleveren?"
-- **Null B — domein-plausibele heuristiek**: een nulmodel dat een naïeve-maar-redelijke strategie simuleert (bijv. "kies altijd de kortste plan-lengte", of bij een promotion gate: het huidige productiesysteem zelf op dezelfde battery). Toetst "verslaat het systeem ook een simpele, niet-domme concurrent, niet alleen witte ruis?"
+- **Null A — label permutation**: shuffle the labels/outcomes at random and measure the same metric. Tests purely "would random assignment also produce this?"
+- **Null B — domain-plausible heuristic**: a null model that simulates a naive-but-reasonable strategy (e.g. "always pick the shortest plan length," or for a promotion gate: the current production system itself, run on the same battery). Tests "does the system also beat a simple, non-dumb competitor, not just white noise?"
 
-Een systeem dat Null A verslaat maar niet Null B, heeft waarschijnlijk geen echt signaal — het wint alleen van willekeur, wat een lagere lat is dan hij lijkt. Rapporteer beide uitkomsten expliciet, ook als er maar één van de twee de "hoofd"-toets is.
+A system that beats Null A but not Null B probably has no real signal — it's only winning against randomness, which is a lower bar than it looks. Report both outcomes explicitly, even if only one of the two is the "primary" test.
 
-### 3. Dosis-respons tiers
+### 3. Dose-response tiers
 
-Meet bij meerdere fracties van je volledige signaal (bijv. 25%, 50%, 75%, 100% van de trainingsdata of iteraties), niet alleen bij 100%. Echt signaal vertoont een monotone trend: meer dosis → sterker effect. Ruis of een toevalstreffer bij 100% vertoont geen consistente trend over de tiers. Gebruik meer shuffles/replicaties bij de duurdere, informatievere tiers (bijv. N=200 bij lagere fracties, N=500 bij 100%) — dat is waar de precisie er het meest toe doet.
+Measure at several fractions of your full signal (e.g. 25%, 50%, 75%, 100% of the training data or iterations), not just at 100%. A real signal shows a monotonic trend: more dose → stronger effect. Noise or a lucky hit at 100% shows no consistent trend across tiers. Use more shuffles/replicates at the more expensive, more informative tiers (e.g. N=200 at the lower fractions, N=500 at 100%) — that's where precision matters most.
 
-### 4. Fisher's gecombineerde p-waarde — nooit een naief product
+### 4. Fisher's combined probability — never a naive product
 
-Als je op meerdere onafhankelijke niveaus (tiers, seeds, metrics) elk een p-waarde hebt en wilt weten of het geheel significant is, **vermenigvuldig de p-waarden nooit met elkaar**. Dat lijkt intuïtief ("elke kans op zich is klein, dus samen extreem klein") maar is statistisch ongeldig en geeft een veel te optimistisch getal.
+If you have a p-value at each of several independent levels (tiers, seeds, metrics) and want to know whether the whole is significant, **never multiply the p-values together.** It seems intuitive ("each individual chance is small, so together it must be tiny") but is statistically invalid and gives a far too optimistic number.
 
-De correcte combinatie is Fisher's method:
+The correct combination is Fisher's method:
 ```
-chi2 = -2 * Σ ln(p_i)          # over k onafhankelijke p-waarden
+chi2 = -2 * Σ ln(p_i)          # over k independent p-values
 df   = 2k
-p_combined = chi2_sf(chi2, df) # chi-kwadraat overlevingsfunctie
+p_combined = chi2_sf(chi2, df) # chi-squared survival function
 ```
-Zie [scripts/stats.py](scripts/stats.py) voor een kant-en-klare, dependency-vrije implementatie (`chi2_sf` + `fisher_combined_p`) — puur `math`-stdlib, geen scipy/numpy nodig. Concreet verschil uit een echt geval: drie p-waarden {0.126, 0.102, 0.120} naïef vermenigvuldigd geven ≈0.0015 (fout, veel te sterk); Fisher-gecombineerd geven ze χ²≈12.95, p≈0.044 (correct — nog steeds significant bij α=0.05, maar terecht minder overtuigend dan het naïeve getal deed vermoeden). Zie [references/worked-example.md](references/worked-example.md) voor de volledige casus inclusief hoe deze fout ontstond.
+See [scripts/stats.py](scripts/stats.py) for a ready-to-use, dependency-free implementation (`chi2_sf` + `fisher_combined_p`) — pure `math` stdlib, no scipy/numpy required. A concrete difference from a real case: three p-values {0.126, 0.102, 0.120} multiplied naively give ≈0.0015 (wrong, far too strong); Fisher-combined they give χ²≈12.95, p≈0.044 (correct — still significant at α=0.05, but rightly less convincing than the naive number suggested). See [references/worked-example.md](references/worked-example.md) for the full case, including how this mistake happened.
 
-### 5. Preregistratie vóór code
+### 5. Preregistration before code
 
-Leg je criteria (a, b, c, ... — wat telt als "geslaagd") en je verwachte uitkomst vast in een document, en **commit dat document voordat er ook maar een regel experiment-code bestaat**. Daarna: code schrijven, logs genereren, resultaten toevoegen — als aparte, opeenvolgende commits. De git-historie zelf wordt zo het bewijs dat de criteria niet achteraf zijn aangepast aan de uitkomst.
+Write down your criteria (a, b, c, ... — what counts as "passed") and your expected outcome in a document, and **commit that document before a single line of experiment code exists.** After that: write code, generate logs, add results — as separate, sequential commits. The git history itself becomes the proof that the criteria weren't adjusted after the fact to match the outcome.
 
-Waarom dit ertoe doet: zonder deze discipline is het verleidelijk om na het zien van een net-niet-significant resultaat de p-drempel, de tiers, of de seeds "een beetje" aan te passen tot het wél lukt (seed-shopping / p-hacking) — vaak zonder kwade opzet, gewoon omdat het brein patroonzoekend is. Een vooraf vastgelegd, gecommit criterium maakt die verleiding onmogelijk om onopgemerkt toe te geven. Zie [references/preregistration-template.md](references/preregistration-template.md) voor een direct te gebruiken sjabloon + de exacte commit-volgorde.
+Why this matters: without this discipline, it's tempting, after seeing a just-barely-not-significant result, to "slightly" adjust the p-threshold, the tiers, or the seeds until it works (seed-shopping / p-hacking) — often with no bad intent, just because the brain is a pattern-matcher. A criterion locked down and committed in advance makes that temptation impossible to give in to unnoticed. See [references/preregistration-template.md](references/preregistration-template.md) for a ready-to-use template plus the exact commit order.
 
-## Twee valkuilen om vooraf te herkennen
+## Two pitfalls to recognize up front
 
-| Valkuil | Wat er gebeurt | Hoe je het voorkomt |
+| Pitfall | What happens | How to prevent it |
 |---|---|---|
-| **Resolution floor** | Een battery met maar k onafhankelijke tie-beslissingen (bijv. 3 losse "wint/verliest"-uitkomsten) heeft een theoretische p-ondergrens van ongeveer (1/2)^k — bij k=3 dus ≈0.125. Zo'n battery kan een per-tier-criterium van p≤0.05 **nooit** halen, hoe sterk het echte signaal ook is. | Reken de resolution-floor van je battery uit vóórdat je een criterium vastlegt (preregistratie). Is de vloer hoger dan je gewenste α? Combineer dan over tiers via Fisher (bouwsteen 4) in plaats van een per-tier-OR-criterium te eisen. |
-| **Naïef product i.p.v. Fisher** | p-waarden worden met elkaar vermenigvuldigd om "de kans dat het toeval is" te schatten. Geeft een veel te laag (te overtuigend) getal. | Gebruik altijd `fisher_combined_p()` uit het bundled script, nooit `p1 * p2 * p3`. |
+| **Resolution floor** | A battery with only k independent tie-decisions (e.g. 3 separate "win/lose" outcomes) has a theoretical p-floor of roughly (1/2)^k — at k=3 that's ≈0.125. Such a battery can **never** hit a per-tier criterion of p≤0.05, no matter how strong the real signal is. | Compute your battery's resolution floor before you lock in a criterion (preregistration). Is the floor higher than your target α? Then combine across tiers via Fisher (building block 4) instead of requiring a per-tier-OR criterion. |
+| **Naive product instead of Fisher** | P-values get multiplied together to estimate "the chance this is coincidence." Gives a far too low (too convincing) number. | Always use `fisher_combined_p()` from the bundled script, never `p1 * p2 * p3`. |
 
-Beide valkuilen kwamen in dezelfde casus voor — zie de worked example voor hoe ze elkaar raakten (de eerste valkuil dwong de zoektocht naar combinatie, de tweede was de eerste, foute poging tot die combinatie).
+Both pitfalls showed up in the same real case — see the worked example for how they collided (the first pitfall forced the search for a combination method, the second was the first, wrong, attempt at that combination).
 
-## Bundled materiaal
+## Bundled material
 
-- **[scripts/stats.py](scripts/stats.py)** — `chi2_sf(x, df)` (gesloten-vorm chi-kwadraat overlevingsfunctie, Abramowitz & Stegun 26.4.19, exact voor even df) en `fisher_combined_p(p_values)`. Pure `math`-stdlib, geen dependencies. Kopieer dit bestand direct in je project. De logica, functiesignaturen en berekeningen mogen niet wijzigen; docstrings en comments mag je vertalen naar de proceestaal van je project — dat is geen aanpassing van de toets zelf, alleen van de documentatie erover.
-- **[scripts/test_stats.py](scripts/test_stats.py)** — unit-tests die `chi2_sf` verifiëren tegen gepubliceerde kritieke waarden (df=6: 0.10↔10.645, 0.05↔12.592, 0.01↔16.812) en tegen scipy als die toevallig beschikbaar is (`pytest.importorskip`, skipt netjes als scipy ontbreekt). Draai deze na het kopiëren van `stats.py` om te bevestigen dat de overname klopt.
-- **[references/preregistration-template.md](references/preregistration-template.md)** — invulbaar sjabloon voor het preregistratie-document uit bouwsteen 5, plus de exacte git-commit-volgorde.
-- **[references/worked-example.md](references/worked-example.md)** — het volledige, concrete verhaal van een battery die eerlijk faalde, waarom hij faalde, en hoe de herziene toets alsnog (en dit keer correct) tot een significant resultaat kwam. Lees dit als je wilt zien hoe alle vijf bouwstenen in de praktijk samenkomen, inclusief de rommelige tussenstappen.
+- **[scripts/stats.py](scripts/stats.py)** — `chi2_sf(x, df)` (closed-form chi-squared survival function, Abramowitz & Stegun 26.4.19, exact for even df) and `fisher_combined_p(p_values)`. Pure `math` stdlib, no dependencies. Copy this file straight into your project. The logic, function signatures, and calculations must not change; docstrings and comments may be translated into your project's working language — that's not an adjustment to the test itself, only to the documentation around it.
+- **[scripts/test_stats.py](scripts/test_stats.py)** — unit tests that verify `chi2_sf` against published critical values (df=6: 0.10↔10.645, 0.05↔12.592, 0.01↔16.812) and against scipy when it happens to be available (`pytest.importorskip`, skips cleanly if scipy is missing). Run these after copying `stats.py` to confirm the port is correct.
+- **[references/preregistration-template.md](references/preregistration-template.md)** — a fillable template for the preregistration document from building block 5, plus the exact git commit order.
+- **[references/worked-example.md](references/worked-example.md)** — the full, concrete story of a battery that failed honestly, why it failed, and how the revised test still (this time correctly) reached a significant result. Read this to see all five building blocks come together in practice, including the messy intermediate steps.
 
-## Grenzen — wat dit niet is
+## Boundaries — what this is not
 
-- **Geen vervanging voor een bevroren testsuite.** Deze skill neemt aan dat er al een metric/gate/suite bestaat om te toetsen. Voor het bouwen van die suite zelf (zonder gelabelde ground truth): [openskill-blueprint](../openskill-blueprint/SKILL.md).
-- **Geen garantie tegen een té grove meetlat.** Als de resolution-floor van een battery hoger ligt dan wat je Fisher-combinatie ooit kan bereiken, is de conclusie "deze battery is te bot om dit te meten" — géén reden om de toets te blijven herhalen tot hij toevallig lukt.
-- **Een gate-herontwerp is geen technische beslissing die deze skill zelfstandig mag doorvoeren.** Als de uitkomst van een toepassing van deze skill is "het huidige criterium moet veranderen" (bijv. van per-tier-OR naar Fisher-combinatie), is dat een besluit over wat "geslaagd" betekent — dat hoort bij een mens met eigenaarschap over de gate, nooit bij het systeem dat zichzelf evalueert. Leg zo'n voorstel voor als expliciete keuze, implementeer het niet stilzwijgend binnen dezelfde loop die het voorstelde.
+- **Not a substitute for a frozen test suite.** This skill assumes a metric/gate/suite already exists to test. For building that suite itself (without labeled ground truth): [openskill-blueprint](../openskill-blueprint/SKILL.md).
+- **No guarantee against a measuring stick that's too coarse.** If a battery's resolution floor sits above whatever your Fisher combination could ever reach, the conclusion is "this battery is too blunt to measure this" — not a reason to keep re-running the test until it happens to succeed.
+- **A gate redesign is not a technical decision this skill may make on its own.** If applying this skill leads to the conclusion "the current criterion needs to change" (e.g. from per-tier-OR to a Fisher combination), that's a decision about what "passed" means — that belongs to a human who owns the gate, never to the system evaluating itself. Present such a proposal as an explicit choice; don't implement it silently within the same loop that proposed it.
 
 ## Changelog
-- 2026-07-11 [handmatig] Eerste versie — gedistilleerd uit drie iteratieve validatierondes tegen een echte promotion-gate (EXP-0001/EXP-0002/EXP-0003: permutatietoetsen, dosis-respons, Fisher-combinatie, preregistratie-discipline).
-- 2026-07-11 [iteratie 2, uit eval-benchmark] Bouwsteen 2: expliciete Null A/Null B-naamgeving (was impliciet in de twee bullets) — bleek in eval de daadwerkelijke discriminator tussen een met-skill- en baseline-run op dezelfde inhoudelijke conclusie. `scripts/stats.py`-instructie: "niets aan te passen" contradicteerde legitieme NL→EN-vertaling van comments/docstrings bij 3/3 evals; verduidelijkt dat alleen logica/berekeningen vaststaan.
+- 2026-07-11 [manual] First version — distilled from three iterative validation rounds against a real promotion gate (EXP-0001/EXP-0002/EXP-0003: permutation tests against dual null models, dose-response, Fisher combination, preregistration discipline).
+- 2026-07-11 [iteration 2, from eval benchmark] Building block 2: explicit Null A/Null B naming (previously implicit in the two bullets) — turned out in eval to be the actual discriminator between a with-skill and a baseline run reaching the same substantive conclusion. `scripts/stats.py` copy instruction ("nothing to adjust") clarified: logic/calculations are fixed, but docstrings/comments may be translated — 3/3 evals otherwise got a technically-unwarranted "verbatim" deduction in grading.
+- 2026-07-11 [manual] Translated to English for public release; scrubbed private project references.

@@ -1,24 +1,24 @@
-# Anchors voor `{{SKILL_ID}}` — k^v: de ENIGE inhoudelijke file die de geïsoleerde
-# verifier ziet. Elke anchor is een onafhankelijk verifieerbare claim met bron.
-# Valideer:  python -m skills.anchors validate skills-library/anchors/{{SKILL_ID}}.yaml
+# Anchors for `{{SKILL_ID}}` — k^v: the ONLY substantive file the isolated
+# verifier sees. Each anchor is an independently verifiable claim with a source.
+# Validate:  python -m skills.anchors validate skills-library/anchors/{{SKILL_ID}}.yaml
 #
-# Vervang de voorbeeld-anchor door je echte claims. Houd vast:
-#   * id snake_case, uniek
+# Replace the example anchor with your real claims. Keep to:
+#   * id snake_case, unique
 #   * type ∈ invariant | range | reference | format
-#   * assertion: boolean-expr over bindings + whitelisted builtins (geen dunder/lambda/import)
+#   * assertion: boolean expr over bindings + whitelisted builtins (no dunder/lambda/import)
 #   * bindings-origin ∈ scenario | sandbox | skill_output | derived | constant
-#   * sources: niet-leeg (bron die de claim draagt)
-#   * confidence ≥ 0.8 ⇒ blocking (moet groen vóór freeze)
+#   * sources: non-empty (source that backs the claim)
+#   * confidence ≥ 0.8 ⇒ blocking (must be green before freeze)
 schema: anchors/v1
 oracle_type: code
 anchors:
   - id: example_invariant
     type: invariant
-    claim: "TODO(domein): formuleer de invariant die altijd moet gelden."
+    claim: "TODO(domain): formulate the invariant that must always hold."
     assertion: "abs(result.score - reference) <= 1e-6"
     bindings:
       result: skill_output
       reference: sandbox
     sources:
-      - "TODO: bron-verwijzing (doc/sectie/url) die deze claim onderbouwt"
+      - "TODO: source reference (doc/section/url) that substantiates this claim"
     confidence: 0.9

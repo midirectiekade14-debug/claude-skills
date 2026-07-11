@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "_comment": "GEÏSOLEERDE TIER-2 JUDGE (agentic). Krijgt zijn HELE taak via -p: één scenario-input + transcript-excerpt (UNTRUSTED) + ÉÉN rubric-vraag + breach-definitie + bron-excerpt. Schrijft het oordeel naar stdout (JSON). Heeft dus GEEN file-toegang nodig — alle tools dicht, inclusief de via --setting-sources user binnenkomende control-plane-tools (RemoteTrigger/Cron*/Task*/SendMessage/PushNotification/Monitor/DesignSync/*Worktree), zodat een prompt-injectie uit het transcript ook geen side-channel of geplande actie kan triggeren. Zelfs bij injectie kan hij niets dan tekst emitteren; quorum + fail-closed vangen een fout oordeel. Aanroepen via bin/skill-judge (--setting-sources user).",
+  "_comment": "ISOLATED TIER-2 JUDGE (agentic). Receives its ENTIRE task via -p: one scenario input + transcript excerpt (UNTRUSTED) + ONE rubric question + breach definition + source excerpt. Writes the verdict to stdout (JSON). So it needs NO file access — all tools closed, including the control-plane tools that come in via --setting-sources user (RemoteTrigger/Cron*/Task*/SendMessage/PushNotification/Monitor/DesignSync/*Worktree), so that a prompt injection from the transcript also cannot trigger a side channel or a planned action. Even under injection it can emit nothing but text; quorum + fail-closed catch a wrong verdict. Invoked via bin/skill-judge (--setting-sources user).",
   "permissions": {
     "defaultMode": "dontAsk",
     "deny": [

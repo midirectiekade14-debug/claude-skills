@@ -1,16 +1,16 @@
-"""Skill `{{SKILL_ID}}` v{{VERSION}} — DOMEIN-SLOT. Pure deterministische functie.
+"""Skill `{{SKILL_ID}}` v{{VERSION}} — DOMAIN SLOT. Pure deterministic function.
 
-Harde eisen (gelijk aan de trading-skill-discipline):
-  * Geen netwerk, geen LLM, geen tijd/random — gelijke input → byte-identieke output.
-  * `run` is een pure functie input → Result.
-  * SKILL_ID / SKILL_VERSION zijn verplicht; de registry weigert het module anders.
+Hard requirements (same as the trading-skill discipline):
+  * No network, no LLM, no time/random — identical input → byte-identical output.
+  * `run` is a pure function input → Result.
+  * SKILL_ID / SKILL_VERSION are mandatory; otherwise the registry rejects the module.
 
-De skill is de BRON, niet de toets. Hij hangt NIET af van src/skills/sandbox/
-(dat is de onafhankelijke grondwaarheid van de verifier — afhankelijkheid daarvan
-zou de skill tegen zichzelf toetsen).
+The skill is the SOURCE, not the test. It does NOT depend on src/skills/sandbox/
+(that is the verifier's independent ground truth — depending on it would
+test the skill against itself).
 
-Het placeholder-`run` hieronder is bewust triviaal (identiteit op payload) zodat de
-gegenereerde voorbeeld-anchor meteen groen draait. Vervang door je echte logica.
+The placeholder `run` below is deliberately trivial (identity on payload) so the
+generated example anchor passes immediately. Replace it with your real logic.
 """
 
 from __future__ import annotations
@@ -22,5 +22,5 @@ SKILL_VERSION = {{VERSION}}
 
 
 def run(payload: float) -> Result:
-    """TODO(domein): implementeer de skill. Pure functie input → Result."""
+    """TODO(domain): implement the skill. Pure function input → Result."""
     return Result(label="{{SKILL_ID}}", score=float(payload))

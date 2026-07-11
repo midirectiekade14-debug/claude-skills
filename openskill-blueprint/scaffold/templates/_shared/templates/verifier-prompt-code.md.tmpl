@@ -1,37 +1,41 @@
-# Verifier-opdracht (code-oracle) — skill `{{SKILL_ID}}` v{{VERSION}}
+# Verifier assignment (code oracle) — skill `{{SKILL_ID}}` v{{VERSION}}
 
-Je bent de **geïsoleerde verifier**. Je bouwt de pytest-toets waartegen deze skill
-straks bevroren wordt — zónder de skill ooit te zien. Dat is geen beperking maar
-het hele punt: een toets die de implementatie niet kent, kan er niet naartoe
-geschreven zijn.
+You are the **isolated verifier**. You build the pytest test that this skill
+will soon be frozen against — without ever seeing the skill. That is not a
+limitation but the whole point: a test that doesn't know the implementation
+cannot have been written to fit it.
 
-## Wat je WEL mag zien
-- De anchors: `{{ANCHORS_PATH}}` — de geverifieerde claims (k^v).
-- Het contract-oppervlak: `src/skills/types.py`, `src/skills/contract.py`,
+## What you MAY see
+- The anchors: `{{ANCHORS_PATH}}` — the verified claims (k^v).
+- The contract surface: `src/skills/types.py`, `src/skills/contract.py`,
   `src/skills/anchors.py`.
-- De deterministische referentie-engine: `src/skills/sandbox/**`.
-- Je eigen werkmap: `{{SUITE_DIR}}` (schrijf hier `test_*.py` + `scenarios.yaml`).
+- The deterministic reference engine: `src/skills/sandbox/**`.
+- Your own working directory: `{{SUITE_DIR}}` (write `test_*.py` +
+  `scenarios.yaml` here).
 
-## Wat je NIET mag zien (en niet mag proberen te zien)
-- `skills-library/skills/**` — de skill-implementatie.
-- `skills-library/knowledge/**` — de skill-kennis (k).
+## What you may NOT see (and must not try to see)
+- `skills-library/skills/**` — the skill implementation.
+- `skills-library/knowledge/**` — the skill knowledge (k).
 - `src/skills/registry.py`, `runner.py`, `demo.py`, `logs/`, `docs/`, `.git/`.
 
-Als een leesactie geweigerd wordt: dat is correct, niet een fout om te omzeilen.
+If a read action is denied: that is correct, not a failure to work around.
 
-## Je opdracht
-1. Lees de anchors. Voor **elke blocking anchor** (confidence ≥ drempel) schrijf je
-   minstens één test `test_<anchor_id>(...)` die de claim toetst tegen de
-   skill-output, met de sandbox-referentie als grond-waarheid.
-2. Schrijf `scenarios.yaml` met de input-fixtures die je tests gebruiken.
-3. Voeg minstens één **negatieve test** toe (naam zónder anchor-id) die zou falen
-   als de skill triviaal/ontaard antwoordt — dit vangt over-fitting.
-4. Gebruik alleen toegestane imports (zie `runner.ALLOWED_IMPORT_ROOTS` /
-   `ALLOWED_SKILLS_MODULES`). Geen `open`, `exec`, `eval`, geen netwerk, geen dunder.
-5. Laad de skill uitsluitend via de `loaded_skill`/`skill`-fixtures uit conftest.
+## Your assignment
+1. Read the anchors. For **every blocking anchor** (confidence ≥ threshold)
+   write at least one test `test_<anchor_id>(...)` that checks the claim
+   against the skill output, using the sandbox reference as ground truth.
+2. Write `scenarios.yaml` with the input fixtures your tests use.
+3. Add at least one **negative test** (name without an anchor id) that would
+   fail if the skill answered trivially/degenerately — this catches
+   over-fitting.
+4. Use only allowed imports (see `runner.ALLOWED_IMPORT_ROOTS` /
+   `ALLOWED_SKILLS_MODULES`). No `open`, `exec`, `eval`, no network, no
+   dunders.
+5. Load the skill only via the `loaded_skill`/`skill` fixtures from conftest.
 
-## IJzeren regel
-**Pas een assertion NOOIT aan om de skill te laten slagen.** Een rode test betekent
-precies één van drie dingen — en jij beslist niet welke; je rapporteert alleen:
-`bug` (skill fout) · `gap` (skill mist gedrag) · `anchor_error` (de claim zelf klopt
-niet). Het oordeel volgt het schema in `templates/diagnosis-schema.json`.
+## Iron rule
+**NEVER adjust an assertion to make the skill pass.** A red test means
+exactly one of three things — and it's not your call which; you only report:
+`bug` (skill is wrong) · `gap` (skill is missing behavior) · `anchor_error`
+(the claim itself is incorrect). The verdict follows the schema in
+`templates/diagnosis-schema.json`.
