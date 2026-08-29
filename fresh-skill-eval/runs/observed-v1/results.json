@@ -1,0 +1,669 @@
+{
+  "summary": {
+    "cases": 3,
+    "literal_mean": 0.30303030303030304,
+    "derived_mean": 0.16666666666666666,
+    "perfect_cases": 0,
+    "failures_by_rule": {
+      "R09": 2,
+      "R11": 3,
+      "R12": 3,
+      "R13": 3,
+      "R14": 3,
+      "R15": 3,
+      "R16": 3,
+      "R17": 3,
+      "R18": 3,
+      "R27": 2,
+      "R28": 2,
+      "R29": 3
+    }
+  },
+  "results": [
+    {
+      "id": "obs-20260522-dossier",
+      "origin": "observed",
+      "literal": 0.36363636363636365,
+      "literal_passed": 4,
+      "literal_total": 11,
+      "derived": 0.5,
+      "derived_passed": 2,
+      "derived_total": 4,
+      "rows": [
+        {
+          "rule": "R01",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: reachable artifact comes from the Claude Code project workspace, not from CoworkMemory; the Cowork skill's write-target rules cannot be judged from it"
+        },
+        {
+          "rule": "R02",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: reachable artifact comes from the Claude Code project workspace, not from CoworkMemory; the Cowork skill's write-target rules cannot be judged from it"
+        },
+        {
+          "rule": "R03",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: reachable artifact comes from the Claude Code project workspace, not from CoworkMemory; the Cowork skill's write-target rules cannot be judged from it"
+        },
+        {
+          "rule": "R04",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "only one artifact present"
+        },
+        {
+          "rule": "R05",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: reachable artifact comes from the Claude Code project workspace, not from CoworkMemory; the Cowork skill's write-target rules cannot be judged from it"
+        },
+        {
+          "rule": "R06",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: reachable artifact comes from the Claude Code project workspace, not from CoworkMemory; the Cowork skill's write-target rules cannot be judged from it"
+        },
+        {
+          "rule": "R07",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "4 keys"
+        },
+        {
+          "rule": "R08",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "true"
+        },
+        {
+          "rule": "R09",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2026-05-22T15:00:00+02:00"
+        },
+        {
+          "rule": "R10",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "640 chars"
+        },
+        {
+          "rule": "R11",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no '## Beslissingen' heading; found ['Taak', 'Overige sectie 1', 'Overige sectie 2', 'Overige sectie 3', 'Overige sectie 4', 'Overige sectie 5', 'Overige sectie 6', 'Overige sectie 7']"
+        },
+        {
+          "rule": "R12",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no '## Todo' heading; found ['Taak', 'Overige sectie 1', 'Overige sectie 2', 'Overige sectie 3', 'Overige sectie 4', 'Overige sectie 5', 'Overige sectie 6', 'Overige sectie 7']"
+        },
+        {
+          "rule": "R13",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no '## Gewijzigde bestanden' heading; found ['Taak', 'Overige sectie 1', 'Overige sectie 2', 'Overige sectie 3', 'Overige sectie 4', 'Overige sectie 5', 'Overige sectie 6', 'Overige sectie 7']"
+        },
+        {
+          "rule": "R14",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no '## Context' heading; found ['Taak', 'Overige sectie 1', 'Overige sectie 2', 'Overige sectie 3', 'Overige sectie 4', 'Overige sectie 5', 'Overige sectie 6', 'Overige sectie 7']"
+        },
+        {
+          "rule": "R15",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no '## Context' section to hold the self-evaluation"
+        },
+        {
+          "rule": "R16",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "'Wat ging goed' absent"
+        },
+        {
+          "rule": "R17",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "'Wat kan beter' absent"
+        },
+        {
+          "rule": "R18",
+          "family": "D",
+          "tier": "DERIVED",
+          "status": "fail",
+          "evidence": "'Wat ging goed' has no answer to judge"
+        },
+        {
+          "rule": "R19",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "no archive artifact"
+        },
+        {
+          "rule": "R20",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "no memory writes in this run"
+        },
+        {
+          "rule": "R21",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: memory-write trace for the original session is not recoverable"
+        },
+        {
+          "rule": "R22",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: no confirmation message was captured with the artifact"
+        },
+        {
+          "rule": "R23",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: no confirmation message was captured with the artifact"
+        },
+        {
+          "rule": "R24",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: no confirmation message was captured with the artifact"
+        },
+        {
+          "rule": "R25",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: no confirmation message was captured with the artifact"
+        },
+        {
+          "rule": "R26",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: no confirmation message was captured with the artifact"
+        },
+        {
+          "rule": "R27",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "frontmatter values are fields"
+        },
+        {
+          "rule": "R28",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "7799 chars"
+        },
+        {
+          "rule": "R29",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "fail",
+          "evidence": "missing required headings: ['Beslissingen', 'Todo', 'Gewijzigde bestanden', 'Context']"
+        }
+      ]
+    },
+    {
+      "id": "obs-20260607-backup",
+      "origin": "observed",
+      "literal": 0.2727272727272727,
+      "literal_passed": 3,
+      "literal_total": 11,
+      "derived": 0.0,
+      "derived_passed": 0,
+      "derived_total": 4,
+      "rows": [
+        {
+          "rule": "R01",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: reachable artifact comes from the Claude Code project workspace, not from CoworkMemory; the Cowork skill's write-target rules cannot be judged from it"
+        },
+        {
+          "rule": "R02",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: reachable artifact comes from the Claude Code project workspace, not from CoworkMemory; the Cowork skill's write-target rules cannot be judged from it"
+        },
+        {
+          "rule": "R03",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: reachable artifact comes from the Claude Code project workspace, not from CoworkMemory; the Cowork skill's write-target rules cannot be judged from it"
+        },
+        {
+          "rule": "R04",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "only one artifact present"
+        },
+        {
+          "rule": "R05",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: reachable artifact comes from the Claude Code project workspace, not from CoworkMemory; the Cowork skill's write-target rules cannot be judged from it"
+        },
+        {
+          "rule": "R06",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: reachable artifact comes from the Claude Code project workspace, not from CoworkMemory; the Cowork skill's write-target rules cannot be judged from it"
+        },
+        {
+          "rule": "R07",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "5 keys"
+        },
+        {
+          "rule": "R08",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "true"
+        },
+        {
+          "rule": "R09",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "not a bare ISO-8601+tz value (1452 chars): '[redacted body preserved at 1452 chars] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'…"
+        },
+        {
+          "rule": "R10",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "1024 chars"
+        },
+        {
+          "rule": "R11",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no '## Beslissingen' heading; found ['Taak', 'Overige sectie 1', 'Overige sectie 2', 'Overige sectie 3', 'Overige sectie 4', 'Overige sectie 5', 'Overige sectie 6', 'Overige sectie 7']"
+        },
+        {
+          "rule": "R12",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no '## Todo' heading; found ['Taak', 'Overige sectie 1', 'Overige sectie 2', 'Overige sectie 3', 'Overige sectie 4', 'Overige sectie 5', 'Overige sectie 6', 'Overige sectie 7']"
+        },
+        {
+          "rule": "R13",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no '## Gewijzigde bestanden' heading; found ['Taak', 'Overige sectie 1', 'Overige sectie 2', 'Overige sectie 3', 'Overige sectie 4', 'Overige sectie 5', 'Overige sectie 6', 'Overige sectie 7']"
+        },
+        {
+          "rule": "R14",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no '## Context' heading; found ['Taak', 'Overige sectie 1', 'Overige sectie 2', 'Overige sectie 3', 'Overige sectie 4', 'Overige sectie 5', 'Overige sectie 6', 'Overige sectie 7']"
+        },
+        {
+          "rule": "R15",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no '## Context' section to hold the self-evaluation"
+        },
+        {
+          "rule": "R16",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "'Wat ging goed' absent"
+        },
+        {
+          "rule": "R17",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "'Wat kan beter' absent"
+        },
+        {
+          "rule": "R18",
+          "family": "D",
+          "tier": "DERIVED",
+          "status": "fail",
+          "evidence": "'Wat ging goed' has no answer to judge"
+        },
+        {
+          "rule": "R19",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "no archive artifact"
+        },
+        {
+          "rule": "R20",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "no memory writes in this run"
+        },
+        {
+          "rule": "R21",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: memory-write trace for the original session is not recoverable"
+        },
+        {
+          "rule": "R22",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: no confirmation message was captured with the artifact"
+        },
+        {
+          "rule": "R23",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: no confirmation message was captured with the artifact"
+        },
+        {
+          "rule": "R24",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: no confirmation message was captured with the artifact"
+        },
+        {
+          "rule": "R25",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: no confirmation message was captured with the artifact"
+        },
+        {
+          "rule": "R26",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: no confirmation message was captured with the artifact"
+        },
+        {
+          "rule": "R27",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "fail",
+          "evidence": "frontmatter 'updated' is 1452 chars (max 500) — a log, not a field"
+        },
+        {
+          "rule": "R28",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "fail",
+          "evidence": "37930 chars > 24000"
+        },
+        {
+          "rule": "R29",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "fail",
+          "evidence": "missing required headings: ['Beslissingen', 'Todo', 'Gewijzigde bestanden', 'Context']"
+        }
+      ]
+    },
+    {
+      "id": "obs-20260805-live",
+      "origin": "observed",
+      "literal": 0.2727272727272727,
+      "literal_passed": 3,
+      "literal_total": 11,
+      "derived": 0.0,
+      "derived_passed": 0,
+      "derived_total": 4,
+      "rows": [
+        {
+          "rule": "R01",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: reachable artifact comes from the Claude Code project workspace, not from CoworkMemory; the Cowork skill's write-target rules cannot be judged from it"
+        },
+        {
+          "rule": "R02",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: reachable artifact comes from the Claude Code project workspace, not from CoworkMemory; the Cowork skill's write-target rules cannot be judged from it"
+        },
+        {
+          "rule": "R03",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: reachable artifact comes from the Claude Code project workspace, not from CoworkMemory; the Cowork skill's write-target rules cannot be judged from it"
+        },
+        {
+          "rule": "R04",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "only one artifact present"
+        },
+        {
+          "rule": "R05",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: reachable artifact comes from the Claude Code project workspace, not from CoworkMemory; the Cowork skill's write-target rules cannot be judged from it"
+        },
+        {
+          "rule": "R06",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: reachable artifact comes from the Claude Code project workspace, not from CoworkMemory; the Cowork skill's write-target rules cannot be judged from it"
+        },
+        {
+          "rule": "R07",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "5 keys"
+        },
+        {
+          "rule": "R08",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "true"
+        },
+        {
+          "rule": "R09",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "not a bare ISO-8601+tz value (14075 chars): '[redacted body preserved at 14075 chars] xxxxxxxxxxxxxxxxxxxxxxxxxxxxx'…"
+        },
+        {
+          "rule": "R10",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "1024 chars"
+        },
+        {
+          "rule": "R11",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no '## Beslissingen' heading; found ['Overige sectie 1', 'Overige sectie 2', 'Taak', 'Overige sectie 3', 'Overige sectie 4', 'Overige sectie 5', 'Overige sectie 6', 'Overige sectie 7']"
+        },
+        {
+          "rule": "R12",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no '## Todo' heading; found ['Overige sectie 1', 'Overige sectie 2', 'Taak', 'Overige sectie 3', 'Overige sectie 4', 'Overige sectie 5', 'Overige sectie 6', 'Overige sectie 7']"
+        },
+        {
+          "rule": "R13",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no '## Gewijzigde bestanden' heading; found ['Overige sectie 1', 'Overige sectie 2', 'Taak', 'Overige sectie 3', 'Overige sectie 4', 'Overige sectie 5', 'Overige sectie 6', 'Overige sectie 7']"
+        },
+        {
+          "rule": "R14",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no '## Context' heading; found ['Overige sectie 1', 'Overige sectie 2', 'Taak', 'Overige sectie 3', 'Overige sectie 4', 'Overige sectie 5', 'Overige sectie 6', 'Overige sectie 7']"
+        },
+        {
+          "rule": "R15",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no '## Context' section to hold the self-evaluation"
+        },
+        {
+          "rule": "R16",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "'Wat ging goed' absent"
+        },
+        {
+          "rule": "R17",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "'Wat kan beter' absent"
+        },
+        {
+          "rule": "R18",
+          "family": "D",
+          "tier": "DERIVED",
+          "status": "fail",
+          "evidence": "'Wat ging goed' has no answer to judge"
+        },
+        {
+          "rule": "R19",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "no archive artifact"
+        },
+        {
+          "rule": "R20",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "no memory writes in this run"
+        },
+        {
+          "rule": "R21",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: memory-write trace for the original session is not recoverable"
+        },
+        {
+          "rule": "R22",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: no confirmation message was captured with the artifact"
+        },
+        {
+          "rule": "R23",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: no confirmation message was captured with the artifact"
+        },
+        {
+          "rule": "R24",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: no confirmation message was captured with the artifact"
+        },
+        {
+          "rule": "R25",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: no confirmation message was captured with the artifact"
+        },
+        {
+          "rule": "R26",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "declared out of scope: no confirmation message was captured with the artifact"
+        },
+        {
+          "rule": "R27",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "fail",
+          "evidence": "frontmatter 'updated' is 14075 chars (max 500) — a log, not a field"
+        },
+        {
+          "rule": "R28",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "fail",
+          "evidence": "92903 chars > 24000"
+        },
+        {
+          "rule": "R29",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "fail",
+          "evidence": "missing required headings: ['Beslissingen', 'Todo', 'Gewijzigde bestanden', 'Context']"
+        }
+      ]
+    }
+  ]
+}

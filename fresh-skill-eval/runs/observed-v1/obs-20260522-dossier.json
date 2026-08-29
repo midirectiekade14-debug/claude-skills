@@ -1,0 +1,17 @@
+{
+  "provenance": {
+    "source_sha256": null,
+    "source_chars": 7634,
+    "redacted_chars": 799,
+    "note": "structure transcribed from the real Drive artifact 1sn7lp589xa92R83tCZWnvEQRrDe15lsm (session_state.md, modified 2026-05-22); source prose was read but deliberately not retained on disk, so no source hash is recorded. Section body lengths are approximate to within ~5%; the presence/absence facts the contract grades are exact."
+  },
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\Documents\\Claude\\Projects\\Dispuut BMI MVGM\\session_state.md"
+    }
+  ],
+  "memory_writes": [],
+  "live_text": "---\nsession_active: true\nupdated: 2026-05-22T15:00:00+02:00\nproject: [redacted body preserved at 31 chars] @@PAD:0@@\nversie_dossier: [redacted body preserved at 62 chars] @@PAD:17@@\n---\n\n## Taak\n\n[redacted section body, 640 chars] @@PAD:605@@\n\n## Overige sectie 1\n\n[redacted section body, 2180 chars] @@PAD:2144@@\n\n## Overige sectie 2\n\n[redacted section body, 430 chars] @@PAD:395@@\n\n## Overige sectie 3\n\n[redacted section body, 900 chars] @@PAD:865@@\n\n## Overige sectie 4\n\n[redacted section body, 780 chars] @@PAD:745@@\n\n## Overige sectie 5\n\n[redacted section body, 690 chars] @@PAD:655@@\n\n## Overige sectie 6\n\n[redacted section body, 320 chars] @@PAD:285@@\n\n## Overige sectie 7\n\n[redacted section body, 1180 chars] @@PAD:1144@@\n\n## Overige sectie 8\n\n[redacted section body, 300 chars] @@PAD:265@@\n",
+  "archive_text": null,
+  "confirmation": ""
+}
