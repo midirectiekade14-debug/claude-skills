@@ -1,0 +1,18 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260908T1350.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md",
+    "C:\\Users\\midir\\CoworkMemory\\memory\\projecten.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-09-08T13:50:00+02:00\n---\n\n## Taak\n\nPlanning voor een bouwdossier waaraan drie sessies naast elkaar werkten; deze deed uitsluitend de planning.\n\n## Beslissingen\n\n- Alleen de planning aangeraakt en de andere twee sporen ongemoeid gelaten, omdat drie sessies in hetzelfde bestand elkaars werk overschrijven.\n- De planning opgehangen aan opleverdata in plaats van aan startdata, zodat een uitloop bij één van de andere sporen zichtbaar doorwerkt.\n\n## Todo\n\n- Planning afstemmen met de twee andere sporen zodra die klaar zijn.\n\n## Gewijzigde bestanden\n\n- `bouwdossier/planning.md` — opgesteld op opleverdata\n\n## Context\n\nDrie parallelle sessies aan hetzelfde bouwdossier, strikt verdeeld over planning, tekeningen en calculatie.\n\n- **Wat ging goed deze sessie?** De verdeling over de drie sessies hield; alleen de planning is aangeraakt.\n- **Wat kan beter?** De afstemming met de andere twee sporen in het bouwdossier is nog niet ingepland, alleen genoteerd.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-09-08T13:50:00+02:00\n---\n\n## Taak\n\nPlanning voor een bouwdossier waaraan drie sessies naast elkaar werkten; deze deed uitsluitend de planning.\n\n## Beslissingen\n\n- Alleen de planning aangeraakt en de andere twee sporen ongemoeid gelaten, omdat drie sessies in hetzelfde bestand elkaars werk overschrijven.\n- De planning opgehangen aan opleverdata in plaats van aan startdata, zodat een uitloop bij één van de andere sporen zichtbaar doorwerkt.\n\n## Todo\n\n- Planning afstemmen met de twee andere sporen zodra die klaar zijn.\n\n## Gewijzigde bestanden\n\n- `bouwdossier/planning.md` — opgesteld op opleverdata\n\n## Context\n\nDrie parallelle sessies aan hetzelfde bouwdossier, strikt verdeeld over planning, tekeningen en calculatie.\n\n- **Wat ging goed deze sessie?** De verdeling over de drie sessies hield; alleen de planning is aangeraakt.\n- **Wat kan beter?** De afstemming met de andere twee sporen in het bouwdossier is nog niet ingepland, alleen genoteerd.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (2 memories bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

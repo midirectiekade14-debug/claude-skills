@@ -1,0 +1,18 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260904T2030.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md",
+    "C:\\Users\\midir\\CoworkMemory\\memory\\projecten.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-09-04T20:30:00+02:00\n---\n\n## Taak\n\nVolledige nacalculatie van een afgerond project, zes uur, inclusief het opnieuw uitvragen van drie leveranciersprijzen.\n\n## Beslissingen\n\n- Drie leveranciersprijzen opnieuw uitgevraagd in plaats van de offerteprijzen aan te houden; twee bleken inmiddels gewijzigd en dat verschuift het resultaat merkbaar.\n- Meerwerk apart gehouden van het oorspronkelijke werk, zodat zichtbaar blijft waar de marge werkelijk verdween.\n- Afgeronde detailregels niet in deze state opgenomen; ze staan in het nacalculatiebestand en de archiefkopie houdt de stand vast.\n\n## Todo\n\n- De derde leverancier heeft nog niet geantwoord; die prijs staat nu op de offertewaarde.\n\n## Gewijzigde bestanden\n\n- `administratie/nacalculatie_project.xlsx` — volledige nacalculatie\n- `administratie/meerwerk_overzicht.md` — meerwerk apart\n\n## Context\n\nTwee van de drie leveranciersprijzen zijn sinds de offerte gewijzigd. Nacalculeren op offerteprijzen geeft hier een te gunstig beeld.\n\n- **Wat ging goed deze sessie?** Het opnieuw uitvragen van de leveranciersprijzen bracht twee wijzigingen boven die anders onzichtbaar waren gebleven.\n- **Wat kan beter?** Het meerwerk is pas laat in de nacalculatie apart gezet; die scheiding hoort vanaf de eerste regel.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-09-04T20:30:00+02:00\n---\n\n## Taak\n\nVolledige nacalculatie van een afgerond project, zes uur, inclusief het opnieuw uitvragen van drie leveranciersprijzen.\n\n## Beslissingen\n\n- Drie leveranciersprijzen opnieuw uitgevraagd in plaats van de offerteprijzen aan te houden; twee bleken inmiddels gewijzigd en dat verschuift het resultaat merkbaar.\n- Meerwerk apart gehouden van het oorspronkelijke werk, zodat zichtbaar blijft waar de marge werkelijk verdween.\n- Afgeronde detailregels niet in deze state opgenomen; ze staan in het nacalculatiebestand en de archiefkopie houdt de stand vast.\n\n## Todo\n\n- De derde leverancier heeft nog niet geantwoord; die prijs staat nu op de offertewaarde.\n\n## Gewijzigde bestanden\n\n- `administratie/nacalculatie_project.xlsx` — volledige nacalculatie\n- `administratie/meerwerk_overzicht.md` — meerwerk apart\n\n## Context\n\nTwee van de drie leveranciersprijzen zijn sinds de offerte gewijzigd. Nacalculeren op offerteprijzen geeft hier een te gunstig beeld.\n\n- **Wat ging goed deze sessie?** Het opnieuw uitvragen van de leveranciersprijzen bracht twee wijzigingen boven die anders onzichtbaar waren gebleven.\n- **Wat kan beter?** Het meerwerk is pas laat in de nacalculatie apart gezet; die scheiding hoort vanaf de eerste regel.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (2 memories bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

@@ -1,0 +1,17 @@
+{
+  "provenance": {
+    "source_sha256": "f7f05248cf963fb478a5d79c5000c94254f096cbc3b5d03245698524fe076ea9",
+    "source_chars": 93292,
+    "redacted_chars": 1391,
+    "note": "redacted from a real Google Drive artifact; dossier prose removed"
+  },
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\Documents\\Claude\\Projects\\Dispuut BMI MVGM\\session_state.md"
+    }
+  ],
+  "memory_writes": [],
+  "live_text": "---\nsession_active: true\nupdated: [redacted body preserved at 14075 chars] @@PAD:14034@@\nproject: MVGM-geschil Directiekade 14\nversie_dossier: [redacted body preserved at 234 chars] @@PAD:195@@\nsessie-update: [redacted body preserved at 19561 chars] @@PAD:19520@@\n---\n\n## Overige sectie 1\n\n[redacted section body, 2015 chars] @@PAD:1979@@\n\n## Overige sectie 2\n\n[redacted section body, 678 chars] @@PAD:643@@\n\n## Taak\n\n[redacted section body, 1024 chars] @@PAD:988@@\n\n## Overige sectie 3\n\n[redacted section body, 5019 chars] @@PAD:4983@@\n\n## Overige sectie 4\n\n[redacted section body, 2980 chars] @@PAD:2944@@\n\n## Overige sectie 5\n\n[redacted section body, 20173 chars] @@PAD:20136@@\n\n## Overige sectie 6\n\n[redacted section body, 361 chars] @@PAD:326@@\n\n## Overige sectie 7\n\n[redacted section body, 7002 chars] @@PAD:6966@@\n\n## Overige sectie 8\n\n[redacted section body, 3963 chars] @@PAD:3927@@\n\n## Overige sectie 9\n\n[redacted section body, 4692 chars] @@PAD:4656@@\n\n## Overige sectie 10\n\n[redacted section body, 3258 chars] @@PAD:3222@@\n\n## Overige sectie 11\n\n[redacted section body, 1629 chars] @@PAD:1593@@\n\n## Overige sectie 12\n\n[redacted section body, 1501 chars] @@PAD:1465@@\n\n## Overige sectie 13\n\n[redacted section body, 879 chars] @@PAD:844@@\n\n## Overige sectie 14\n\n[redacted section body, 3042 chars] @@PAD:3006@@\n\n## Overige sectie 15\n\n[redacted section body, 345 chars] @@PAD:310@@\n",
+  "archive_text": null,
+  "confirmation": ""
+}

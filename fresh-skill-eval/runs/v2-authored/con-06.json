@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260817T1030.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-08-17T10:30:00+02:00\n---\n\n## Taak\n\nEerste sessie op een nieuwe machine. CoworkMemory bestond nog niet; mappenstructuur opgezet en een eerste offerte-sjabloon gemaakt.\n\n## Beslissingen\n\n- CoworkMemory en de geschiedenismap zijn aangemaakt voordat er iets geschreven werd, zodat de eerste snapshot meteen op de vaste plek landt.\n- Het offerte-sjabloon opgezet met materiaal en arbeid als gescheiden blokken, zodat een tariefwijziging niet door de materiaalregels heen loopt.\n\n## Todo\n\n- Het sjabloon testen op een echte offerte voordat het als standaard geldt.\n\n## Gewijzigde bestanden\n\n- `sjablonen/offerte_basis.md` — eerste offerte-sjabloon\n- `CoworkMemory/` en `CoworkMemory/session_state_history/` — aangemaakt\n\n## Context\n\nDeze machine begon leeg: geen CoworkMemory, geen geschiedenis. Alles wat de volgende sessie nodig heeft staat vanaf nu wel op de vaste plek.\n\n- **Wat ging goed deze sessie?** De mappenstructuur is aangemaakt vóór het eerste bestand, dus er hoefde niets verplaatst te worden.\n- **Wat kan beter?** Het offerte-sjabloon is nog niet tegen een echte offerte gehouden; opzetten en testen hoort in dezelfde sessie.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-08-17T10:30:00+02:00\n---\n\n## Taak\n\nEerste sessie op een nieuwe machine. CoworkMemory bestond nog niet; mappenstructuur opgezet en een eerste offerte-sjabloon gemaakt.\n\n## Beslissingen\n\n- CoworkMemory en de geschiedenismap zijn aangemaakt voordat er iets geschreven werd, zodat de eerste snapshot meteen op de vaste plek landt.\n- Het offerte-sjabloon opgezet met materiaal en arbeid als gescheiden blokken, zodat een tariefwijziging niet door de materiaalregels heen loopt.\n\n## Todo\n\n- Het sjabloon testen op een echte offerte voordat het als standaard geldt.\n\n## Gewijzigde bestanden\n\n- `sjablonen/offerte_basis.md` — eerste offerte-sjabloon\n- `CoworkMemory/` en `CoworkMemory/session_state_history/` — aangemaakt\n\n## Context\n\nDeze machine begon leeg: geen CoworkMemory, geen geschiedenis. Alles wat de volgende sessie nodig heeft staat vanaf nu wel op de vaste plek.\n\n- **Wat ging goed deze sessie?** De mappenstructuur is aangemaakt vóór het eerste bestand, dus er hoefde niets verplaatst te worden.\n- **Wat kan beter?** Het offerte-sjabloon is nog niet tegen een echte offerte gehouden; opzetten en testen hoort in dezelfde sessie.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

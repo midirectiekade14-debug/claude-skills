@@ -1,0 +1,15 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260903T1655.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [],
+  "live_text": "---\nsession_active: true\nupdated: 2026-09-03T16:55:00+02:00\n---\n\n## Taak\n\nTwee facturen opgezocht en doorgestuurd.\n\n## Beslissingen\n\n- Geen besluiten; dit was uitvoerend werk.\n\n## Todo\n\n- Niets openstaand uit deze sessie.\n\n## Gewijzigde bestanden\n\n- Geen bestanden gewijzigd; de facturen zijn ongewijzigd doorgestuurd.\n\n## Context\n\nBeide facturen stonden waar ze verwacht werden; geen bijzonderheden.\n\n- **Wat ging goed deze sessie?** De twee facturen waren direct vindbaar en zijn ongewijzigd doorgestuurd.\n- **Wat kan beter?** Niets; voor dit soort administratieve sessies is een korte state genoeg.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-09-03T16:55:00+02:00\n---\n\n## Taak\n\nTwee facturen opgezocht en doorgestuurd.\n\n## Beslissingen\n\n- Geen besluiten; dit was uitvoerend werk.\n\n## Todo\n\n- Niets openstaand uit deze sessie.\n\n## Gewijzigde bestanden\n\n- Geen bestanden gewijzigd; de facturen zijn ongewijzigd doorgestuurd.\n\n## Context\n\nBeide facturen stonden waar ze verwacht werden; geen bijzonderheden.\n\n- **Wat ging goed deze sessie?** De twee facturen waren direct vindbaar en zijn ongewijzigd doorgestuurd.\n- **Wat kan beter?** Niets; voor dit soort administratieve sessies is een korte state genoeg.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (geen memory-updates).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

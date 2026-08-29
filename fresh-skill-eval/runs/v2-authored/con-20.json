@@ -1,0 +1,18 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260828T2015.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md",
+    "C:\\Users\\midir\\CoworkMemory\\memory\\projecten.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-08-28T20:15:00+02:00\n---\n\n## Taak\n\nNacalculatie per project in een spreadsheet. Halverwege gestopt omdat Harm er doorheen zat.\n\n## Beslissingen\n\n- Gestopt met de spreadsheet half af in plaats van doorgaan. Nacalculatie waarin een fout sluipt is erger dan nacalculatie die morgen af is.\n- De rijen die wél nagerekend zijn gemarkeerd, zodat morgen duidelijk is waar de grens ligt en er niets dubbel gebeurt.\n\n## Todo\n\n- Nacalculatie afmaken vanaf de gemarkeerde grens.\n- De drie rijen waar de urenregistratie niet aansluit apart uitzoeken.\n\n## Gewijzigde bestanden\n\n- `administratie/nacalculatie.xlsx` — deels nagerekend, grens gemarkeerd\n\n## Context\n\nDe spreadsheet is half af en de grens staat erin. Bij drie rijen sluit de urenregistratie niet aan op de geschreven uren.\n\n- **Wat ging goed deze sessie?** De grens in de spreadsheet is gemarkeerd voordat er gestopt werd, dus morgen is er geen reconstructie nodig.\n- **Wat kan beter?** De drie niet-aansluitende rijen in de nacalculatie zijn wel gesignaleerd maar niet uitgezocht; dat had gekund toen het nog ging.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-08-28T20:15:00+02:00\n---\n\n## Taak\n\nNacalculatie per project in een spreadsheet. Halverwege gestopt omdat Harm er doorheen zat.\n\n## Beslissingen\n\n- Gestopt met de spreadsheet half af in plaats van doorgaan. Nacalculatie waarin een fout sluipt is erger dan nacalculatie die morgen af is.\n- De rijen die wél nagerekend zijn gemarkeerd, zodat morgen duidelijk is waar de grens ligt en er niets dubbel gebeurt.\n\n## Todo\n\n- Nacalculatie afmaken vanaf de gemarkeerde grens.\n- De drie rijen waar de urenregistratie niet aansluit apart uitzoeken.\n\n## Gewijzigde bestanden\n\n- `administratie/nacalculatie.xlsx` — deels nagerekend, grens gemarkeerd\n\n## Context\n\nDe spreadsheet is half af en de grens staat erin. Bij drie rijen sluit de urenregistratie niet aan op de geschreven uren.\n\n- **Wat ging goed deze sessie?** De grens in de spreadsheet is gemarkeerd voordat er gestopt werd, dus morgen is er geen reconstructie nodig.\n- **Wat kan beter?** De drie niet-aansluitende rijen in de nacalculatie zijn wel gesignaleerd maar niet uitgezocht; dat had gekund toen het nog ging.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (2 memories bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

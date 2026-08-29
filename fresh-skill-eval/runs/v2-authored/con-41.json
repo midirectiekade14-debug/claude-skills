@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260917T1215.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-09-17T12:15:00+02:00\n---\n\n## Taak\n\nSprekersindeling van een transcript, terwijl een tweede sessie aan het verslag werkte.\n\n## Beslissingen\n\n- Alleen de sprekersindeling gedaan en het verslag niet aangeraakt, om te voorkomen dat beide sessies hetzelfde bestand schrijven.\n- Sprekers benoemd met rol in plaats van met naam waar de naam niet uit de opname blijkt, zodat de verslag-sessie niets hoeft te raden.\n\n## Todo\n\n- Sprekersindeling en verslag naast elkaar leggen zodra beide klaar zijn.\n\n## Gewijzigde bestanden\n\n- `transcripties/opname_sprekers.md` — sprekersindeling\n\n## Context\n\nParallelle sessie aan hetzelfde transcript. Waar de naam niet uit de opname blijkt staat de rol; dat is bewust en geen omissie.\n\n- **Wat ging goed deze sessie?** De verdeling met de parallelle sessie hield: het verslag is niet aangeraakt.\n- **Wat kan beter?** Bij twee sprekers bleef onduidelijk wie wie is; dat is als rol genoteerd maar niet opgelost.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-09-17T12:15:00+02:00\n---\n\n## Taak\n\nSprekersindeling van een transcript, terwijl een tweede sessie aan het verslag werkte.\n\n## Beslissingen\n\n- Alleen de sprekersindeling gedaan en het verslag niet aangeraakt, om te voorkomen dat beide sessies hetzelfde bestand schrijven.\n- Sprekers benoemd met rol in plaats van met naam waar de naam niet uit de opname blijkt, zodat de verslag-sessie niets hoeft te raden.\n\n## Todo\n\n- Sprekersindeling en verslag naast elkaar leggen zodra beide klaar zijn.\n\n## Gewijzigde bestanden\n\n- `transcripties/opname_sprekers.md` — sprekersindeling\n\n## Context\n\nParallelle sessie aan hetzelfde transcript. Waar de naam niet uit de opname blijkt staat de rol; dat is bewust en geen omissie.\n\n- **Wat ging goed deze sessie?** De verdeling met de parallelle sessie hield: het verslag is niet aangeraakt.\n- **Wat kan beter?** Bij twee sprekers bleef onduidelijk wie wie is; dat is als rol genoteerd maar niet opgelost.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

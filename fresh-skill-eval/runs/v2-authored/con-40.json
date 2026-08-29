@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260916T2130.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-09-16T21:30:00+02:00\n---\n\n## Taak\n\nKastindelingen afgerond; de fronten zijn niet meer ingedeeld omdat Harm morgen fris wil beginnen.\n\n## Beslissingen\n\n- De kastindelingen afgemaakt vóór het stoppen, zodat de frontindeling morgen op een vaste basis kan starten.\n- De fronten bewust niet half ingedeeld: een halve indeling wordt morgen makkelijk voor een besluit aangezien.\n\n## Todo\n\n- Fronten indelen op basis van de afgeronde kastindelingen.\n\n## Gewijzigde bestanden\n\n- `opnames/kastindelingen.md` — afgerond\n\n## Context\n\nDe kastindelingen liggen vast; de frontindeling is nog helemaal open. Er staat niets half.\n\n- **Wat ging goed deze sessie?** De kastindelingen zijn afgerond, dus morgen begint met een vaste basis.\n- **Wat kan beter?** De fronten waren aan de beurt toen het al laat was; die hadden eerder gekund.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-09-16T21:30:00+02:00\n---\n\n## Taak\n\nKastindelingen afgerond; de fronten zijn niet meer ingedeeld omdat Harm morgen fris wil beginnen.\n\n## Beslissingen\n\n- De kastindelingen afgemaakt vóór het stoppen, zodat de frontindeling morgen op een vaste basis kan starten.\n- De fronten bewust niet half ingedeeld: een halve indeling wordt morgen makkelijk voor een besluit aangezien.\n\n## Todo\n\n- Fronten indelen op basis van de afgeronde kastindelingen.\n\n## Gewijzigde bestanden\n\n- `opnames/kastindelingen.md` — afgerond\n\n## Context\n\nDe kastindelingen liggen vast; de frontindeling is nog helemaal open. Er staat niets half.\n\n- **Wat ging goed deze sessie?** De kastindelingen zijn afgerond, dus morgen begint met een vaste basis.\n- **Wat kan beter?** De fronten waren aan de beurt toen het al laat was; die hadden eerder gekund.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

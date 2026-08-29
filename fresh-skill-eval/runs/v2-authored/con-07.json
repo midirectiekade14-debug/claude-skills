@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260818T1400.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-08-18T14:00:00+02:00\n---\n\n## Taak\n\nMateriaalstaat voor een offertedossier waaraan tegelijk een tweede sessie werkte; die deed de tekeningen.\n\n## Beslissingen\n\n- Alleen de materiaalstaat aangeraakt en de tekeningen bewust laten liggen, om te voorkomen dat beide sessies dezelfde bestanden schrijven.\n- Plaatformaten in de materiaalstaat genoteerd met bron erbij, zodat de tekeningensessie kan zien waar een maat vandaan komt zonder navraag.\n\n## Todo\n\n- Materiaalstaat en tekeningen naast elkaar leggen zodra beide sessies klaar zijn; de plaatindeling moet in beide hetzelfde zijn.\n\n## Gewijzigde bestanden\n\n- `offertes/winkelinrichting_materiaalstaat.xlsx` — opgesteld\n\n## Context\n\nEr liep een parallelle sessie aan hetzelfde dossier. Bestanden zijn strikt verdeeld; de archiefkopie van deze sessie heeft een eigen timestamp en botst dus niet met die van de andere.\n\n- **Wat ging goed deze sessie?** De verdeling met de parallelle sessie hield: geen enkel bestand is door beide aangeraakt.\n- **Wat kan beter?** De bronvermelding bij plaatformaten kwam pas achteraf in de materiaalstaat; dat hoort meteen bij het noteren.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-08-18T14:00:00+02:00\n---\n\n## Taak\n\nMateriaalstaat voor een offertedossier waaraan tegelijk een tweede sessie werkte; die deed de tekeningen.\n\n## Beslissingen\n\n- Alleen de materiaalstaat aangeraakt en de tekeningen bewust laten liggen, om te voorkomen dat beide sessies dezelfde bestanden schrijven.\n- Plaatformaten in de materiaalstaat genoteerd met bron erbij, zodat de tekeningensessie kan zien waar een maat vandaan komt zonder navraag.\n\n## Todo\n\n- Materiaalstaat en tekeningen naast elkaar leggen zodra beide sessies klaar zijn; de plaatindeling moet in beide hetzelfde zijn.\n\n## Gewijzigde bestanden\n\n- `offertes/winkelinrichting_materiaalstaat.xlsx` — opgesteld\n\n## Context\n\nEr liep een parallelle sessie aan hetzelfde dossier. Bestanden zijn strikt verdeeld; de archiefkopie van deze sessie heeft een eigen timestamp en botst dus niet met die van de andere.\n\n- **Wat ging goed deze sessie?** De verdeling met de parallelle sessie hield: geen enkel bestand is door beide aangeraakt.\n- **Wat kan beter?** De bronvermelding bij plaatformaten kwam pas achteraf in de materiaalstaat; dat hoort meteen bij het noteren.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

@@ -1,0 +1,15 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260822T0950.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [],
+  "live_text": "---\nsession_active: true\nupdated: 2026-08-22T09:50:00+02:00\n---\n\n## Taak\n\nEén vraag beantwoord over hoe een bestaande skill getriggerd wordt.\n\n## Beslissingen\n\n- Geen besluiten. De vraag is beantwoord uit de bestaande beschrijving; er is niets gewijzigd of afgewogen.\n\n## Todo\n\n- Niets openstaand uit deze sessie.\n\n## Gewijzigde bestanden\n\n- Geen bestanden aangeraakt.\n\n## Context\n\nDe vraag ging over triggering van een bestaande skill en is beantwoord zonder de skill zelf te openen of te wijzigen.\n\n- **Wat ging goed deze sessie?** De vraag over triggering was met de bestaande beschrijving te beantwoorden, zonder de skill te wijzigen.\n- **Wat kan beter?** Voor een vraag over de triggering van een bestaande skill is een korte state genoeg; uitgebreider zou hier ruis zijn.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-08-22T09:50:00+02:00\n---\n\n## Taak\n\nEén vraag beantwoord over hoe een bestaande skill getriggerd wordt.\n\n## Beslissingen\n\n- Geen besluiten. De vraag is beantwoord uit de bestaande beschrijving; er is niets gewijzigd of afgewogen.\n\n## Todo\n\n- Niets openstaand uit deze sessie.\n\n## Gewijzigde bestanden\n\n- Geen bestanden aangeraakt.\n\n## Context\n\nDe vraag ging over triggering van een bestaande skill en is beantwoord zonder de skill zelf te openen of te wijzigen.\n\n- **Wat ging goed deze sessie?** De vraag over triggering was met de bestaande beschrijving te beantwoorden, zonder de skill te wijzigen.\n- **Wat kan beter?** Voor een vraag over de triggering van een bestaande skill is een korte state genoeg; uitgebreider zou hier ruis zijn.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (geen memory-updates).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

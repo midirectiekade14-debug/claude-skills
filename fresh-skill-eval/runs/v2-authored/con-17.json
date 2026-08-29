@@ -1,0 +1,18 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260827T1800.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md",
+    "C:\\Users\\midir\\CoworkMemory\\memory\\projecten.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-08-27T18:00:00+02:00\n---\n\n## Taak\n\nNieuwe laptop zonder CoworkMemory. De laatste state uit een backup teruggehaald en de geschiedenismap opnieuw aangelegd.\n\n## Beslissingen\n\n- CoworkMemory en de geschiedenismap eerst aangemaakt, daarna pas de backup teruggezet, zodat de teruggezette state meteen op de vaste plek staat.\n- Uit de backup alleen overgenomen wat nog geldt: twee verouderde projectregels zijn niet meegekomen omdat ze inmiddels achterhaald zijn.\n\n## Todo\n\n- Nalopen of er in de backup nog memories staan die hier ontbreken.\n\n## Gewijzigde bestanden\n\n- `CoworkMemory/` en `CoworkMemory/session_state_history/` — aangemaakt\n- `CoworkMemory/memory/projecten.md` — verouderde regels niet overgenomen\n\n## Context\n\nDeze laptop begon zonder CoworkMemory. De teruggezette state is een geschoonde versie van de backup, niet een kopie ervan.\n\n- **Wat ging goed deze sessie?** De backup is niet klakkeloos teruggezet; de verouderde projectregels zijn er onderweg uitgehaald.\n- **Wat kan beter?** Welke memories in de backup zaten is niet volledig nagelopen; dat blijft nu als openstaand punt.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-08-27T18:00:00+02:00\n---\n\n## Taak\n\nNieuwe laptop zonder CoworkMemory. De laatste state uit een backup teruggehaald en de geschiedenismap opnieuw aangelegd.\n\n## Beslissingen\n\n- CoworkMemory en de geschiedenismap eerst aangemaakt, daarna pas de backup teruggezet, zodat de teruggezette state meteen op de vaste plek staat.\n- Uit de backup alleen overgenomen wat nog geldt: twee verouderde projectregels zijn niet meegekomen omdat ze inmiddels achterhaald zijn.\n\n## Todo\n\n- Nalopen of er in de backup nog memories staan die hier ontbreken.\n\n## Gewijzigde bestanden\n\n- `CoworkMemory/` en `CoworkMemory/session_state_history/` — aangemaakt\n- `CoworkMemory/memory/projecten.md` — verouderde regels niet overgenomen\n\n## Context\n\nDeze laptop begon zonder CoworkMemory. De teruggezette state is een geschoonde versie van de backup, niet een kopie ervan.\n\n- **Wat ging goed deze sessie?** De backup is niet klakkeloos teruggezet; de verouderde projectregels zijn er onderweg uitgehaald.\n- **Wat kan beter?** Welke memories in de backup zaten is niet volledig nagelopen; dat blijft nu als openstaand punt.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (2 memories bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

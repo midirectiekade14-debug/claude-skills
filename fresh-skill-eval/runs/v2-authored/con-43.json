@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260918T1540.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-09-18T15:40:00+02:00\n---\n\n## Taak\n\nMateriaalstaat opgezet in een xlsx, met formules voor zaagverlies per plaatmaat.\n\n## Beslissingen\n\n- Zaagverlies per plaatmaat berekend in plaats van als vast percentage: bij afwijkende plaatmaten loopt een vast percentage tientallen procenten mis.\n- De plaatmaat als invoerveld opgenomen, zodat een leverancierswissel geen herbouw van de formules vraagt.\n\n## Todo\n\n- De formules controleren op een plaatmaat die niet in de huidige set zit.\n\n## Gewijzigde bestanden\n\n- `offertes/materiaalstaat_formules.xlsx` — zaagverlies per plaatmaat\n\n## Context\n\nZaagverlies wordt per plaatmaat gerekend, niet als vast percentage. De plaatmaat is een invoerveld.\n\n- **Wat ging goed deze sessie?** Het zaagverlies staat nu per plaatmaat in formules, dus een leverancierswissel raakt alleen het invoerveld.\n- **Wat kan beter?** De formules zijn alleen op de huidige plaatmaten getest, niet op een afwijkende.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-09-18T15:40:00+02:00\n---\n\n## Taak\n\nMateriaalstaat opgezet in een xlsx, met formules voor zaagverlies per plaatmaat.\n\n## Beslissingen\n\n- Zaagverlies per plaatmaat berekend in plaats van als vast percentage: bij afwijkende plaatmaten loopt een vast percentage tientallen procenten mis.\n- De plaatmaat als invoerveld opgenomen, zodat een leverancierswissel geen herbouw van de formules vraagt.\n\n## Todo\n\n- De formules controleren op een plaatmaat die niet in de huidige set zit.\n\n## Gewijzigde bestanden\n\n- `offertes/materiaalstaat_formules.xlsx` — zaagverlies per plaatmaat\n\n## Context\n\nZaagverlies wordt per plaatmaat gerekend, niet als vast percentage. De plaatmaat is een invoerveld.\n\n- **Wat ging goed deze sessie?** Het zaagverlies staat nu per plaatmaat in formules, dus een leverancierswissel raakt alleen het invoerveld.\n- **Wat kan beter?** De formules zijn alleen op de huidige plaatmaten getest, niet op een afwijkende.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

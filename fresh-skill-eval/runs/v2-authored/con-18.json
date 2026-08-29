@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260828T1005.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-08-28T10:05:00+02:00\n---\n\n## Taak\n\nCorrectie verwerkt die Harm tweemaal gaf: montage-uren horen apart getoond te worden, niet verwerkt in de materiaalprijs.\n\n## Beslissingen\n\n- Montage-uren als eigen post opgenomen in het offertesjabloon, zodat de scheiding niet per offerte opnieuw hoeft te worden aangebracht.\n- De correctie ook naar memory geschreven. Dat Harm hem twee keer moest geven betekent dat hij de eerste keer niet is blijven hangen.\n\n## Todo\n\n- De twee lopende offertes nalopen waarin de montage-uren nog in de materiaalprijs zitten.\n\n## Gewijzigde bestanden\n\n- `sjablonen/offerte_basis.md` — montage-uren als aparte post\n- `CoworkMemory/memory/feedback.md` — correctie vastgelegd\n\n## Context\n\nMontage-uren worden altijd apart getoond. Verwerkt in de materiaalprijs maakt de offerte voor Harm niet controleerbaar.\n\n- **Wat ging goed deze sessie?** De correctie over de montage-uren is nu in het sjabloon verwerkt en niet alleen in deze ene offerte.\n- **Wat kan beter?** Harm moest het tweemaal corrigeren; dat hoort de eerste keer al naar memory.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-08-28T10:05:00+02:00\n---\n\n## Taak\n\nCorrectie verwerkt die Harm tweemaal gaf: montage-uren horen apart getoond te worden, niet verwerkt in de materiaalprijs.\n\n## Beslissingen\n\n- Montage-uren als eigen post opgenomen in het offertesjabloon, zodat de scheiding niet per offerte opnieuw hoeft te worden aangebracht.\n- De correctie ook naar memory geschreven. Dat Harm hem twee keer moest geven betekent dat hij de eerste keer niet is blijven hangen.\n\n## Todo\n\n- De twee lopende offertes nalopen waarin de montage-uren nog in de materiaalprijs zitten.\n\n## Gewijzigde bestanden\n\n- `sjablonen/offerte_basis.md` — montage-uren als aparte post\n- `CoworkMemory/memory/feedback.md` — correctie vastgelegd\n\n## Context\n\nMontage-uren worden altijd apart getoond. Verwerkt in de materiaalprijs maakt de offerte voor Harm niet controleerbaar.\n\n- **Wat ging goed deze sessie?** De correctie over de montage-uren is nu in het sjabloon verwerkt en niet alleen in deze ene offerte.\n- **Wat kan beter?** Harm moest het tweemaal corrigeren; dat hoort de eerste keer al naar memory.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

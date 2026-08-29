@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260825T1115.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-08-25T11:15:00+02:00\n---\n\n## Taak\n\nWerk aan een offertedossier dat per ongeluk in de Claude Code projectmap begon, tot Harm dat opmerkte.\n\n## Beslissingen\n\n- Het werk is verplaatst naar de Cowork workspace zodra het opviel. Twee workspaces door elkaar betekent dat geen van beide een volledig beeld heeft.\n- De achtergebleven kopie in de projectmap verwijderd in plaats van laten staan, zodat er geen tweede waarheid ontstaat.\n\n## Todo\n\n- Nalopen of er in de projectmap nog verwijzingen naar de verplaatste bestanden staan.\n\n## Gewijzigde bestanden\n\n- `offertes/dossier_verplaatst.md` — naar de Cowork workspace gebracht\n\n## Context\n\nAlles van deze skill hoort in `C:\\Users\\midir\\CoworkMemory\\`. De Claude Code projectmap is een andere workspace met een eigen overdracht.\n\n- **Wat ging goed deze sessie?** De kopie in de projectmap is meteen verwijderd na het verplaatsen, dus er blijft één versie over.\n- **Wat kan beter?** De controle op welke workspace actief is hoort aan het begin, niet nadat Harm het opmerkt.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-08-25T11:15:00+02:00\n---\n\n## Taak\n\nWerk aan een offertedossier dat per ongeluk in de Claude Code projectmap begon, tot Harm dat opmerkte.\n\n## Beslissingen\n\n- Het werk is verplaatst naar de Cowork workspace zodra het opviel. Twee workspaces door elkaar betekent dat geen van beide een volledig beeld heeft.\n- De achtergebleven kopie in de projectmap verwijderd in plaats van laten staan, zodat er geen tweede waarheid ontstaat.\n\n## Todo\n\n- Nalopen of er in de projectmap nog verwijzingen naar de verplaatste bestanden staan.\n\n## Gewijzigde bestanden\n\n- `offertes/dossier_verplaatst.md` — naar de Cowork workspace gebracht\n\n## Context\n\nAlles van deze skill hoort in `C:\\Users\\midir\\CoworkMemory\\`. De Claude Code projectmap is een andere workspace met een eigen overdracht.\n\n- **Wat ging goed deze sessie?** De kopie in de projectmap is meteen verwijderd na het verplaatsen, dus er blijft één versie over.\n- **Wat kan beter?** De controle op welke workspace actief is hoort aan het begin, niet nadat Harm het opmerkt.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

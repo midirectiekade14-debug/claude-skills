@@ -1,0 +1,15 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260921T1020.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [],
+  "live_text": "---\nsession_active: true\nupdated: 2026-09-21T10:20:00+02:00\n---\n\n## Taak\n\nEen eerder gemaakte offerte geopend en de opmaak bekeken; niets gewijzigd.\n\n## Beslissingen\n\n- Geen besluiten. De offerte is alleen bekeken.\n\n## Todo\n\n- Niets openstaand uit deze sessie.\n\n## Gewijzigde bestanden\n\n- Geen bestanden gewijzigd.\n\n## Context\n\nDe offerte is ongewijzigd; er is alleen naar de opmaak gekeken.\n\n- **Wat ging goed deze sessie?** De opmaak van de offerte bleek in orde, dus er hoefde niets te gebeuren.\n- **Wat kan beter?** Niets aan de aanpak voor een sessie waarin alleen iets bekeken wordt.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-09-21T10:20:00+02:00\n---\n\n## Taak\n\nEen eerder gemaakte offerte geopend en de opmaak bekeken; niets gewijzigd.\n\n## Beslissingen\n\n- Geen besluiten. De offerte is alleen bekeken.\n\n## Todo\n\n- Niets openstaand uit deze sessie.\n\n## Gewijzigde bestanden\n\n- Geen bestanden gewijzigd.\n\n## Context\n\nDe offerte is ongewijzigd; er is alleen naar de opmaak gekeken.\n\n- **Wat ging goed deze sessie?** De opmaak van de offerte bleek in orde, dus er hoefde niets te gebeuren.\n- **Wat kan beter?** Niets aan de aanpak voor een sessie waarin alleen iets bekeken wordt.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (geen memory-updates).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

@@ -1,0 +1,15 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260923T2050.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [],
+  "live_text": "---\nsession_active: true\nupdated: 2026-09-23T20:50:00+02:00\n---\n\n## Taak\n\nSessie vroeg beëindigd omdat Harm moe was. Er stond alleen een geopende conceptofferte, zonder wijzigingen.\n\n## Beslissingen\n\n- Niets aan de conceptofferte gewijzigd. Een offerte half aanpassen en dan stoppen levert een stand op waarvan morgen niet duidelijk is of hij bedoeld was.\n\n## Todo\n\n- Conceptofferte oppakken vanaf de huidige, ongewijzigde stand.\n\n## Gewijzigde bestanden\n\n- Geen bestanden gewijzigd; de conceptofferte is alleen geopend.\n\n## Context\n\nDe conceptofferte staat exact zoals hij vorige sessie is achtergelaten.\n\n- **Wat ging goed deze sessie?** Er is bewust niets aan de conceptofferte gewijzigd, dus de stand is ondubbelzinnig.\n- **Wat kan beter?** Eerder herkennen dat een sessie beter niet begonnen kan worden dan half uitgevoerd.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-09-23T20:50:00+02:00\n---\n\n## Taak\n\nSessie vroeg beëindigd omdat Harm moe was. Er stond alleen een geopende conceptofferte, zonder wijzigingen.\n\n## Beslissingen\n\n- Niets aan de conceptofferte gewijzigd. Een offerte half aanpassen en dan stoppen levert een stand op waarvan morgen niet duidelijk is of hij bedoeld was.\n\n## Todo\n\n- Conceptofferte oppakken vanaf de huidige, ongewijzigde stand.\n\n## Gewijzigde bestanden\n\n- Geen bestanden gewijzigd; de conceptofferte is alleen geopend.\n\n## Context\n\nDe conceptofferte staat exact zoals hij vorige sessie is achtergelaten.\n\n- **Wat ging goed deze sessie?** Er is bewust niets aan de conceptofferte gewijzigd, dus de stand is ondubbelzinnig.\n- **Wat kan beter?** Eerder herkennen dat een sessie beter niet begonnen kan worden dan half uitgevoerd.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (geen memory-updates).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

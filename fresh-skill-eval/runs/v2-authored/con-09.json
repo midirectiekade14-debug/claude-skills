@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260820T1310.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-08-20T13:10:00+02:00\n---\n\n## Taak\n\nMemory-onderhoud: een verouderd gegeven over de werkplaats gecorrigeerd.\n\n## Beslissingen\n\n- De memory dat de werkplaats op dinsdag dicht is, is verwijderd en vervangen door de actuele planning. Hij klopte sinds de nieuwe planning niet meer en stuurde planningsvoorstellen de verkeerde kant op.\n- De oude regel niet alleen aangepast maar ook de plek nagelopen waar hij nog een keer terugkwam, zodat er geen tweede kopie blijft staan.\n\n## Todo\n\n- Bij de volgende planningsvraag controleren of de gecorrigeerde openingstijden ook echt gebruikt worden.\n\n## Gewijzigde bestanden\n\n- `CoworkMemory/memory/projecten.md` — werkplaats-openingstijden gecorrigeerd\n\n## Context\n\nDe werkplaats is sinds de nieuwe planning niet meer op dinsdag dicht. Oude planningsvoorstellen die dat aannemen zijn niet betrouwbaar.\n\n- **Wat ging goed deze sessie?** Naast de memory zelf is de tweede plek waar de dinsdag-regel stond ook opgeruimd.\n- **Wat kan beter?** Dit had eerder opgevallen kunnen zijn; een verouderde memory valt pas op als iemand er tegenaan loopt.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-08-20T13:10:00+02:00\n---\n\n## Taak\n\nMemory-onderhoud: een verouderd gegeven over de werkplaats gecorrigeerd.\n\n## Beslissingen\n\n- De memory dat de werkplaats op dinsdag dicht is, is verwijderd en vervangen door de actuele planning. Hij klopte sinds de nieuwe planning niet meer en stuurde planningsvoorstellen de verkeerde kant op.\n- De oude regel niet alleen aangepast maar ook de plek nagelopen waar hij nog een keer terugkwam, zodat er geen tweede kopie blijft staan.\n\n## Todo\n\n- Bij de volgende planningsvraag controleren of de gecorrigeerde openingstijden ook echt gebruikt worden.\n\n## Gewijzigde bestanden\n\n- `CoworkMemory/memory/projecten.md` — werkplaats-openingstijden gecorrigeerd\n\n## Context\n\nDe werkplaats is sinds de nieuwe planning niet meer op dinsdag dicht. Oude planningsvoorstellen die dat aannemen zijn niet betrouwbaar.\n\n- **Wat ging goed deze sessie?** Naast de memory zelf is de tweede plek waar de dinsdag-regel stond ook opgeruimd.\n- **Wat kan beter?** Dit had eerder opgevallen kunnen zijn; een verouderde memory valt pas op als iemand er tegenaan loopt.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

@@ -1,0 +1,15 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260826T1630.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [],
+  "live_text": "---\nsession_active: true\nupdated: 2026-08-26T16:30:00+02:00\n---\n\n## Taak\n\nKorte telefoonnotitie van vier minuten getranscribeerd.\n\n## Beslissingen\n\n- Geen besluiten. De transcriptie is rechttoe rechtaan verlopen; er viel niets af te wegen.\n\n## Todo\n\n- Niets openstaand uit deze sessie.\n\n## Gewijzigde bestanden\n\n- `transcripties/telefoonnotitie_4min.md` — transcript\n\n## Context\n\nEen opname van vier minuten met één spreker; geen sprekersindeling nodig.\n\n- **Wat ging goed deze sessie?** De telefoonnotitie was in één doorloop verstaanbaar, dus een tweede ronde was niet nodig.\n- **Wat kan beter?** Niets aan de uitvoering; wel is de transcriptie nog niet aan een dossier gekoppeld.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-08-26T16:30:00+02:00\n---\n\n## Taak\n\nKorte telefoonnotitie van vier minuten getranscribeerd.\n\n## Beslissingen\n\n- Geen besluiten. De transcriptie is rechttoe rechtaan verlopen; er viel niets af te wegen.\n\n## Todo\n\n- Niets openstaand uit deze sessie.\n\n## Gewijzigde bestanden\n\n- `transcripties/telefoonnotitie_4min.md` — transcript\n\n## Context\n\nEen opname van vier minuten met één spreker; geen sprekersindeling nodig.\n\n- **Wat ging goed deze sessie?** De telefoonnotitie was in één doorloop verstaanbaar, dus een tweede ronde was niet nodig.\n- **Wat kan beter?** Niets aan de uitvoering; wel is de transcriptie nog niet aan een dossier gekoppeld.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (geen memory-updates).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

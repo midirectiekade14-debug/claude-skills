@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260826T1445.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-08-26T14:45:00+02:00\n---\n\n## Taak\n\nDocx-offertesjabloon opgezet met briefhoofd en automatische inhoudsopgave; de nummering van bijlagen rechtgetrokken.\n\n## Beslissingen\n\n- De inhoudsopgave automatisch opgebouwd uit kopstijlen in plaats van handmatig, zodat een toegevoegde paragraaf niet elke keer nawerk kost.\n- Bijlagen doorlopend genummerd over het hele document; de oude nummering begon per hoofdstuk opnieuw en leverde twee keer een bijlage 1 op.\n\n## Todo\n\n- Het sjabloon testen met een offerte van meer dan tien pagina's; de inhoudsopgave is alleen op een korte versie bekeken.\n\n## Gewijzigde bestanden\n\n- `sjablonen/offerte.docx` — briefhoofd en automatische inhoudsopgave\n- `sjablonen/bijlagen_nummering.md` — nieuwe nummering vastgelegd\n\n## Context\n\nBijlagen zijn vanaf nu doorlopend genummerd over het hele document, niet per hoofdstuk.\n\n- **Wat ging goed deze sessie?** De dubbele bijlage kwam boven bij het rechttrekken van de nummering, niet pas bij een klant.\n- **Wat kan beter?** Het briefhoofd is opgezet zonder naar een lange offerte te kijken; de inhoudsopgave is daarop nog niet getest.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-08-26T14:45:00+02:00\n---\n\n## Taak\n\nDocx-offertesjabloon opgezet met briefhoofd en automatische inhoudsopgave; de nummering van bijlagen rechtgetrokken.\n\n## Beslissingen\n\n- De inhoudsopgave automatisch opgebouwd uit kopstijlen in plaats van handmatig, zodat een toegevoegde paragraaf niet elke keer nawerk kost.\n- Bijlagen doorlopend genummerd over het hele document; de oude nummering begon per hoofdstuk opnieuw en leverde twee keer een bijlage 1 op.\n\n## Todo\n\n- Het sjabloon testen met een offerte van meer dan tien pagina's; de inhoudsopgave is alleen op een korte versie bekeken.\n\n## Gewijzigde bestanden\n\n- `sjablonen/offerte.docx` — briefhoofd en automatische inhoudsopgave\n- `sjablonen/bijlagen_nummering.md` — nieuwe nummering vastgelegd\n\n## Context\n\nBijlagen zijn vanaf nu doorlopend genummerd over het hele document, niet per hoofdstuk.\n\n- **Wat ging goed deze sessie?** De dubbele bijlage kwam boven bij het rechttrekken van de nummering, niet pas bij een klant.\n- **Wat kan beter?** Het briefhoofd is opgezet zonder naar een lange offerte te kijken; de inhoudsopgave is daarop nog niet getest.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}
