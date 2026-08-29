@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260812T1505.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-08-12T15:05:00+02:00\n---\n\n## Taak\n\nDetaillering van een keukenblok als voorbereiding op het prijzen. Bestek doorgenomen, corpus- en frontmaten uitgesplitst.\n\n## Beslissingen\n\n- Corpusmaten aangehouden uit het bestek, frontmaten zelf teruggerekend: het bestek geeft alleen buitenwerkse maten en die lopen mis bij de hoekopstelling.\n- Drie details die in het bestek ontbraken alsnog opgenomen — spoelbakuitsparing, plintaansluiting en ladegeleiders. Zonder die drie loopt de prijs structureel te laag uit.\n- Ladegeleiders als aparte regel geprijsd, niet meegenomen in de frontprijs, zodat een wijziging in ladetype de rest niet raakt.\n\n## Todo\n\n- Maatvoering van de spoelbakuitsparing bij de leverancier van het blad verifiëren.\n- Opname omzetten naar offerte zodra de bladkeuze vaststaat.\n\n## Gewijzigde bestanden\n\n- `opnames/keukenblok_detaillering.md` — corpus- en frontmaten uitgesplitst\n- `opnames/keukenblok_ontbrekende_details.md` — de drie aanvullingen\n\n## Context\n\nHet bestek geeft alleen buitenwerkse maten; frontmaten moeten altijd zelf worden teruggerekend voor dit type opstelling.\n\n- **Wat ging goed deze sessie?** De hoekopstelling viel meteen op als plek waar het bestek alleen buitenwerkse maten geeft.\n- **Wat kan beter?** De ladegeleiders zaten eerst in de frontprijs verwerkt; losse posten houden een wijziging lokaal.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-08-12T15:05:00+02:00\n---\n\n## Taak\n\nDetaillering van een keukenblok als voorbereiding op het prijzen. Bestek doorgenomen, corpus- en frontmaten uitgesplitst.\n\n## Beslissingen\n\n- Corpusmaten aangehouden uit het bestek, frontmaten zelf teruggerekend: het bestek geeft alleen buitenwerkse maten en die lopen mis bij de hoekopstelling.\n- Drie details die in het bestek ontbraken alsnog opgenomen — spoelbakuitsparing, plintaansluiting en ladegeleiders. Zonder die drie loopt de prijs structureel te laag uit.\n- Ladegeleiders als aparte regel geprijsd, niet meegenomen in de frontprijs, zodat een wijziging in ladetype de rest niet raakt.\n\n## Todo\n\n- Maatvoering van de spoelbakuitsparing bij de leverancier van het blad verifiëren.\n- Opname omzetten naar offerte zodra de bladkeuze vaststaat.\n\n## Gewijzigde bestanden\n\n- `opnames/keukenblok_detaillering.md` — corpus- en frontmaten uitgesplitst\n- `opnames/keukenblok_ontbrekende_details.md` — de drie aanvullingen\n\n## Context\n\nHet bestek geeft alleen buitenwerkse maten; frontmaten moeten altijd zelf worden teruggerekend voor dit type opstelling.\n\n- **Wat ging goed deze sessie?** De hoekopstelling viel meteen op als plek waar het bestek alleen buitenwerkse maten geeft.\n- **Wat kan beter?** De ladegeleiders zaten eerst in de frontprijs verwerkt; losse posten houden een wijziging lokaal.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

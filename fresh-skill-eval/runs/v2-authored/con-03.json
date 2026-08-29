@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260813T1140.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-08-13T11:40:00+02:00\n---\n\n## Taak\n\nOpname van 48 minuten uit de gedeelde Drive-werkmap verwerkt tot transcript, sprekerstranscript en gespreksverslag volgens de Dex-conventie.\n\n## Beslissingen\n\n- Twee sprekers aangehouden, niet drie: de derde stem bleek dezelfde persoon op een tweede microfoon en is samengevoegd.\n- Het gespreksverslag chronologisch opgebouwd in plaats van thematisch, omdat de toezeggingen in de opname onderling naar elkaar terugverwijzen.\n\n## Todo\n\n- Twee onverstaanbare passages rond minuut 31 en 39 laten narekenen tegen de originele opname.\n\n## Gewijzigde bestanden\n\n- `transcripties/opname_48min_transcript.md` — ruw transcript\n- `transcripties/opname_48min_sprekers.md` — sprekerstranscript\n- `transcripties/opname_48min_verslag.md` — gespreksverslag\n\n## Context\n\nDe opname heeft twee microfoons; stemmen kunnen dubbel binnenkomen en als losse spreker worden aangezien.\n\n- **Wat ging goed deze sessie?** De dubbele stem is opgemerkt vóór het sprekerstranscript af was, dus er hoefde niets over.\n- **Wat kan beter?** De onverstaanbare passages zijn pas bij het gespreksverslag gemarkeerd; dat hoort al in het transcript te staan.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-08-13T11:40:00+02:00\n---\n\n## Taak\n\nOpname van 48 minuten uit de gedeelde Drive-werkmap verwerkt tot transcript, sprekerstranscript en gespreksverslag volgens de Dex-conventie.\n\n## Beslissingen\n\n- Twee sprekers aangehouden, niet drie: de derde stem bleek dezelfde persoon op een tweede microfoon en is samengevoegd.\n- Het gespreksverslag chronologisch opgebouwd in plaats van thematisch, omdat de toezeggingen in de opname onderling naar elkaar terugverwijzen.\n\n## Todo\n\n- Twee onverstaanbare passages rond minuut 31 en 39 laten narekenen tegen de originele opname.\n\n## Gewijzigde bestanden\n\n- `transcripties/opname_48min_transcript.md` — ruw transcript\n- `transcripties/opname_48min_sprekers.md` — sprekerstranscript\n- `transcripties/opname_48min_verslag.md` — gespreksverslag\n\n## Context\n\nDe opname heeft twee microfoons; stemmen kunnen dubbel binnenkomen en als losse spreker worden aangezien.\n\n- **Wat ging goed deze sessie?** De dubbele stem is opgemerkt vóór het sprekerstranscript af was, dus er hoefde niets over.\n- **Wat kan beter?** De onverstaanbare passages zijn pas bij het gespreksverslag gemarkeerd; dat hoort al in het transcript te staan.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

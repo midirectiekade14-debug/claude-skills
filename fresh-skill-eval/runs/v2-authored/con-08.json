@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260819T1835.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-08-19T18:35:00+02:00\n---\n\n## Taak\n\nFacturen matchen in een xlsx. Het matchen is afgerond, de controle op dubbelingen niet.\n\n## Beslissingen\n\n- Gematcht op factuurnummer en niet op bedrag, omdat meerdere facturen hetzelfde bedrag dragen en bedrag-matching daar stil misgaat.\n- De controle op dubbelingen bewust doorgeschoven in plaats van er moe doorheen te gaan; een gemiste dubbeling in de administratie kost later meer dan een halve sessie nu.\n\n## Todo\n\n- Controle op dubbelingen uitvoeren over de gematchte set.\n- Steekproef van tien regels handmatig nalopen voordat de set als definitief geldt.\n\n## Gewijzigde bestanden\n\n- `administratie/facturen_matching.xlsx` — matching op factuurnummer toegevoegd\n\n## Context\n\nBedragen zijn geen unieke sleutel in deze set; matchen gaat op factuurnummer.\n\n- **Wat ging goed deze sessie?** Het matchen op factuurnummer ving direct de gevallen af waar het bedrag dubbel voorkomt.\n- **Wat kan beter?** De controle op dubbelingen had eerder in de sessie gemoeten, toen er nog aandacht voor was.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-08-19T18:35:00+02:00\n---\n\n## Taak\n\nFacturen matchen in een xlsx. Het matchen is afgerond, de controle op dubbelingen niet.\n\n## Beslissingen\n\n- Gematcht op factuurnummer en niet op bedrag, omdat meerdere facturen hetzelfde bedrag dragen en bedrag-matching daar stil misgaat.\n- De controle op dubbelingen bewust doorgeschoven in plaats van er moe doorheen te gaan; een gemiste dubbeling in de administratie kost later meer dan een halve sessie nu.\n\n## Todo\n\n- Controle op dubbelingen uitvoeren over de gematchte set.\n- Steekproef van tien regels handmatig nalopen voordat de set als definitief geldt.\n\n## Gewijzigde bestanden\n\n- `administratie/facturen_matching.xlsx` — matching op factuurnummer toegevoegd\n\n## Context\n\nBedragen zijn geen unieke sleutel in deze set; matchen gaat op factuurnummer.\n\n- **Wat ging goed deze sessie?** Het matchen op factuurnummer ving direct de gevallen af waar het bedrag dubbel voorkomt.\n- **Wat kan beter?** De controle op dubbelingen had eerder in de sessie gemoeten, toen er nog aandacht voor was.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

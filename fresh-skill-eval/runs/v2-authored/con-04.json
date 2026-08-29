@@ -1,0 +1,15 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260814T0915.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [],
+  "live_text": "---\nsession_active: true\nupdated: 2026-08-14T09:15:00+02:00\n---\n\n## Taak\n\nKorte sessie: morning brief bekeken en twee agendapunten verschoven.\n\n## Beslissingen\n\n- Geen inhoudelijke besluiten. De twee agendapunten zijn verschoven op verzoek, zonder afweging die volgende sessie iets uitmaakt.\n\n## Todo\n\n- Niets openstaand uit deze sessie.\n\n## Gewijzigde bestanden\n\n- Geen. De agendawijzigingen liepen via de agenda zelf, niet via bestanden.\n\n## Context\n\nWeinig te melden; dit was een doorkijksessie, geen werksessie.\n\n- **Wat ging goed deze sessie?** De twee agendapunten waren in één keer verschoven zonder navraag over de nieuwe tijden.\n- **Wat kan beter?** Voor een sessie van dit formaat is een morning brief lezen genoeg; de state hoeft hier niet uitgebreider dan dit.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-08-14T09:15:00+02:00\n---\n\n## Taak\n\nKorte sessie: morning brief bekeken en twee agendapunten verschoven.\n\n## Beslissingen\n\n- Geen inhoudelijke besluiten. De twee agendapunten zijn verschoven op verzoek, zonder afweging die volgende sessie iets uitmaakt.\n\n## Todo\n\n- Niets openstaand uit deze sessie.\n\n## Gewijzigde bestanden\n\n- Geen. De agendawijzigingen liepen via de agenda zelf, niet via bestanden.\n\n## Context\n\nWeinig te melden; dit was een doorkijksessie, geen werksessie.\n\n- **Wat ging goed deze sessie?** De twee agendapunten waren in één keer verschoven zonder navraag over de nieuwe tijden.\n- **Wat kan beter?** Voor een sessie van dit formaat is een morning brief lezen genoeg; de state hoeft hier niet uitgebreider dan dit.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (geen memory-updates).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

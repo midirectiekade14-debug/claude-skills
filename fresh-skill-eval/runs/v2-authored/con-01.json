@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260811T1720.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-08-11T17:20:00+02:00\n---\n\n## Taak\n\nOfferte voor een inbouwkast van 3,20 m in essen fineer. Wandmaten opgenomen, plaatindeling en zaagverlies berekend, arbeidsraming opgezet.\n\n## Beslissingen\n\n- Uurtarief vastgezet op 62 euro. Harm bevestigde dat dit het tarief voor 2026 is; de vorige offerte stond nog op het oude tarief.\n- Kantenband-post gehalveerd na tegenspraak van Harm. De eerste raming rekende omlijming op alle zijden, terwijl alleen de zichtzijden band krijgen.\n- Plaatindeling gerekend op 2850x2070 in plaats van standaardplaat, omdat de leverancier essen fineer alleen in dat formaat op voorraad heeft. Dit stuurt het zaagverlies.\n\n## Todo\n\n- Arbeidsraming splitsen naar voorbereiding en plaatsing; nu staat het als één post.\n- Prijs kantenband bij een tweede leverancier navragen ter controle.\n\n## Gewijzigde bestanden\n\n- `offertes/inbouwkast_essen_3200.md` — offerte opgesteld\n- `offertes/materiaalstaat_inbouwkast.xlsx` — plaatindeling en zaagverlies\n\n## Context\n\nDe leverancier levert essen fineer uitsluitend op 2850x2070. Elke plaatindeling voor dit project vertrekt daarvandaan.\n\n- **Wat ging goed deze sessie?** Het zaagverlies op plaatmaat 2850x2070 klopte in één keer tegen de handmatige controle.\n- **Wat kan beter?** De kantenband stond dubbel in de raming tot Harm het opmerkte — eerst de zichtzijden bepalen, dan pas omlijming rekenen.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-08-11T17:20:00+02:00\n---\n\n## Taak\n\nOfferte voor een inbouwkast van 3,20 m in essen fineer. Wandmaten opgenomen, plaatindeling en zaagverlies berekend, arbeidsraming opgezet.\n\n## Beslissingen\n\n- Uurtarief vastgezet op 62 euro. Harm bevestigde dat dit het tarief voor 2026 is; de vorige offerte stond nog op het oude tarief.\n- Kantenband-post gehalveerd na tegenspraak van Harm. De eerste raming rekende omlijming op alle zijden, terwijl alleen de zichtzijden band krijgen.\n- Plaatindeling gerekend op 2850x2070 in plaats van standaardplaat, omdat de leverancier essen fineer alleen in dat formaat op voorraad heeft. Dit stuurt het zaagverlies.\n\n## Todo\n\n- Arbeidsraming splitsen naar voorbereiding en plaatsing; nu staat het als één post.\n- Prijs kantenband bij een tweede leverancier navragen ter controle.\n\n## Gewijzigde bestanden\n\n- `offertes/inbouwkast_essen_3200.md` — offerte opgesteld\n- `offertes/materiaalstaat_inbouwkast.xlsx` — plaatindeling en zaagverlies\n\n## Context\n\nDe leverancier levert essen fineer uitsluitend op 2850x2070. Elke plaatindeling voor dit project vertrekt daarvandaan.\n\n- **Wat ging goed deze sessie?** Het zaagverlies op plaatmaat 2850x2070 klopte in één keer tegen de handmatige controle.\n- **Wat kan beter?** De kantenband stond dubbel in de raming tot Harm het opmerkte — eerst de zichtzijden bepalen, dan pas omlijming rekenen.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

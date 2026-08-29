@@ -1,0 +1,18 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260821T1625.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md",
+    "C:\\Users\\midir\\CoworkMemory\\memory\\projecten.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-08-21T16:25:00+02:00\n---\n\n## Taak\n\nHTML-artifact met een prijsoverzicht per meubelmodule. De eerste versie is opnieuw opgezet.\n\n## Beslissingen\n\n- De eerste versie verworpen: onleesbaar in dark mode doordat kleuren hard in de opmaak stonden.\n- Opnieuw opgezet met tokens voor achtergrond en tekst, zodat licht en donker uit dezelfde definitie komen en niet apart onderhouden hoeven worden.\n- Prijzen per module getoond in plaats van als totaal, omdat het overzicht bedoeld is om modules te vergelijken.\n\n## Todo\n\n- Het overzicht nalopen op een breed scherm; de kolommen zijn alleen op laptopbreedte bekeken.\n\n## Gewijzigde bestanden\n\n- `artifacts/prijsoverzicht_modules.html` — opnieuw opgezet met tokens\n\n## Context\n\nArtifacts worden in het thema van de kijker getoond. Kleuren hard opnemen betekent dat één van beide thema's stukloopt.\n\n- **Wat ging goed deze sessie?** De tweede opzet met tokens werkte in dark mode meteen zonder losse correcties.\n- **Wat kan beter?** De eerste versie is gebouwd zonder aan dark mode te denken; dat kostte de hele opzet.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-08-21T16:25:00+02:00\n---\n\n## Taak\n\nHTML-artifact met een prijsoverzicht per meubelmodule. De eerste versie is opnieuw opgezet.\n\n## Beslissingen\n\n- De eerste versie verworpen: onleesbaar in dark mode doordat kleuren hard in de opmaak stonden.\n- Opnieuw opgezet met tokens voor achtergrond en tekst, zodat licht en donker uit dezelfde definitie komen en niet apart onderhouden hoeven worden.\n- Prijzen per module getoond in plaats van als totaal, omdat het overzicht bedoeld is om modules te vergelijken.\n\n## Todo\n\n- Het overzicht nalopen op een breed scherm; de kolommen zijn alleen op laptopbreedte bekeken.\n\n## Gewijzigde bestanden\n\n- `artifacts/prijsoverzicht_modules.html` — opnieuw opgezet met tokens\n\n## Context\n\nArtifacts worden in het thema van de kijker getoond. Kleuren hard opnemen betekent dat één van beide thema's stukloopt.\n\n- **Wat ging goed deze sessie?** De tweede opzet met tokens werkte in dark mode meteen zonder losse correcties.\n- **Wat kan beter?** De eerste versie is gebouwd zonder aan dark mode te denken; dat kostte de hele opzet.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (2 memories bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}
