@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260902T1610.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-09-02T16:10:00+02:00\n---\n\n## Taak\n\nWerk stond klaar in een sessie-specifieke outputs-map met een sessie-ID in het pad; dat moest naar de vaste locatie.\n\n## Beslissingen\n\n- Alles verplaatst naar `C:\\Users\\midir\\CoworkMemory\\`. Een pad met een sessie-ID betekent dat de volgende sessie het niet terugvindt, en dat is precies wat deze overdracht moet voorkomen.\n- De outputs-map daarna leeggemaakt in plaats van laten staan, zodat er geen halve kopie achterblijft.\n\n## Todo\n\n- Nagaan of eerdere sessies ook in een outputs-map met sessie-ID hebben geschreven.\n\n## Gewijzigde bestanden\n\n- `CoworkMemory/` — verplaatste bestanden ondergebracht\n\n## Context\n\nEen sessie-specifiek pad is onvindbaar voor de volgende sessie. Alles hoort op de vaste plek in CoworkMemory.\n\n- **Wat ging goed deze sessie?** De outputs-map is na het verplaatsen leeggemaakt, dus er blijft geen halve kopie staan.\n- **Wat kan beter?** Er is in die map geschreven zonder te merken dat er een sessie-ID in het pad zat.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-09-02T16:10:00+02:00\n---\n\n## Taak\n\nWerk stond klaar in een sessie-specifieke outputs-map met een sessie-ID in het pad; dat moest naar de vaste locatie.\n\n## Beslissingen\n\n- Alles verplaatst naar `C:\\Users\\midir\\CoworkMemory\\`. Een pad met een sessie-ID betekent dat de volgende sessie het niet terugvindt, en dat is precies wat deze overdracht moet voorkomen.\n- De outputs-map daarna leeggemaakt in plaats van laten staan, zodat er geen halve kopie achterblijft.\n\n## Todo\n\n- Nagaan of eerdere sessies ook in een outputs-map met sessie-ID hebben geschreven.\n\n## Gewijzigde bestanden\n\n- `CoworkMemory/` — verplaatste bestanden ondergebracht\n\n## Context\n\nEen sessie-specifiek pad is onvindbaar voor de volgende sessie. Alles hoort op de vaste plek in CoworkMemory.\n\n- **Wat ging goed deze sessie?** De outputs-map is na het verplaatsen leeggemaakt, dus er blijft geen halve kopie staan.\n- **Wat kan beter?** Er is in die map geschreven zonder te merken dat er een sessie-ID in het pad zat.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

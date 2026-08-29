@@ -1,0 +1,18 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260902T1100.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md",
+    "C:\\Users\\midir\\CoworkMemory\\memory\\projecten.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-09-02T11:00:00+02:00\n---\n\n## Taak\n\nDe offerte-skill triggerde op vragen die geen offerte zijn. De description is aangescherpt en getest.\n\n## Beslissingen\n\n- De description toegespitst op vragen met een concrete opdracht en afmetingen, in plaats van op het woord offerte alleen. Dat woord kwam ook voor in vragen die alleen over een bestaande offerte gingen.\n- Getest op acht formuleringen, waarvan drie bewust net buiten de bedoeling; die drie triggeren nu niet meer.\n\n## Todo\n\n- Over twee weken nagaan of er in de praktijk nog onterechte triggers optreden.\n\n## Gewijzigde bestanden\n\n- `skills/meubelmaak-offerte/SKILL.md` — description aangescherpt\n- `CoworkMemory/memory/patronen.md` — oude aanname over triggeren verwijderd\n\n## Context\n\nDe skill triggert op een concrete opdracht met afmetingen, niet op het woord offerte. De oude aanname stond in memory en klopte niet meer.\n\n- **Wat ging goed deze sessie?** De drie formuleringen die net buiten de bedoeling vallen zijn expliciet meegetest, niet alleen de gevallen die wél moeten triggeren.\n- **Wat kan beter?** De verouderde aanname over triggeren stond al langer in memory en had eerder opgeruimd moeten worden.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-09-02T11:00:00+02:00\n---\n\n## Taak\n\nDe offerte-skill triggerde op vragen die geen offerte zijn. De description is aangescherpt en getest.\n\n## Beslissingen\n\n- De description toegespitst op vragen met een concrete opdracht en afmetingen, in plaats van op het woord offerte alleen. Dat woord kwam ook voor in vragen die alleen over een bestaande offerte gingen.\n- Getest op acht formuleringen, waarvan drie bewust net buiten de bedoeling; die drie triggeren nu niet meer.\n\n## Todo\n\n- Over twee weken nagaan of er in de praktijk nog onterechte triggers optreden.\n\n## Gewijzigde bestanden\n\n- `skills/meubelmaak-offerte/SKILL.md` — description aangescherpt\n- `CoworkMemory/memory/patronen.md` — oude aanname over triggeren verwijderd\n\n## Context\n\nDe skill triggert op een concrete opdracht met afmetingen, niet op het woord offerte. De oude aanname stond in memory en klopte niet meer.\n\n- **Wat ging goed deze sessie?** De drie formuleringen die net buiten de bedoeling vallen zijn expliciet meegetest, niet alleen de gevallen die wél moeten triggeren.\n- **Wat kan beter?** De verouderde aanname over triggeren stond al langer in memory en had eerder opgeruimd moeten worden.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (2 memories bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

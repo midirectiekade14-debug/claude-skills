@@ -53,4 +53,4 @@ declared inapplicable to them, with the reason recorded per case in
 `cases.jsonl`. Declaring a rule inapplicable and recording why is not the same as
 weakening it: the rule still binds every case that can be judged by it.
 
-Findings and scores: see `REPORT.md`.
+Findings and scores: see [`REPORT.md`](REPORT.md); the defect analysis behind the revision is in [`DIAGNOSIS.md`](DIAGNOSIS.md).

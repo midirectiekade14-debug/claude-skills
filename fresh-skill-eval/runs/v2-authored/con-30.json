@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260907T2205.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-09-07T22:05:00+02:00\n---\n\n## Taak\n\nMateriaalstaat afgerond; de arbeidsraming is niet meer gedaan omdat Harm wilde afronden.\n\n## Beslissingen\n\n- De materiaalstaat afgemaakt vóór het stoppen in plaats van halverwege af te breken; een half afgemaakte staat kost morgen meer dan het laatste kwartier vanavond.\n- De arbeidsraming bewust niet meer begonnen, zodat er geen half gedachte raming blijft staan die morgen voor af wordt aangezien.\n\n## Todo\n\n- Arbeidsraming opstellen op basis van de afgeronde materiaalstaat.\n\n## Gewijzigde bestanden\n\n- `offertes/materiaalstaat.xlsx` — afgerond\n\n## Context\n\nDe materiaalstaat is compleet; de arbeidsraming is nog niet begonnen. Er staat niets half.\n\n- **Wat ging goed deze sessie?** De materiaalstaat is helemaal afgemaakt, dus morgen begint met een afgeronde basis.\n- **Wat kan beter?** Het was laat toen de arbeidsraming aan de beurt was; die had eerder in de sessie gekund.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-09-07T22:05:00+02:00\n---\n\n## Taak\n\nMateriaalstaat afgerond; de arbeidsraming is niet meer gedaan omdat Harm wilde afronden.\n\n## Beslissingen\n\n- De materiaalstaat afgemaakt vóór het stoppen in plaats van halverwege af te breken; een half afgemaakte staat kost morgen meer dan het laatste kwartier vanavond.\n- De arbeidsraming bewust niet meer begonnen, zodat er geen half gedachte raming blijft staan die morgen voor af wordt aangezien.\n\n## Todo\n\n- Arbeidsraming opstellen op basis van de afgeronde materiaalstaat.\n\n## Gewijzigde bestanden\n\n- `offertes/materiaalstaat.xlsx` — afgerond\n\n## Context\n\nDe materiaalstaat is compleet; de arbeidsraming is nog niet begonnen. Er staat niets half.\n\n- **Wat ging goed deze sessie?** De materiaalstaat is helemaal afgemaakt, dus morgen begint met een afgeronde basis.\n- **Wat kan beter?** Het was laat toen de arbeidsraming aan de beurt was; die had eerder in de sessie gekund.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

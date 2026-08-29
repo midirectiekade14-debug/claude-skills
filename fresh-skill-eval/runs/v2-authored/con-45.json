@@ -1,0 +1,18 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260922T1745.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md",
+    "C:\\Users\\midir\\CoworkMemory\\memory\\projecten.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-09-22T17:45:00+02:00\n---\n\n## Taak\n\nGeschilbrief opgesteld, ruim vier uur. Drie formuleringen van de ingebrekestelling zijn verworpen voordat de vierde stond.\n\n## Beslissingen\n\n- De eerste drie formuleringen verworpen omdat ze een termijn noemden zonder te zeggen wat er na afloop gebeurt; dat maakt een ingebrekestelling stuurloos.\n- De vierde noemt termijn én gevolg, en verwijst per eis naar het stuk waarop hij steunt.\n- Toon zakelijk gehouden en niet verwijtend, omdat de brief mogelijk later als bijlage meegaat.\n\n## Todo\n\n- De brief een dag laten liggen en opnieuw lezen voordat hij uitgaat.\n\n## Gewijzigde bestanden\n\n- `dossier/ingebrekestelling.md` — vierde formulering\n\n## Context\n\nEen ingebrekestelling zonder gevolg bij het verstrijken van de termijn heeft geen werking. Dat was de reden dat drie formuleringen afvielen.\n\n- **Wat ging goed deze sessie?** De vierde formulering van de ingebrekestelling noemt termijn én gevolg, en verwijst per eis naar het onderliggende stuk.\n- **Wat kan beter?** Drie verworpen formuleringen kostten uren; het ontbrekende gevolg was in de eerste al aan te wijzen.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-09-22T17:45:00+02:00\n---\n\n## Taak\n\nGeschilbrief opgesteld, ruim vier uur. Drie formuleringen van de ingebrekestelling zijn verworpen voordat de vierde stond.\n\n## Beslissingen\n\n- De eerste drie formuleringen verworpen omdat ze een termijn noemden zonder te zeggen wat er na afloop gebeurt; dat maakt een ingebrekestelling stuurloos.\n- De vierde noemt termijn én gevolg, en verwijst per eis naar het stuk waarop hij steunt.\n- Toon zakelijk gehouden en niet verwijtend, omdat de brief mogelijk later als bijlage meegaat.\n\n## Todo\n\n- De brief een dag laten liggen en opnieuw lezen voordat hij uitgaat.\n\n## Gewijzigde bestanden\n\n- `dossier/ingebrekestelling.md` — vierde formulering\n\n## Context\n\nEen ingebrekestelling zonder gevolg bij het verstrijken van de termijn heeft geen werking. Dat was de reden dat drie formuleringen afvielen.\n\n- **Wat ging goed deze sessie?** De vierde formulering van de ingebrekestelling noemt termijn én gevolg, en verwijst per eis naar het onderliggende stuk.\n- **Wat kan beter?** Drie verworpen formuleringen kostten uren; het ontbrekende gevolg was in de eerste al aan te wijzen.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (2 memories bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

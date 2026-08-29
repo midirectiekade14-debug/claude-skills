@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260909T1515.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-09-09T15:15:00+02:00\n---\n\n## Taak\n\nEen memory-export uit een andere assistent doorgenomen en selectief overgenomen.\n\n## Beslissingen\n\n- Selectief overgenomen in plaats van in bulk geïmporteerd: de export bevatte veel dat hier niet geldt, en één verkeerde memory kost meer dan tien ontbrekende.\n- Alles wat over werkwijze ging wél overgenomen, alles wat over concrete projecten ging niet — die projecten lopen hier anders.\n\n## Todo\n\n- De overgenomen werkwijze-memories toetsen aan wat er al stond; er kan overlap zijn.\n\n## Gewijzigde bestanden\n\n- `CoworkMemory/memory/patronen.md` — werkwijze-memories overgenomen\n\n## Context\n\nDe export bevat ook projectgebonden memories die hier niet gelden; die zijn bewust niet overgenomen.\n\n- **Wat ging goed deze sessie?** De export is selectief doorgenomen in plaats van in bulk overgenomen.\n- **Wat kan beter?** De overlap met bestaande memories is nog niet getoetst, dus er kan iets dubbel staan.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-09-09T15:15:00+02:00\n---\n\n## Taak\n\nEen memory-export uit een andere assistent doorgenomen en selectief overgenomen.\n\n## Beslissingen\n\n- Selectief overgenomen in plaats van in bulk geïmporteerd: de export bevatte veel dat hier niet geldt, en één verkeerde memory kost meer dan tien ontbrekende.\n- Alles wat over werkwijze ging wél overgenomen, alles wat over concrete projecten ging niet — die projecten lopen hier anders.\n\n## Todo\n\n- De overgenomen werkwijze-memories toetsen aan wat er al stond; er kan overlap zijn.\n\n## Gewijzigde bestanden\n\n- `CoworkMemory/memory/patronen.md` — werkwijze-memories overgenomen\n\n## Context\n\nDe export bevat ook projectgebonden memories die hier niet gelden; die zijn bewust niet overgenomen.\n\n- **Wat ging goed deze sessie?** De export is selectief doorgenomen in plaats van in bulk overgenomen.\n- **Wat kan beter?** De overlap met bestaande memories is nog niet getoetst, dus er kan iets dubbel staan.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260910T1420.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-09-10T14:20:00+02:00\n---\n\n## Taak\n\nEen gescande tekening OCR-en. Vier pogingen mislukten op de resolutie; met een hogere scan lukte het en zijn de maten overgenomen.\n\n## Beslissingen\n\n- Na de vierde mislukking is de scan zelf vervangen in plaats van nog een OCR-instelling te proberen; de oorzaak zat in de bron, niet in de verwerking.\n- De overgenomen maten handmatig gecontroleerd tegen de tekening, omdat OCR op maatvoering stil fout kan gaan zonder dat het opvalt.\n\n## Todo\n\n- Vastleggen welke scanresolutie werkte, zodat de volgende tekening in één keer goed binnenkomt.\n\n## Gewijzigde bestanden\n\n- `opnames/tekening_maten.md` — maten overgenomen en gecontroleerd\n\n## Context\n\nOCR op deze tekeningen vraagt een hogere scanresolutie dan de standaardinstelling levert.\n\n- **Wat ging goed deze sessie?** De overgenomen maten zijn handmatig tegen de tekening gecontroleerd, want OCR gaat op maatvoering stil fout.\n- **Wat kan beter?** Vier pogingen op de resolutie is te veel; de eerste twee wezen de oorzaak al aan.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-09-10T14:20:00+02:00\n---\n\n## Taak\n\nEen gescande tekening OCR-en. Vier pogingen mislukten op de resolutie; met een hogere scan lukte het en zijn de maten overgenomen.\n\n## Beslissingen\n\n- Na de vierde mislukking is de scan zelf vervangen in plaats van nog een OCR-instelling te proberen; de oorzaak zat in de bron, niet in de verwerking.\n- De overgenomen maten handmatig gecontroleerd tegen de tekening, omdat OCR op maatvoering stil fout kan gaan zonder dat het opvalt.\n\n## Todo\n\n- Vastleggen welke scanresolutie werkte, zodat de volgende tekening in één keer goed binnenkomt.\n\n## Gewijzigde bestanden\n\n- `opnames/tekening_maten.md` — maten overgenomen en gecontroleerd\n\n## Context\n\nOCR op deze tekeningen vraagt een hogere scanresolutie dan de standaardinstelling levert.\n\n- **Wat ging goed deze sessie?** De overgenomen maten zijn handmatig tegen de tekening gecontroleerd, want OCR gaat op maatvoering stil fout.\n- **Wat kan beter?** Vier pogingen op de resolutie is te veel; de eerste twee wezen de oorzaak al aan.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

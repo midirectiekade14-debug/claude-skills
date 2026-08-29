@@ -1,0 +1,18 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260911T1840.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md",
+    "C:\\Users\\midir\\CoworkMemory\\memory\\projecten.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-09-11T18:40:00+02:00\n---\n\n## Taak\n\nInterne memo over de offerteprocedure, ruim vijf uur, met twee volledige herschrijvingen na tegenspraak van Harm.\n\n## Beslissingen\n\n- De eerste versie beschreef de procedure zoals bedoeld; verworpen omdat Harm terecht opmerkte dat niemand hem zo uitvoert.\n- De tweede beschreef de praktijk; verworpen omdat die de bekende fouten bestendigde.\n- De derde beschrijft de praktijk mét de plekken waar hij mis gaat, en wat daar anders moet. Die is aangehouden.\n\n## Todo\n\n- De memo voorleggen aan iemand die de procedure uitvoert maar er niet aan geschreven heeft.\n\n## Gewijzigde bestanden\n\n- `memos/offerteprocedure.md` — derde versie\n- `CoworkMemory/memory/patronen.md` — tegenspraak van Harm vastgelegd\n\n## Context\n\nEen procedure opschrijven zoals bedoeld levert een memo op die niemand herkent. De derde versie vertrekt van de praktijk.\n\n- **Wat ging goed deze sessie?** De tegenspraak op de eerste versie van de memo is overgenomen in plaats van weggeredeneerd.\n- **Wat kan beter?** Twee volledige herschrijvingen kostten uren; eerst navragen hoe de offerteprocedure werkelijk loopt had er één gescheeld.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-09-11T18:40:00+02:00\n---\n\n## Taak\n\nInterne memo over de offerteprocedure, ruim vijf uur, met twee volledige herschrijvingen na tegenspraak van Harm.\n\n## Beslissingen\n\n- De eerste versie beschreef de procedure zoals bedoeld; verworpen omdat Harm terecht opmerkte dat niemand hem zo uitvoert.\n- De tweede beschreef de praktijk; verworpen omdat die de bekende fouten bestendigde.\n- De derde beschrijft de praktijk mét de plekken waar hij mis gaat, en wat daar anders moet. Die is aangehouden.\n\n## Todo\n\n- De memo voorleggen aan iemand die de procedure uitvoert maar er niet aan geschreven heeft.\n\n## Gewijzigde bestanden\n\n- `memos/offerteprocedure.md` — derde versie\n- `CoworkMemory/memory/patronen.md` — tegenspraak van Harm vastgelegd\n\n## Context\n\nEen procedure opschrijven zoals bedoeld levert een memo op die niemand herkent. De derde versie vertrekt van de praktijk.\n\n- **Wat ging goed deze sessie?** De tegenspraak op de eerste versie van de memo is overgenomen in plaats van weggeredeneerd.\n- **Wat kan beter?** Twee volledige herschrijvingen kostten uren; eerst navragen hoe de offerteprocedure werkelijk loopt had er één gescheeld.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (2 memories bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

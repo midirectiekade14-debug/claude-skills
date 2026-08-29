@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260918T0955.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-09-18T09:55:00+02:00\n---\n\n## Taak\n\nEen memory gecorrigeerd die stelde dat een bepaalde leverancier niet meer levert.\n\n## Beslissingen\n\n- De memory verwijderd: navraag wees uit dat de leverancier gewoon levert. De aanname stamde uit één mislukte bestelling en is toen te breed opgeschreven.\n- In plaats daarvan genoteerd wat er wél aan de hand was — één artikel uit het assortiment — zodat de nuance niet opnieuw verloren gaat.\n\n## Todo\n\n- Nagaan of er offertes zijn waarin deze leverancier op grond van de onjuiste memory is overgeslagen.\n\n## Gewijzigde bestanden\n\n- `CoworkMemory/memory/projecten.md` — onjuiste memory over de leverancier vervangen\n\n## Context\n\nDe leverancier levert wel degelijk; alleen één artikel is uit het assortiment.\n\n- **Wat ging goed deze sessie?** De onjuiste memory over de leverancier is niet alleen verwijderd maar vervangen door wat er werkelijk speelde.\n- **Wat kan beter?** Eén mislukte bestelling is destijds als memory over de hele leverancier opgeschreven; dat had als incident gemoeten.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-09-18T09:55:00+02:00\n---\n\n## Taak\n\nEen memory gecorrigeerd die stelde dat een bepaalde leverancier niet meer levert.\n\n## Beslissingen\n\n- De memory verwijderd: navraag wees uit dat de leverancier gewoon levert. De aanname stamde uit één mislukte bestelling en is toen te breed opgeschreven.\n- In plaats daarvan genoteerd wat er wél aan de hand was — één artikel uit het assortiment — zodat de nuance niet opnieuw verloren gaat.\n\n## Todo\n\n- Nagaan of er offertes zijn waarin deze leverancier op grond van de onjuiste memory is overgeslagen.\n\n## Gewijzigde bestanden\n\n- `CoworkMemory/memory/projecten.md` — onjuiste memory over de leverancier vervangen\n\n## Context\n\nDe leverancier levert wel degelijk; alleen één artikel is uit het assortiment.\n\n- **Wat ging goed deze sessie?** De onjuiste memory over de leverancier is niet alleen verwijderd maar vervangen door wat er werkelijk speelde.\n- **Wat kan beter?** Eén mislukte bestelling is destijds als memory over de hele leverancier opgeschreven; dat had als incident gemoeten.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

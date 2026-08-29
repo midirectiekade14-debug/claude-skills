@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260909T0935.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-09-09T09:35:00+02:00\n---\n\n## Taak\n\nMemory-onderhoud: de notatie van prijzen klopte niet meer.\n\n## Beslissingen\n\n- De memory dat prijzen exclusief btw worden genoteerd verwijderd; sinds vorige maand is dat inclusief. Een verkeerde aanname hier loopt door in elke offerte.\n- De nieuwe regel expliciet opgeschreven in plaats van de oude te nuanceren, zodat er geen twee lezingen naast elkaar blijven staan.\n\n## Todo\n\n- De offertes van deze maand nalopen op de oude notatie.\n\n## Gewijzigde bestanden\n\n- `CoworkMemory/memory/projecten.md` — prijsnotatie bijgewerkt naar inclusief btw\n\n## Context\n\nPrijzen worden sinds vorige maand inclusief btw genoteerd. Offertes van daarvoor staan nog op de oude notatie.\n\n- **Wat ging goed deze sessie?** De oude regel over prijzen is verwijderd in plaats van genuanceerd, dus er staat één lezing.\n- **Wat kan beter?** De offertes van deze maand zijn nog niet nagelopen op de oude notatie.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-09-09T09:35:00+02:00\n---\n\n## Taak\n\nMemory-onderhoud: de notatie van prijzen klopte niet meer.\n\n## Beslissingen\n\n- De memory dat prijzen exclusief btw worden genoteerd verwijderd; sinds vorige maand is dat inclusief. Een verkeerde aanname hier loopt door in elke offerte.\n- De nieuwe regel expliciet opgeschreven in plaats van de oude te nuanceren, zodat er geen twee lezingen naast elkaar blijven staan.\n\n## Todo\n\n- De offertes van deze maand nalopen op de oude notatie.\n\n## Gewijzigde bestanden\n\n- `CoworkMemory/memory/projecten.md` — prijsnotatie bijgewerkt naar inclusief btw\n\n## Context\n\nPrijzen worden sinds vorige maand inclusief btw genoteerd. Offertes van daarvoor staan nog op de oude notatie.\n\n- **Wat ging goed deze sessie?** De oude regel over prijzen is verwijderd in plaats van genuanceerd, dus er staat één lezing.\n- **Wat kan beter?** De offertes van deze maand zijn nog niet nagelopen op de oude notatie.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

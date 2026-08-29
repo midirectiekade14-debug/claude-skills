@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260831T1530.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-08-31T15:30:00+02:00\n---\n\n## Taak\n\nTake-off van een badkamermeubel gedaan en daarna de offerte gebouwd; beide in één sessie afgerond.\n\n## Beslissingen\n\n- Eerst de volledige take-off, pas daarna prijzen. Prijzen tijdens het opnemen leidt tot posten die niet op een opgenomen maat staan.\n- Waterbestendige plaat gerekend voor het corpus, ook onder de wastafel waar het niet zichtbaar is, omdat vervanging daar het duurst is.\n\n## Todo\n\n- Levertijd van de waterbestendige plaat bevestigen voordat de offerte uitgaat.\n\n## Gewijzigde bestanden\n\n- `opnames/badkamermeubel_takeoff.md` — take-off\n- `offertes/badkamermeubel.md` — offerte op basis van de take-off\n\n## Context\n\nCorpus in waterbestendige plaat, ook op niet-zichtbare delen. Dat is een bewuste keuze, geen rekenfout.\n\n- **Wat ging goed deze sessie?** De take-off van het badkamermeubel was volledig afgerond voordat er geprijsd werd, dus elke post staat op een opgenomen maat.\n- **Wat kan beter?** De levertijd van de plaat had tijdens het bouwen van de offerte al nagevraagd kunnen worden.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-08-31T15:30:00+02:00\n---\n\n## Taak\n\nTake-off van een badkamermeubel gedaan en daarna de offerte gebouwd; beide in één sessie afgerond.\n\n## Beslissingen\n\n- Eerst de volledige take-off, pas daarna prijzen. Prijzen tijdens het opnemen leidt tot posten die niet op een opgenomen maat staan.\n- Waterbestendige plaat gerekend voor het corpus, ook onder de wastafel waar het niet zichtbaar is, omdat vervanging daar het duurst is.\n\n## Todo\n\n- Levertijd van de waterbestendige plaat bevestigen voordat de offerte uitgaat.\n\n## Gewijzigde bestanden\n\n- `opnames/badkamermeubel_takeoff.md` — take-off\n- `offertes/badkamermeubel.md` — offerte op basis van de take-off\n\n## Context\n\nCorpus in waterbestendige plaat, ook op niet-zichtbare delen. Dat is een bewuste keuze, geen rekenfout.\n\n- **Wat ging goed deze sessie?** De take-off van het badkamermeubel was volledig afgerond voordat er geprijsd werd, dus elke post staat op een opgenomen maat.\n- **Wat kan beter?** De levertijd van de plaat had tijdens het bouwen van de offerte al nagevraagd kunnen worden.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

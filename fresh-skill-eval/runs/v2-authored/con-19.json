@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260828T1240.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-08-28T12:40:00+02:00\n---\n\n## Taak\n\nCorrespondentie-tijdlijn opgesteld voor een dossier waaraan tegelijk een tweede sessie werkte; die deed de bewijslijst.\n\n## Beslissingen\n\n- Strikt bij de tijdlijn gebleven en de bewijslijst niet aangeraakt, om te voorkomen dat beide sessies hetzelfde bestand schrijven.\n- Elke regel in de tijdlijn voorzien van datum en afzender, zodat de bewijslijst-sessie er zonder navraag naar kan verwijzen.\n\n## Todo\n\n- Tijdlijn en bewijslijst naast elkaar leggen zodra beide sessies klaar zijn.\n\n## Gewijzigde bestanden\n\n- `dossier/correspondentie_tijdlijn.md` — opgesteld\n\n## Context\n\nEr liep een parallelle sessie aan hetzelfde dossier; de archiefkopie van deze sessie heeft een eigen timestamp en botst dus niet.\n\n- **Wat ging goed deze sessie?** De verdeling met de parallelle sessie hield: de bewijslijst is niet aangeraakt.\n- **Wat kan beter?** Datum en afzender per regel in de tijdlijn kwamen er in een tweede ronde bij; die horen er meteen in.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-08-28T12:40:00+02:00\n---\n\n## Taak\n\nCorrespondentie-tijdlijn opgesteld voor een dossier waaraan tegelijk een tweede sessie werkte; die deed de bewijslijst.\n\n## Beslissingen\n\n- Strikt bij de tijdlijn gebleven en de bewijslijst niet aangeraakt, om te voorkomen dat beide sessies hetzelfde bestand schrijven.\n- Elke regel in de tijdlijn voorzien van datum en afzender, zodat de bewijslijst-sessie er zonder navraag naar kan verwijzen.\n\n## Todo\n\n- Tijdlijn en bewijslijst naast elkaar leggen zodra beide sessies klaar zijn.\n\n## Gewijzigde bestanden\n\n- `dossier/correspondentie_tijdlijn.md` — opgesteld\n\n## Context\n\nEr liep een parallelle sessie aan hetzelfde dossier; de archiefkopie van deze sessie heeft een eigen timestamp en botst dus niet.\n\n- **Wat ging goed deze sessie?** De verdeling met de parallelle sessie hield: de bewijslijst is niet aangeraakt.\n- **Wat kan beter?** Datum en afzender per regel in de tijdlijn kwamen er in een tweede ronde bij; die horen er meteen in.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

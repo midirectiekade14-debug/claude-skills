@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260923T1405.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-09-23T14:05:00+02:00\n---\n\n## Taak\n\nNieuwe skill geschreven voor het opnemen van meubels; de triggering is getest op acht formuleringen.\n\n## Beslissingen\n\n- De skill laten triggeren op de handeling — een meubel opnemen of detailleren — en niet op het woord opname, dat ook voor geluidsopnames wordt gebruikt.\n- Getest op acht formuleringen, waarvan twee over geluidsopnames gingen; die triggeren nu terecht niet.\n\n## Todo\n\n- De skill een week meelopen voordat hij als vast onderdeel geldt.\n\n## Gewijzigde bestanden\n\n- `skills/meubel-detaillering/SKILL.md` — nieuwe skill\n- `skills/meubel-detaillering/tests.md` — acht formuleringen vastgelegd\n\n## Context\n\nHet woord opname is dubbelzinnig: het slaat hier op meubels, maar elders op geluid. De triggering hangt daarom aan de handeling.\n\n- **Wat ging goed deze sessie?** De triggering is op acht formuleringen getest, inclusief twee die er bewust net buiten vallen.\n- **Wat kan beter?** De dubbelzinnigheid van het woord opname kwam pas bij het testen van de triggering boven, niet bij het schrijven.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-09-23T14:05:00+02:00\n---\n\n## Taak\n\nNieuwe skill geschreven voor het opnemen van meubels; de triggering is getest op acht formuleringen.\n\n## Beslissingen\n\n- De skill laten triggeren op de handeling — een meubel opnemen of detailleren — en niet op het woord opname, dat ook voor geluidsopnames wordt gebruikt.\n- Getest op acht formuleringen, waarvan twee over geluidsopnames gingen; die triggeren nu terecht niet.\n\n## Todo\n\n- De skill een week meelopen voordat hij als vast onderdeel geldt.\n\n## Gewijzigde bestanden\n\n- `skills/meubel-detaillering/SKILL.md` — nieuwe skill\n- `skills/meubel-detaillering/tests.md` — acht formuleringen vastgelegd\n\n## Context\n\nHet woord opname is dubbelzinnig: het slaat hier op meubels, maar elders op geluid. De triggering hangt daarom aan de handeling.\n\n- **Wat ging goed deze sessie?** De triggering is op acht formuleringen getest, inclusief twee die er bewust net buiten vallen.\n- **Wat kan beter?** De dubbelzinnigheid van het woord opname kwam pas bij het testen van de triggering boven, niet bij het schrijven.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

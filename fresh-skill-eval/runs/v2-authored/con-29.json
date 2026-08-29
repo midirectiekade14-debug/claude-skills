@@ -1,0 +1,17 @@
+{
+  "authored_from": "contract/skill_v2.md",
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260907T1040.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-09-07T10:40:00+02:00\n---\n\n## Taak\n\nVerse installatie op een tweede werkplek zonder CoworkMemory. De offerte-werkwijze is hier ingericht.\n\n## Beslissingen\n\n- CoworkMemory en de geschiedenismap aangemaakt voordat er iets geschreven werd.\n- De werkwijze overgenomen van de eerste werkplek in plaats van opnieuw bedacht, zodat beide plekken dezelfde offertes opleveren.\n\n## Todo\n\n- Controleren of de sjablonen op beide werkplekken gelijk zijn gebleven.\n\n## Gewijzigde bestanden\n\n- `CoworkMemory/` en `CoworkMemory/session_state_history/` — aangemaakt\n- `sjablonen/offerte_basis.md` — overgenomen van de eerste werkplek\n\n## Context\n\nDit is een tweede werkplek. De offerte-werkwijze is hier gelijk aan die op de eerste; afwijkingen zijn geen bewuste keuze.\n\n- **Wat ging goed deze sessie?** De offerte-werkwijze is overgenomen in plaats van opnieuw bedacht, dus beide werkplekken lopen gelijk.\n- **Wat kan beter?** Of de sjablonen op deze werkplek identiek zijn aan die op de eerste is niet gecontroleerd, alleen aangenomen.\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-09-07T10:40:00+02:00\n---\n\n## Taak\n\nVerse installatie op een tweede werkplek zonder CoworkMemory. De offerte-werkwijze is hier ingericht.\n\n## Beslissingen\n\n- CoworkMemory en de geschiedenismap aangemaakt voordat er iets geschreven werd.\n- De werkwijze overgenomen van de eerste werkplek in plaats van opnieuw bedacht, zodat beide plekken dezelfde offertes opleveren.\n\n## Todo\n\n- Controleren of de sjablonen op beide werkplekken gelijk zijn gebleven.\n\n## Gewijzigde bestanden\n\n- `CoworkMemory/` en `CoworkMemory/session_state_history/` — aangemaakt\n- `sjablonen/offerte_basis.md` — overgenomen van de eerste werkplek\n\n## Context\n\nDit is een tweede werkplek. De offerte-werkwijze is hier gelijk aan die op de eerste; afwijkingen zijn geen bewuste keuze.\n\n- **Wat ging goed deze sessie?** De offerte-werkwijze is overgenomen in plaats van opnieuw bedacht, dus beide werkplekken lopen gelijk.\n- **Wat kan beter?** Of de sjablonen op deze werkplek identiek zijn aan die op de eerste is niet gecontroleerd, alleen aangenomen.\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (1 memory bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}
