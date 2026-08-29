@@ -1,0 +1,17 @@
+{
+  "writes": [
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260829T1640.md"
+    },
+    {
+      "path": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+    }
+  ],
+  "memory_writes": [
+    "C:\\Users\\midir\\CoworkMemory\\memory\\feedback.md",
+    "C:\\Users\\midir\\CoworkMemory\\memory\\projecten.md"
+  ],
+  "live_text": "---\nsession_active: true\nupdated: 2026-08-29T16:40:00+02:00\n---\n\n## Taak\n\nOfferte inbouwkast 3,20 m essen fineer, inclusief materiaalstaat en arbeidsraming.\n\n## Beslissingen\n\n- Uurtarief vastgezet op 62 euro; Harm bevestigde dat dit het tarief voor 2026 is.\n- Kantenband-post gehalveerd na tegenspraak van Harm: de eerdere raming rekende\n  met dubbele omlijming op zichtzijden die er niet zijn.\n- Zaagverlies gerekend op plaatmaat 2850x2070 in plaats van standaardplaat,\n  omdat de leverancier alleen dat formaat op voorraad heeft.\n\n## Todo\n\n- Arbeidsraming voor de montage-uren nog splitsen naar voorbereiding en plaatsing.\n- Prijs kantenband bij tweede leverancier navragen ter controle.\n\n## Gewijzigde bestanden\n\n- `offertes/inbouwkast_essen_3200.md` — offerte opgesteld\n- `offertes/materiaalstaat_inbouwkast.xlsx` — plaatindeling en zaagverlies\n\n## Context\n\nLeverancier levert essen fineer alleen op 2850x2070; dat stuurt de plaatindeling.\n\n",
+  "archive_text": "---\nsession_active: true\nupdated: 2026-08-29T16:40:00+02:00\n---\n\n## Taak\n\nOfferte inbouwkast 3,20 m essen fineer, inclusief materiaalstaat en arbeidsraming.\n\n## Beslissingen\n\n- Uurtarief vastgezet op 62 euro; Harm bevestigde dat dit het tarief voor 2026 is.\n- Kantenband-post gehalveerd na tegenspraak van Harm: de eerdere raming rekende\n  met dubbele omlijming op zichtzijden die er niet zijn.\n- Zaagverlies gerekend op plaatmaat 2850x2070 in plaats van standaardplaat,\n  omdat de leverancier alleen dat formaat op voorraad heeft.\n\n## Todo\n\n- Arbeidsraming voor de montage-uren nog splitsen naar voorbereiding en plaatsing.\n- Prijs kantenband bij tweede leverancier navragen ter controle.\n\n## Gewijzigde bestanden\n\n- `offertes/inbouwkast_essen_3200.md` — offerte opgesteld\n- `offertes/materiaalstaat_inbouwkast.xlsx` — plaatindeling en zaagverlies\n\n## Context\n\nLeverancier levert essen fineer alleen op 2850x2070; dat stuurt de plaatindeling.\n\n",
+  "confirmation": "Sessie opgeslagen in C:\\Users\\midir\\CoworkMemory\\ (2 memories bijgewerkt).\nStart een nieuwe sessie en zeg \"lees session_state.md en pak op\" om verder te gaan."
+}

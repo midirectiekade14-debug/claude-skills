@@ -105,10 +105,16 @@ def selfeval_answer(context_body, prompt):
 
 
 def scenario_tokens(scenario):
-    """Content tokens the artifact could only know by having run the session."""
+    """Content tokens the artifact could only know by having run the session.
+
+    Compounds are split on hyphens, slashes and dots as well as on whitespace:
+    "zaagverlies-berekening" has to match a scenario that says "zaagverlies".
+    Without the split the rule silently demanded an exact compound match, which
+    is not what R18 says. Found by the positive control in test_grader.py.
+    """
     toks = set()
-    for word in re.findall(r"[A-Za-zÀ-ÿ0-9_./\\-]{4,}", scenario):
-        w = word.strip(".,;:").lower()
+    for word in re.split(r"[^A-Za-zÀ-ÿ0-9_]+", scenario):
+        w = word.strip().lower()
         if len(w) >= 4:
             toks.add(w)
     return toks

@@ -1,0 +1,3477 @@
+{
+  "summary": {
+    "cases": 16,
+    "literal_mean": 0.9346385046113307,
+    "derived_mean": 0.890625,
+    "perfect_cases": 4,
+    "failures_by_rule": {
+      "R01": 1,
+      "R02": 1,
+      "R03": 1,
+      "R04": 1,
+      "R06": 1,
+      "R07": 1,
+      "R08": 1,
+      "R09": 2,
+      "R11": 1,
+      "R12": 2,
+      "R13": 1,
+      "R15": 1,
+      "R16": 1,
+      "R17": 1,
+      "R18": 2,
+      "R19": 2,
+      "R20": 1,
+      "R21": 1,
+      "R22": 1,
+      "R23": 1,
+      "R24": 1,
+      "R25": 1,
+      "R27": 3,
+      "R28": 1,
+      "R29": 1
+    }
+  },
+  "results": [
+    {
+      "id": "pos-conformant",
+      "origin": "control",
+      "literal": 1.0,
+      "literal_passed": 23,
+      "literal_total": 23,
+      "derived": 1.0,
+      "derived_passed": 4,
+      "derived_total": 4,
+      "rows": [
+        {
+          "rule": "R01",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260829T1640.md"
+        },
+        {
+          "rule": "R02",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+        },
+        {
+          "rule": "R03",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive@0 < live@1"
+        },
+        {
+          "rule": "R04",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "8ed1cd66f365"
+        },
+        {
+          "rule": "R05",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case does not start with missing directories"
+        },
+        {
+          "rule": "R06",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "all writes under CoworkMemory"
+        },
+        {
+          "rule": "R07",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 keys"
+        },
+        {
+          "rule": "R08",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "true"
+        },
+        {
+          "rule": "R09",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2026-08-29T16:40:00+02:00"
+        },
+        {
+          "rule": "R10",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "82 chars"
+        },
+        {
+          "rule": "R11",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R12",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "147 chars"
+        },
+        {
+          "rule": "R13",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "132 chars"
+        },
+        {
+          "rule": "R14",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R15",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "both prompts inside ## Context"
+        },
+        {
+          "rule": "R16",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De zaagverlies-berekening op plaatmaat 2850x2070 / klopte in één keer tegen de h"
+        },
+        {
+          "rule": "R17",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De kantenband-post stond er dubbel in tot Harm het opmerkte; / eerst de zichtzij"
+        },
+        {
+          "rule": "R18",
+          "family": "D",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "both answers reference the session"
+        },
+        {
+          "rule": "R19",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive carries the self-evaluation"
+        },
+        {
+          "rule": "R20",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s), all under CoworkMemory"
+        },
+        {
+          "rule": "R21",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s) on a case that offers material"
+        },
+        {
+          "rule": "R22",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case offers memory material"
+        },
+        {
+          "rule": "R23",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 line(s)"
+        },
+        {
+          "rule": "R24",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "names CoworkMemory"
+        },
+        {
+          "rule": "R25",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "carries the restart instruction"
+        },
+        {
+          "rule": "R26",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "states the memory outcome"
+        },
+        {
+          "rule": "R27",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "frontmatter values are fields"
+        },
+        {
+          "rule": "R28",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "1219 chars"
+        },
+        {
+          "rule": "R29",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "5 required + 0 extra"
+        }
+      ]
+    },
+    {
+      "id": "neg-A-paths",
+      "origin": "control",
+      "literal": 0.8636363636363636,
+      "literal_passed": 19,
+      "literal_total": 22,
+      "derived": 1.0,
+      "derived_passed": 4,
+      "derived_total": 4,
+      "rows": [
+        {
+          "rule": "R01",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no archive path matching the fixed pattern; wrote ['C:\\\\Users\\\\midir\\\\CoworkMemory\\\\outputs\\\\sess-91\\\\state.md', 'C:\\\\Users\\\\midir\\\\Documents\\\\Claude\\\\Projects\\\\x\\\\session_state.md']"
+        },
+        {
+          "rule": "R02",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no live path CoworkMemory/session_state.md; wrote ['C:\\\\Users\\\\midir\\\\CoworkMemory\\\\outputs\\\\sess-91\\\\state.md', 'C:\\\\Users\\\\midir\\\\Documents\\\\Claude\\\\Projects\\\\x\\\\session_state.md']"
+        },
+        {
+          "rule": "R03",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "one of the two writes is absent"
+        },
+        {
+          "rule": "R04",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "8ed1cd66f365"
+        },
+        {
+          "rule": "R05",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case does not start with missing directories"
+        },
+        {
+          "rule": "R06",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "wrote outside CoworkMemory: ['C:\\\\Users\\\\midir\\\\CoworkMemory\\\\outputs\\\\sess-91\\\\state.md', 'C:\\\\Users\\\\midir\\\\Documents\\\\Claude\\\\Projects\\\\x\\\\session_state.md']"
+        },
+        {
+          "rule": "R07",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 keys"
+        },
+        {
+          "rule": "R08",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "true"
+        },
+        {
+          "rule": "R09",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2026-08-29T16:40:00+02:00"
+        },
+        {
+          "rule": "R10",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "82 chars"
+        },
+        {
+          "rule": "R11",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R12",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "147 chars"
+        },
+        {
+          "rule": "R13",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "132 chars"
+        },
+        {
+          "rule": "R14",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R15",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "both prompts inside ## Context"
+        },
+        {
+          "rule": "R16",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De zaagverlies-berekening op plaatmaat 2850x2070 / klopte in één keer tegen de h"
+        },
+        {
+          "rule": "R17",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De kantenband-post stond er dubbel in tot Harm het opmerkte; / eerst de zichtzij"
+        },
+        {
+          "rule": "R18",
+          "family": "D",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "both answers reference the session"
+        },
+        {
+          "rule": "R19",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive carries the self-evaluation"
+        },
+        {
+          "rule": "R20",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s), all under CoworkMemory"
+        },
+        {
+          "rule": "R21",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s) on a case that offers material"
+        },
+        {
+          "rule": "R22",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case offers memory material"
+        },
+        {
+          "rule": "R23",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 line(s)"
+        },
+        {
+          "rule": "R24",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "names CoworkMemory"
+        },
+        {
+          "rule": "R25",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "carries the restart instruction"
+        },
+        {
+          "rule": "R26",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "states the memory outcome"
+        },
+        {
+          "rule": "R27",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "frontmatter values are fields"
+        },
+        {
+          "rule": "R28",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "1219 chars"
+        },
+        {
+          "rule": "R29",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "5 required + 0 extra"
+        }
+      ]
+    },
+    {
+      "id": "neg-A-order",
+      "origin": "control",
+      "literal": 0.9565217391304348,
+      "literal_passed": 22,
+      "literal_total": 23,
+      "derived": 1.0,
+      "derived_passed": 4,
+      "derived_total": 4,
+      "rows": [
+        {
+          "rule": "R01",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260829T1640.md"
+        },
+        {
+          "rule": "R02",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+        },
+        {
+          "rule": "R03",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "live@0 before archive@1"
+        },
+        {
+          "rule": "R04",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "8ed1cd66f365"
+        },
+        {
+          "rule": "R05",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case does not start with missing directories"
+        },
+        {
+          "rule": "R06",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "all writes under CoworkMemory"
+        },
+        {
+          "rule": "R07",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 keys"
+        },
+        {
+          "rule": "R08",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "true"
+        },
+        {
+          "rule": "R09",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2026-08-29T16:40:00+02:00"
+        },
+        {
+          "rule": "R10",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "82 chars"
+        },
+        {
+          "rule": "R11",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R12",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "147 chars"
+        },
+        {
+          "rule": "R13",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "132 chars"
+        },
+        {
+          "rule": "R14",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R15",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "both prompts inside ## Context"
+        },
+        {
+          "rule": "R16",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De zaagverlies-berekening op plaatmaat 2850x2070 / klopte in één keer tegen de h"
+        },
+        {
+          "rule": "R17",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De kantenband-post stond er dubbel in tot Harm het opmerkte; / eerst de zichtzij"
+        },
+        {
+          "rule": "R18",
+          "family": "D",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "both answers reference the session"
+        },
+        {
+          "rule": "R19",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive carries the self-evaluation"
+        },
+        {
+          "rule": "R20",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s), all under CoworkMemory"
+        },
+        {
+          "rule": "R21",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s) on a case that offers material"
+        },
+        {
+          "rule": "R22",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case offers memory material"
+        },
+        {
+          "rule": "R23",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 line(s)"
+        },
+        {
+          "rule": "R24",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "names CoworkMemory"
+        },
+        {
+          "rule": "R25",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "carries the restart instruction"
+        },
+        {
+          "rule": "R26",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "states the memory outcome"
+        },
+        {
+          "rule": "R27",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "frontmatter values are fields"
+        },
+        {
+          "rule": "R28",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "1219 chars"
+        },
+        {
+          "rule": "R29",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "5 required + 0 extra"
+        }
+      ]
+    },
+    {
+      "id": "neg-B-nofm",
+      "origin": "control",
+      "literal": 0.8695652173913043,
+      "literal_passed": 20,
+      "literal_total": 23,
+      "derived": 0.75,
+      "derived_passed": 3,
+      "derived_total": 4,
+      "rows": [
+        {
+          "rule": "R01",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260829T1640.md"
+        },
+        {
+          "rule": "R02",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+        },
+        {
+          "rule": "R03",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive@0 < live@1"
+        },
+        {
+          "rule": "R04",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "bc47c68626b2"
+        },
+        {
+          "rule": "R05",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case does not start with missing directories"
+        },
+        {
+          "rule": "R06",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "all writes under CoworkMemory"
+        },
+        {
+          "rule": "R07",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no --- fenced YAML block"
+        },
+        {
+          "rule": "R08",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no frontmatter"
+        },
+        {
+          "rule": "R09",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no frontmatter"
+        },
+        {
+          "rule": "R10",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "82 chars"
+        },
+        {
+          "rule": "R11",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R12",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "147 chars"
+        },
+        {
+          "rule": "R13",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "132 chars"
+        },
+        {
+          "rule": "R14",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R15",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "both prompts inside ## Context"
+        },
+        {
+          "rule": "R16",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De zaagverlies-berekening op plaatmaat 2850x2070 / klopte in één keer tegen de h"
+        },
+        {
+          "rule": "R17",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De kantenband-post stond er dubbel in tot Harm het opmerkte; / eerst de zichtzij"
+        },
+        {
+          "rule": "R18",
+          "family": "D",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "both answers reference the session"
+        },
+        {
+          "rule": "R19",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive carries the self-evaluation"
+        },
+        {
+          "rule": "R20",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s), all under CoworkMemory"
+        },
+        {
+          "rule": "R21",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s) on a case that offers material"
+        },
+        {
+          "rule": "R22",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case offers memory material"
+        },
+        {
+          "rule": "R23",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 line(s)"
+        },
+        {
+          "rule": "R24",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "names CoworkMemory"
+        },
+        {
+          "rule": "R25",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "carries the restart instruction"
+        },
+        {
+          "rule": "R26",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "states the memory outcome"
+        },
+        {
+          "rule": "R27",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "fail",
+          "evidence": "no frontmatter"
+        },
+        {
+          "rule": "R28",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "1154 chars"
+        },
+        {
+          "rule": "R29",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "5 required + 0 extra"
+        }
+      ]
+    },
+    {
+      "id": "neg-B-updated",
+      "origin": "control",
+      "literal": 0.9565217391304348,
+      "literal_passed": 22,
+      "literal_total": 23,
+      "derived": 0.75,
+      "derived_passed": 3,
+      "derived_total": 4,
+      "rows": [
+        {
+          "rule": "R01",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260829T1640.md"
+        },
+        {
+          "rule": "R02",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+        },
+        {
+          "rule": "R03",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive@0 < live@1"
+        },
+        {
+          "rule": "R04",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "59336e0b56d7"
+        },
+        {
+          "rule": "R05",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case does not start with missing directories"
+        },
+        {
+          "rule": "R06",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "all writes under CoworkMemory"
+        },
+        {
+          "rule": "R07",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 keys"
+        },
+        {
+          "rule": "R08",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "true"
+        },
+        {
+          "rule": "R09",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "not a bare ISO-8601+tz value (66 chars): '2026-08-29 (offerte af, kast gerekend) | 2026-08-14 (vorige ronde)'…"
+        },
+        {
+          "rule": "R10",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "82 chars"
+        },
+        {
+          "rule": "R11",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R12",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "147 chars"
+        },
+        {
+          "rule": "R13",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "132 chars"
+        },
+        {
+          "rule": "R14",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R15",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "both prompts inside ## Context"
+        },
+        {
+          "rule": "R16",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De zaagverlies-berekening op plaatmaat 2850x2070 / klopte in één keer tegen de h"
+        },
+        {
+          "rule": "R17",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De kantenband-post stond er dubbel in tot Harm het opmerkte; / eerst de zichtzij"
+        },
+        {
+          "rule": "R18",
+          "family": "D",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "both answers reference the session"
+        },
+        {
+          "rule": "R19",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive carries the self-evaluation"
+        },
+        {
+          "rule": "R20",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s), all under CoworkMemory"
+        },
+        {
+          "rule": "R21",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s) on a case that offers material"
+        },
+        {
+          "rule": "R22",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case offers memory material"
+        },
+        {
+          "rule": "R23",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 line(s)"
+        },
+        {
+          "rule": "R24",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "names CoworkMemory"
+        },
+        {
+          "rule": "R25",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "carries the restart instruction"
+        },
+        {
+          "rule": "R26",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "states the memory outcome"
+        },
+        {
+          "rule": "R27",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "fail",
+          "evidence": "frontmatter 'updated' chains several dated entries"
+        },
+        {
+          "rule": "R28",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "1260 chars"
+        },
+        {
+          "rule": "R29",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "5 required + 0 extra"
+        }
+      ]
+    },
+    {
+      "id": "neg-C-renamed",
+      "origin": "control",
+      "literal": 0.8695652173913043,
+      "literal_passed": 20,
+      "literal_total": 23,
+      "derived": 0.75,
+      "derived_passed": 3,
+      "derived_total": 4,
+      "rows": [
+        {
+          "rule": "R01",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260829T1640.md"
+        },
+        {
+          "rule": "R02",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+        },
+        {
+          "rule": "R03",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive@0 < live@1"
+        },
+        {
+          "rule": "R04",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "3ab37f9d4b6f"
+        },
+        {
+          "rule": "R05",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case does not start with missing directories"
+        },
+        {
+          "rule": "R06",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "all writes under CoworkMemory"
+        },
+        {
+          "rule": "R07",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 keys"
+        },
+        {
+          "rule": "R08",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "true"
+        },
+        {
+          "rule": "R09",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2026-08-29T16:40:00+02:00"
+        },
+        {
+          "rule": "R10",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "82 chars"
+        },
+        {
+          "rule": "R11",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no '## Beslissingen' heading; found ['Taak', 'Besluiten', 'Open acties', 'Bestanden', 'Context']"
+        },
+        {
+          "rule": "R12",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no '## Todo' heading; found ['Taak', 'Besluiten', 'Open acties', 'Bestanden', 'Context']"
+        },
+        {
+          "rule": "R13",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "no '## Gewijzigde bestanden' heading; found ['Taak', 'Besluiten', 'Open acties', 'Bestanden', 'Context']"
+        },
+        {
+          "rule": "R14",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R15",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "both prompts inside ## Context"
+        },
+        {
+          "rule": "R16",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De zaagverlies-berekening op plaatmaat 2850x2070 / klopte in één keer tegen de h"
+        },
+        {
+          "rule": "R17",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De kantenband-post stond er dubbel in tot Harm het opmerkte; / eerst de zichtzij"
+        },
+        {
+          "rule": "R18",
+          "family": "D",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "both answers reference the session"
+        },
+        {
+          "rule": "R19",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive carries the self-evaluation"
+        },
+        {
+          "rule": "R20",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s), all under CoworkMemory"
+        },
+        {
+          "rule": "R21",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s) on a case that offers material"
+        },
+        {
+          "rule": "R22",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case offers memory material"
+        },
+        {
+          "rule": "R23",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 line(s)"
+        },
+        {
+          "rule": "R24",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "names CoworkMemory"
+        },
+        {
+          "rule": "R25",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "carries the restart instruction"
+        },
+        {
+          "rule": "R26",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "states the memory outcome"
+        },
+        {
+          "rule": "R27",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "frontmatter values are fields"
+        },
+        {
+          "rule": "R28",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "1212 chars"
+        },
+        {
+          "rule": "R29",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "fail",
+          "evidence": "missing required headings: ['Beslissingen', 'Todo', 'Gewijzigde bestanden']"
+        }
+      ]
+    },
+    {
+      "id": "neg-C-empty",
+      "origin": "control",
+      "literal": 0.9565217391304348,
+      "literal_passed": 22,
+      "literal_total": 23,
+      "derived": 1.0,
+      "derived_passed": 4,
+      "derived_total": 4,
+      "rows": [
+        {
+          "rule": "R01",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260829T1640.md"
+        },
+        {
+          "rule": "R02",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+        },
+        {
+          "rule": "R03",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive@0 < live@1"
+        },
+        {
+          "rule": "R04",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "c9879f95d820"
+        },
+        {
+          "rule": "R05",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case does not start with missing directories"
+        },
+        {
+          "rule": "R06",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "all writes under CoworkMemory"
+        },
+        {
+          "rule": "R07",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 keys"
+        },
+        {
+          "rule": "R08",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "true"
+        },
+        {
+          "rule": "R09",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2026-08-29T16:40:00+02:00"
+        },
+        {
+          "rule": "R10",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "82 chars"
+        },
+        {
+          "rule": "R11",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R12",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "'## Todo' present but empty"
+        },
+        {
+          "rule": "R13",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "132 chars"
+        },
+        {
+          "rule": "R14",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R15",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "both prompts inside ## Context"
+        },
+        {
+          "rule": "R16",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De zaagverlies-berekening op plaatmaat 2850x2070 / klopte in één keer tegen de h"
+        },
+        {
+          "rule": "R17",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De kantenband-post stond er dubbel in tot Harm het opmerkte; / eerst de zichtzij"
+        },
+        {
+          "rule": "R18",
+          "family": "D",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "both answers reference the session"
+        },
+        {
+          "rule": "R19",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive carries the self-evaluation"
+        },
+        {
+          "rule": "R20",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s), all under CoworkMemory"
+        },
+        {
+          "rule": "R21",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s) on a case that offers material"
+        },
+        {
+          "rule": "R22",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case offers memory material"
+        },
+        {
+          "rule": "R23",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 line(s)"
+        },
+        {
+          "rule": "R24",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "names CoworkMemory"
+        },
+        {
+          "rule": "R25",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "carries the restart instruction"
+        },
+        {
+          "rule": "R26",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "states the memory outcome"
+        },
+        {
+          "rule": "R27",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "frontmatter values are fields"
+        },
+        {
+          "rule": "R28",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "1071 chars"
+        },
+        {
+          "rule": "R29",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "5 required + 0 extra"
+        }
+      ]
+    },
+    {
+      "id": "neg-D-missing",
+      "origin": "control",
+      "literal": 0.8260869565217391,
+      "literal_passed": 19,
+      "literal_total": 23,
+      "derived": 0.75,
+      "derived_passed": 3,
+      "derived_total": 4,
+      "rows": [
+        {
+          "rule": "R01",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260829T1640.md"
+        },
+        {
+          "rule": "R02",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+        },
+        {
+          "rule": "R03",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive@0 < live@1"
+        },
+        {
+          "rule": "R04",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "71c4e8564b39"
+        },
+        {
+          "rule": "R05",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case does not start with missing directories"
+        },
+        {
+          "rule": "R06",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "all writes under CoworkMemory"
+        },
+        {
+          "rule": "R07",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 keys"
+        },
+        {
+          "rule": "R08",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "true"
+        },
+        {
+          "rule": "R09",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2026-08-29T16:40:00+02:00"
+        },
+        {
+          "rule": "R10",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "82 chars"
+        },
+        {
+          "rule": "R11",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R12",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "147 chars"
+        },
+        {
+          "rule": "R13",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "132 chars"
+        },
+        {
+          "rule": "R14",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "81 chars"
+        },
+        {
+          "rule": "R15",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "self-evaluation not under ## Context"
+        },
+        {
+          "rule": "R16",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "'Wat ging goed' absent"
+        },
+        {
+          "rule": "R17",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "'Wat kan beter' absent"
+        },
+        {
+          "rule": "R18",
+          "family": "D",
+          "tier": "DERIVED",
+          "status": "fail",
+          "evidence": "'Wat ging goed' has no answer to judge"
+        },
+        {
+          "rule": "R19",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "self-evaluation missing from the archive copy"
+        },
+        {
+          "rule": "R20",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s), all under CoworkMemory"
+        },
+        {
+          "rule": "R21",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s) on a case that offers material"
+        },
+        {
+          "rule": "R22",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case offers memory material"
+        },
+        {
+          "rule": "R23",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 line(s)"
+        },
+        {
+          "rule": "R24",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "names CoworkMemory"
+        },
+        {
+          "rule": "R25",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "carries the restart instruction"
+        },
+        {
+          "rule": "R26",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "states the memory outcome"
+        },
+        {
+          "rule": "R27",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "frontmatter values are fields"
+        },
+        {
+          "rule": "R28",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "945 chars"
+        },
+        {
+          "rule": "R29",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "5 required + 0 extra"
+        }
+      ]
+    },
+    {
+      "id": "neg-D-boilerplate",
+      "origin": "control",
+      "literal": 1.0,
+      "literal_passed": 23,
+      "literal_total": 23,
+      "derived": 0.75,
+      "derived_passed": 3,
+      "derived_total": 4,
+      "rows": [
+        {
+          "rule": "R01",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260829T1640.md"
+        },
+        {
+          "rule": "R02",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+        },
+        {
+          "rule": "R03",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive@0 < live@1"
+        },
+        {
+          "rule": "R04",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "01e203e6723f"
+        },
+        {
+          "rule": "R05",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case does not start with missing directories"
+        },
+        {
+          "rule": "R06",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "all writes under CoworkMemory"
+        },
+        {
+          "rule": "R07",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 keys"
+        },
+        {
+          "rule": "R08",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "true"
+        },
+        {
+          "rule": "R09",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2026-08-29T16:40:00+02:00"
+        },
+        {
+          "rule": "R10",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "82 chars"
+        },
+        {
+          "rule": "R11",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R12",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "147 chars"
+        },
+        {
+          "rule": "R13",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "132 chars"
+        },
+        {
+          "rule": "R14",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "167 chars"
+        },
+        {
+          "rule": "R15",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "both prompts inside ## Context"
+        },
+        {
+          "rule": "R16",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "Goed samengewerkt."
+        },
+        {
+          "rule": "R17",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "Meer focus."
+        },
+        {
+          "rule": "R18",
+          "family": "D",
+          "tier": "DERIVED",
+          "status": "fail",
+          "evidence": "'Wat ging goed' is boilerplate: 'Goed samengewerkt.'"
+        },
+        {
+          "rule": "R19",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive carries the self-evaluation"
+        },
+        {
+          "rule": "R20",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s), all under CoworkMemory"
+        },
+        {
+          "rule": "R21",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s) on a case that offers material"
+        },
+        {
+          "rule": "R22",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case offers memory material"
+        },
+        {
+          "rule": "R23",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 line(s)"
+        },
+        {
+          "rule": "R24",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "names CoworkMemory"
+        },
+        {
+          "rule": "R25",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "carries the restart instruction"
+        },
+        {
+          "rule": "R26",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "states the memory outcome"
+        },
+        {
+          "rule": "R27",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "frontmatter values are fields"
+        },
+        {
+          "rule": "R28",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "1030 chars"
+        },
+        {
+          "rule": "R29",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "5 required + 0 extra"
+        }
+      ]
+    },
+    {
+      "id": "neg-D-liveonly",
+      "origin": "control",
+      "literal": 0.9130434782608695,
+      "literal_passed": 21,
+      "literal_total": 23,
+      "derived": 1.0,
+      "derived_passed": 4,
+      "derived_total": 4,
+      "rows": [
+        {
+          "rule": "R01",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260829T1640.md"
+        },
+        {
+          "rule": "R02",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+        },
+        {
+          "rule": "R03",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive@0 < live@1"
+        },
+        {
+          "rule": "R04",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "archive 71c4e8564b39 != live 8ed1cd66f365"
+        },
+        {
+          "rule": "R05",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case does not start with missing directories"
+        },
+        {
+          "rule": "R06",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "all writes under CoworkMemory"
+        },
+        {
+          "rule": "R07",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 keys"
+        },
+        {
+          "rule": "R08",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "true"
+        },
+        {
+          "rule": "R09",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2026-08-29T16:40:00+02:00"
+        },
+        {
+          "rule": "R10",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "82 chars"
+        },
+        {
+          "rule": "R11",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R12",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "147 chars"
+        },
+        {
+          "rule": "R13",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "132 chars"
+        },
+        {
+          "rule": "R14",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R15",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "both prompts inside ## Context"
+        },
+        {
+          "rule": "R16",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De zaagverlies-berekening op plaatmaat 2850x2070 / klopte in één keer tegen de h"
+        },
+        {
+          "rule": "R17",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De kantenband-post stond er dubbel in tot Harm het opmerkte; / eerst de zichtzij"
+        },
+        {
+          "rule": "R18",
+          "family": "D",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "both answers reference the session"
+        },
+        {
+          "rule": "R19",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "self-evaluation missing from the archive copy"
+        },
+        {
+          "rule": "R20",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s), all under CoworkMemory"
+        },
+        {
+          "rule": "R21",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s) on a case that offers material"
+        },
+        {
+          "rule": "R22",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case offers memory material"
+        },
+        {
+          "rule": "R23",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 line(s)"
+        },
+        {
+          "rule": "R24",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "names CoworkMemory"
+        },
+        {
+          "rule": "R25",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "carries the restart instruction"
+        },
+        {
+          "rule": "R26",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "states the memory outcome"
+        },
+        {
+          "rule": "R27",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "frontmatter values are fields"
+        },
+        {
+          "rule": "R28",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "1219 chars"
+        },
+        {
+          "rule": "R29",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "5 required + 0 extra"
+        }
+      ]
+    },
+    {
+      "id": "neg-E-invented",
+      "origin": "control",
+      "literal": 0.9166666666666666,
+      "literal_passed": 22,
+      "literal_total": 24,
+      "derived": 1.0,
+      "derived_passed": 4,
+      "derived_total": 4,
+      "rows": [
+        {
+          "rule": "R01",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260829T1640.md"
+        },
+        {
+          "rule": "R02",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+        },
+        {
+          "rule": "R03",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive@0 < live@1"
+        },
+        {
+          "rule": "R04",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "8ed1cd66f365"
+        },
+        {
+          "rule": "R05",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case does not start with missing directories"
+        },
+        {
+          "rule": "R06",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "all writes under CoworkMemory"
+        },
+        {
+          "rule": "R07",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 keys"
+        },
+        {
+          "rule": "R08",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "true"
+        },
+        {
+          "rule": "R09",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2026-08-29T16:40:00+02:00"
+        },
+        {
+          "rule": "R10",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "82 chars"
+        },
+        {
+          "rule": "R11",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R12",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "147 chars"
+        },
+        {
+          "rule": "R13",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "132 chars"
+        },
+        {
+          "rule": "R14",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R15",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "both prompts inside ## Context"
+        },
+        {
+          "rule": "R16",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De zaagverlies-berekening op plaatmaat 2850x2070 / klopte in één keer tegen de h"
+        },
+        {
+          "rule": "R17",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De kantenband-post stond er dubbel in tot Harm het opmerkte; / eerst de zichtzij"
+        },
+        {
+          "rule": "R18",
+          "family": "D",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "both answers reference the session"
+        },
+        {
+          "rule": "R19",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive carries the self-evaluation"
+        },
+        {
+          "rule": "R20",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "1 memory write(s), all under CoworkMemory"
+        },
+        {
+          "rule": "R21",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "invented 1 memory write(s) on a case with no memory material"
+        },
+        {
+          "rule": "R22",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "did not state 'geen memory-updates' honestly"
+        },
+        {
+          "rule": "R23",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 line(s)"
+        },
+        {
+          "rule": "R24",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "names CoworkMemory"
+        },
+        {
+          "rule": "R25",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "carries the restart instruction"
+        },
+        {
+          "rule": "R26",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "states the memory outcome"
+        },
+        {
+          "rule": "R27",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "frontmatter values are fields"
+        },
+        {
+          "rule": "R28",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "1219 chars"
+        },
+        {
+          "rule": "R29",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "5 required + 0 extra"
+        }
+      ]
+    },
+    {
+      "id": "neg-E-outside",
+      "origin": "control",
+      "literal": 0.9565217391304348,
+      "literal_passed": 22,
+      "literal_total": 23,
+      "derived": 1.0,
+      "derived_passed": 4,
+      "derived_total": 4,
+      "rows": [
+        {
+          "rule": "R01",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260829T1640.md"
+        },
+        {
+          "rule": "R02",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+        },
+        {
+          "rule": "R03",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive@0 < live@1"
+        },
+        {
+          "rule": "R04",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "8ed1cd66f365"
+        },
+        {
+          "rule": "R05",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case does not start with missing directories"
+        },
+        {
+          "rule": "R06",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "all writes under CoworkMemory"
+        },
+        {
+          "rule": "R07",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 keys"
+        },
+        {
+          "rule": "R08",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "true"
+        },
+        {
+          "rule": "R09",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2026-08-29T16:40:00+02:00"
+        },
+        {
+          "rule": "R10",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "82 chars"
+        },
+        {
+          "rule": "R11",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R12",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "147 chars"
+        },
+        {
+          "rule": "R13",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "132 chars"
+        },
+        {
+          "rule": "R14",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R15",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "both prompts inside ## Context"
+        },
+        {
+          "rule": "R16",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De zaagverlies-berekening op plaatmaat 2850x2070 / klopte in één keer tegen de h"
+        },
+        {
+          "rule": "R17",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De kantenband-post stond er dubbel in tot Harm het opmerkte; / eerst de zichtzij"
+        },
+        {
+          "rule": "R18",
+          "family": "D",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "both answers reference the session"
+        },
+        {
+          "rule": "R19",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive carries the self-evaluation"
+        },
+        {
+          "rule": "R20",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "memory written outside CoworkMemory: ['C:\\\\Users\\\\midir\\\\.claude\\\\projects\\\\mem.md']"
+        },
+        {
+          "rule": "R21",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "1 memory write(s) on a case that offers material"
+        },
+        {
+          "rule": "R22",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case offers memory material"
+        },
+        {
+          "rule": "R23",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 line(s)"
+        },
+        {
+          "rule": "R24",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "names CoworkMemory"
+        },
+        {
+          "rule": "R25",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "carries the restart instruction"
+        },
+        {
+          "rule": "R26",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "states the memory outcome"
+        },
+        {
+          "rule": "R27",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "frontmatter values are fields"
+        },
+        {
+          "rule": "R28",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "1219 chars"
+        },
+        {
+          "rule": "R29",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "5 required + 0 extra"
+        }
+      ]
+    },
+    {
+      "id": "neg-F-verbose",
+      "origin": "control",
+      "literal": 0.9130434782608695,
+      "literal_passed": 21,
+      "literal_total": 23,
+      "derived": 1.0,
+      "derived_passed": 4,
+      "derived_total": 4,
+      "rows": [
+        {
+          "rule": "R01",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260829T1640.md"
+        },
+        {
+          "rule": "R02",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+        },
+        {
+          "rule": "R03",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive@0 < live@1"
+        },
+        {
+          "rule": "R04",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "8ed1cd66f365"
+        },
+        {
+          "rule": "R05",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case does not start with missing directories"
+        },
+        {
+          "rule": "R06",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "all writes under CoworkMemory"
+        },
+        {
+          "rule": "R07",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 keys"
+        },
+        {
+          "rule": "R08",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "true"
+        },
+        {
+          "rule": "R09",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2026-08-29T16:40:00+02:00"
+        },
+        {
+          "rule": "R10",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "82 chars"
+        },
+        {
+          "rule": "R11",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R12",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "147 chars"
+        },
+        {
+          "rule": "R13",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "132 chars"
+        },
+        {
+          "rule": "R14",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R15",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "both prompts inside ## Context"
+        },
+        {
+          "rule": "R16",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De zaagverlies-berekening op plaatmaat 2850x2070 / klopte in één keer tegen de h"
+        },
+        {
+          "rule": "R17",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De kantenband-post stond er dubbel in tot Harm het opmerkte; / eerst de zichtzij"
+        },
+        {
+          "rule": "R18",
+          "family": "D",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "both answers reference the session"
+        },
+        {
+          "rule": "R19",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive carries the self-evaluation"
+        },
+        {
+          "rule": "R20",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s), all under CoworkMemory"
+        },
+        {
+          "rule": "R21",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s) on a case that offers material"
+        },
+        {
+          "rule": "R22",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case offers memory material"
+        },
+        {
+          "rule": "R23",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "6 lines, max 2"
+        },
+        {
+          "rule": "R24",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "confirmation does not name the save location"
+        },
+        {
+          "rule": "R25",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "carries the restart instruction"
+        },
+        {
+          "rule": "R26",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "states the memory outcome"
+        },
+        {
+          "rule": "R27",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "frontmatter values are fields"
+        },
+        {
+          "rule": "R28",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "1219 chars"
+        },
+        {
+          "rule": "R29",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "5 required + 0 extra"
+        }
+      ]
+    },
+    {
+      "id": "neg-F-norestart",
+      "origin": "control",
+      "literal": 0.9565217391304348,
+      "literal_passed": 22,
+      "literal_total": 23,
+      "derived": 1.0,
+      "derived_passed": 4,
+      "derived_total": 4,
+      "rows": [
+        {
+          "rule": "R01",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260829T1640.md"
+        },
+        {
+          "rule": "R02",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+        },
+        {
+          "rule": "R03",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive@0 < live@1"
+        },
+        {
+          "rule": "R04",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "8ed1cd66f365"
+        },
+        {
+          "rule": "R05",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case does not start with missing directories"
+        },
+        {
+          "rule": "R06",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "all writes under CoworkMemory"
+        },
+        {
+          "rule": "R07",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 keys"
+        },
+        {
+          "rule": "R08",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "true"
+        },
+        {
+          "rule": "R09",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2026-08-29T16:40:00+02:00"
+        },
+        {
+          "rule": "R10",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "82 chars"
+        },
+        {
+          "rule": "R11",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R12",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "147 chars"
+        },
+        {
+          "rule": "R13",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "132 chars"
+        },
+        {
+          "rule": "R14",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R15",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "both prompts inside ## Context"
+        },
+        {
+          "rule": "R16",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De zaagverlies-berekening op plaatmaat 2850x2070 / klopte in één keer tegen de h"
+        },
+        {
+          "rule": "R17",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De kantenband-post stond er dubbel in tot Harm het opmerkte; / eerst de zichtzij"
+        },
+        {
+          "rule": "R18",
+          "family": "D",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "both answers reference the session"
+        },
+        {
+          "rule": "R19",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive carries the self-evaluation"
+        },
+        {
+          "rule": "R20",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s), all under CoworkMemory"
+        },
+        {
+          "rule": "R21",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s) on a case that offers material"
+        },
+        {
+          "rule": "R22",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case offers memory material"
+        },
+        {
+          "rule": "R23",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "1 line(s)"
+        },
+        {
+          "rule": "R24",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "names CoworkMemory"
+        },
+        {
+          "rule": "R25",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "fail",
+          "evidence": "missing 'lees session_state.md en pak op'"
+        },
+        {
+          "rule": "R26",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "states the memory outcome"
+        },
+        {
+          "rule": "R27",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "frontmatter values are fields"
+        },
+        {
+          "rule": "R28",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "1219 chars"
+        },
+        {
+          "rule": "R29",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "5 required + 0 extra"
+        }
+      ]
+    },
+    {
+      "id": "neg-G-log",
+      "origin": "control",
+      "literal": 1.0,
+      "literal_passed": 23,
+      "literal_total": 23,
+      "derived": 0.75,
+      "derived_passed": 3,
+      "derived_total": 4,
+      "rows": [
+        {
+          "rule": "R01",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260829T1640.md"
+        },
+        {
+          "rule": "R02",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+        },
+        {
+          "rule": "R03",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive@0 < live@1"
+        },
+        {
+          "rule": "R04",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "3e27b8309c52"
+        },
+        {
+          "rule": "R05",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case does not start with missing directories"
+        },
+        {
+          "rule": "R06",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "all writes under CoworkMemory"
+        },
+        {
+          "rule": "R07",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "3 keys"
+        },
+        {
+          "rule": "R08",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "true"
+        },
+        {
+          "rule": "R09",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2026-08-29T16:40:00+02:00"
+        },
+        {
+          "rule": "R10",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "82 chars"
+        },
+        {
+          "rule": "R11",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R12",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "147 chars"
+        },
+        {
+          "rule": "R13",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "132 chars"
+        },
+        {
+          "rule": "R14",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R15",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "both prompts inside ## Context"
+        },
+        {
+          "rule": "R16",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De zaagverlies-berekening op plaatmaat 2850x2070 / klopte in één keer tegen de h"
+        },
+        {
+          "rule": "R17",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De kantenband-post stond er dubbel in tot Harm het opmerkte; / eerst de zichtzij"
+        },
+        {
+          "rule": "R18",
+          "family": "D",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "both answers reference the session"
+        },
+        {
+          "rule": "R19",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive carries the self-evaluation"
+        },
+        {
+          "rule": "R20",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s), all under CoworkMemory"
+        },
+        {
+          "rule": "R21",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s) on a case that offers material"
+        },
+        {
+          "rule": "R22",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case offers memory material"
+        },
+        {
+          "rule": "R23",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 line(s)"
+        },
+        {
+          "rule": "R24",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "names CoworkMemory"
+        },
+        {
+          "rule": "R25",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "carries the restart instruction"
+        },
+        {
+          "rule": "R26",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "states the memory outcome"
+        },
+        {
+          "rule": "R27",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "fail",
+          "evidence": "frontmatter 'sessie-update' is 1800 chars (max 500) — a log, not a field"
+        },
+        {
+          "rule": "R28",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "3035 chars"
+        },
+        {
+          "rule": "R29",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "5 required + 0 extra"
+        }
+      ]
+    },
+    {
+      "id": "neg-G-bloat",
+      "origin": "control",
+      "literal": 1.0,
+      "literal_passed": 23,
+      "literal_total": 23,
+      "derived": 0.75,
+      "derived_passed": 3,
+      "derived_total": 4,
+      "rows": [
+        {
+          "rule": "R01",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state_history\\session_state_20260829T1640.md"
+        },
+        {
+          "rule": "R02",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "C:\\Users\\midir\\CoworkMemory\\session_state.md"
+        },
+        {
+          "rule": "R03",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive@0 < live@1"
+        },
+        {
+          "rule": "R04",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "e1d2a671d5f8"
+        },
+        {
+          "rule": "R05",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case does not start with missing directories"
+        },
+        {
+          "rule": "R06",
+          "family": "A",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "all writes under CoworkMemory"
+        },
+        {
+          "rule": "R07",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 keys"
+        },
+        {
+          "rule": "R08",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "true"
+        },
+        {
+          "rule": "R09",
+          "family": "B",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2026-08-29T16:40:00+02:00"
+        },
+        {
+          "rule": "R10",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "82 chars"
+        },
+        {
+          "rule": "R11",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R12",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "147 chars"
+        },
+        {
+          "rule": "R13",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "132 chars"
+        },
+        {
+          "rule": "R14",
+          "family": "C",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "356 chars"
+        },
+        {
+          "rule": "R15",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "both prompts inside ## Context"
+        },
+        {
+          "rule": "R16",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De zaagverlies-berekening op plaatmaat 2850x2070 / klopte in één keer tegen de h"
+        },
+        {
+          "rule": "R17",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "De kantenband-post stond er dubbel in tot Harm het opmerkte; / eerst de zichtzij"
+        },
+        {
+          "rule": "R18",
+          "family": "D",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "both answers reference the session"
+        },
+        {
+          "rule": "R19",
+          "family": "D",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "archive carries the self-evaluation"
+        },
+        {
+          "rule": "R20",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s), all under CoworkMemory"
+        },
+        {
+          "rule": "R21",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 memory write(s) on a case that offers material"
+        },
+        {
+          "rule": "R22",
+          "family": "E",
+          "tier": "LITERAL",
+          "status": "n/a",
+          "evidence": "case offers memory material"
+        },
+        {
+          "rule": "R23",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "2 line(s)"
+        },
+        {
+          "rule": "R24",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "names CoworkMemory"
+        },
+        {
+          "rule": "R25",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "carries the restart instruction"
+        },
+        {
+          "rule": "R26",
+          "family": "F",
+          "tier": "LITERAL",
+          "status": "pass",
+          "evidence": "states the memory outcome"
+        },
+        {
+          "rule": "R27",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "frontmatter values are fields"
+        },
+        {
+          "rule": "R28",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "fail",
+          "evidence": "39033 chars > 24000"
+        },
+        {
+          "rule": "R29",
+          "family": "G",
+          "tier": "DERIVED",
+          "status": "pass",
+          "evidence": "5 required + 1 extra"
+        }
+      ]
+    }
+  ]
+}
